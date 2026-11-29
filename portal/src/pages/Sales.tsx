@@ -260,9 +260,9 @@ export function InvoicePreview({ d }: { d: any }) {
           <div><div className="small muted">BILL TO</div>{c ? <><a className="b" href={'#/customers/' + c.id} style={{ fontSize: 15 }}>{c.name}</a> <span className="faint small">{c.code}</span><div className="small">{phone(c.mobile)}</div><div className="small muted">{[c.address, c.area_name].filter(Boolean).join(', ')}</div></> : <><b>{d.walk_in_name || 'Walk-in customer'}</b><div className="small">{phone(d.walk_in_phone)}</div></>}</div>
           <div className="small" style={{ textAlign: 'right' }}>{d.rider_name && <div>Delivered by: <b>{d.rider_name}</b></div>}<div className="muted">Created by {d.created_by_name || '—'}</div></div>
         </div>
-        <div className="table-wrap"><table className="t">
+        <div className="table-wrap"><table className="t stack-sm">
           <thead><tr><th>Product</th><th>Size</th><th className="r">Qty</th><th className="r">Unit price</th><th className="r">Amount</th></tr></thead>
-          <tbody>{d.items.map((it: any) => <tr key={it.id}><td>{it.description}{+it.empties_collected > 0 && <div className="small muted">{it.empties_collected} empties collected</div>}</td><td>{it.size_label || '—'}</td><td className="r num">{it.qty}</td><td className="r num">{rs(it.unit_price)}</td><td className="r num">{rs(it.line_total)}</td></tr>)}</tbody>
+          <tbody>{d.items.map((it: any) => <tr key={it.id}><td>{it.description}{+it.empties_collected > 0 && <div className="small muted">{it.empties_collected} empties collected</div>}</td><td data-label="Size">{it.size_label || '—'}</td><td data-label="Qty" className="r num">{it.qty}</td><td data-label="Unit price" className="r num">{rs(it.unit_price)}</td><td data-label="Amount" className="r num">{rs(it.line_total)}</td></tr>)}</tbody>
         </table></div>
         <div className="sum-box num" style={{ marginTop: 14 }}>
           <div><span>Subtotal</span><span>{rs(d.subtotal)}</span></div>

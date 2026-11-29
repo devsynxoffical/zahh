@@ -208,13 +208,13 @@ function Statement({ id, business }: { id: number; business: any }) {
       <div className="toolbar"><DateRange value={range} onChange={setRange} presets={['month', 'lastmonth', 'year', 'all']} /></div>
       {loading || !st ? <Spinner /> : <>
         <DocActions make={() => statementPdf(st, business)} filename={`statement-${c.code}-${range.to}.pdf`} waPhone={c.whatsapp || c.mobile} waText={text} email={{ subject: `Account statement — ${business.business_name}`, message: text, entity: 'customer', id }} />
-        <div className="table-wrap"><table className="t">
+        <div className="table-wrap"><table className="t stack-sm">
           <thead><tr><th>Date</th><th>Type</th><th>Ref.</th><th className="hide-sm">Details</th><th className="r">Debit</th><th className="r">Credit</th><th className="r">Balance</th></tr></thead>
           <tbody>
-            <tr><td colSpan={4} className="b hide-sm">Opening balance</td><td colSpan={3} className="b show-sm">Opening</td><td className="r" /><td className="r" /><td className="r num b">{rs(st.opening)}</td></tr>
-            {st.entries.map((e: any, i: number) => <tr key={i}><td>{dmy(e.date)}</td><td><Badge s={e.type === 'Payment' ? 'green' : 'blue'}>{e.type}</Badge></td><td>{e.ref}</td><td className="hide-sm small muted">{e.description}</td><td className="r num">{e.debit ? rs(e.debit) : ''}</td><td className="r num green-t">{e.credit ? rs(e.credit) : ''}</td><td className="r num b">{rs(e.balance)}</td></tr>)}
+            <tr><td colSpan={4} className="b">Opening balance</td><td className="r" /><td className="r" /><td data-label="Balance" className="r num b">{rs(st.opening)}</td></tr>
+            {st.entries.map((e: any, i: number) => <tr key={i}><td className="nowrap">{dmy(e.date)} <span className="show-sm">· {e.ref}</span></td><td data-label="Type"><Badge s={e.type === 'Payment' ? 'green' : 'blue'}>{e.type}</Badge></td><td data-label="Ref." className="hide-sm">{e.ref}</td><td data-label="Details" className="hide-sm small muted">{e.description}</td><td data-label="Debit (billed)" className="r num">{e.debit ? rs(e.debit) : ''}</td><td data-label="Credit (paid)" className="r num green-t">{e.credit ? rs(e.credit) : ''}</td><td data-label="Balance" className="r num b">{rs(e.balance)}</td></tr>)}
           </tbody>
-          <tfoot><tr><td colSpan={4} className="hide-sm">Closing balance</td><td className="show-sm" colSpan={3}>Closing</td><td className="r num">{rs(st.total_debit)}</td><td className="r num">{rs(st.total_credit)}</td><td className="r num">{rs(st.closing)}</td></tr></tfoot>
+          <tfoot><tr><td colSpan={4}>Closing balance</td><td data-label="Total billed" className="r num">{rs(st.total_debit)}</td><td data-label="Total paid" className="r num">{rs(st.total_credit)}</td><td data-label="Balance due" className="r num">{rs(st.closing)}</td></tr></tfoot>
         </table></div>
         {st.entries.length === 0 && <Empty text="No transactions in this period." />}
       </>}

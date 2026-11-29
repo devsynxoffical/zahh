@@ -257,17 +257,17 @@ export function DataTable<R extends Record<string, any>>({ cols, rows, onRow, em
   const right = (c: Col<R>) => c.type === 'money' || c.type === 'int' || c.type === 'pct';
   return (
     <div className="table-wrap">
-      <table className="t">
+      <table className="t stack-sm">
         <thead><tr>{cols.map((c) => <th key={c.key} className={(right(c) ? 'r ' : '') + (c.hideSm ? 'hide-sm' : '')}>{c.label}</th>)}</tr></thead>
         <tbody>
           {rows.map((r, i) => (
             <tr key={r.id ?? i} className={(onRow ? 'click ' : '') + (rowClass ? rowClass(r) : '')} onClick={onRow ? () => onRow(r) : undefined}>
-              {cols.map((c) => <td key={c.key} className={(right(c) ? 'r num ' : '') + (c.hideSm ? 'hide-sm ' : '') + (c.className || '')}>{c.render ? c.render(r) : fmtCell(c.type, r[c.key])}</td>)}
+              {cols.map((c) => <td key={c.key} data-label={c.label} className={(right(c) ? 'r num ' : '') + (c.type === 'date' ? 'nowrap ' : '') + (c.hideSm ? 'hide-sm ' : '') + (c.className || '')}>{c.render ? c.render(r) : fmtCell(c.type, r[c.key])}</td>)}
             </tr>
           ))}
         </tbody>
         {foot && (
-          <tfoot><tr>{cols.map((c, i) => <td key={c.key} className={(right(c) ? 'r num ' : '') + (c.hideSm ? 'hide-sm' : '')}>
+          <tfoot><tr>{cols.map((c, i) => <td key={c.key} data-label={i === 0 ? '' : c.label} className={(right(c) ? 'r num ' : '') + (c.hideSm ? 'hide-sm ' : '') + (i > 0 && !c.total ? 'empty-sm' : '')}>
             {i === 0 ? `Total (${rows.length})` : c.total ? fmtCell(c.type, rows.reduce((s, r) => s + Number(r[c.key] || 0), 0)) : ''}
           </td>)}</tr></tfoot>
         )}
