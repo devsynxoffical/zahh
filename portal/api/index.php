@@ -16,10 +16,28 @@ set_exception_handler(function (Throwable $e) {
         echo json_encode(['ok' => false, 'error' => $e->getMessage()] + $e->extra, JSON_UNESCAPED_UNICODE);
         return;
     }
+    if ($e instanceof PDOException && ($e->getCode() === '42S02' || ($e->errorInfo[1] ?? 0) == 1146)) {
+        http_response_code(503);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => false, 'error' => 'Database tables are not created yet. Open install.php to finish setup.', 'code' => 'not_installed']);
+        return;
+    }
+    if ($e instanceof PDOException && in_array($e->errorInfo[1] ?? $e->getCode(), [1045, 2002, 1049, 2005], false)) {
+        http_response_code(503);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => false, 'error' => 'Cannot connect to the database. Check DB_HOST, DB_NAME, DB_USER and DB_PASS in api/.env.']);
+        return;
+    }
     $msg = 'Server error. Please try again.';
     if ($e instanceof PDOException && ($e->errorInfo[1] ?? 0) == 1062) $msg = 'This record already exists (duplicate entry).';
     elseif ($e instanceof PDOException && ($e->errorInfo[1] ?? 0) == 1451) $msg = 'This record is linked to other records and cannot be deleted.';
     error_log('[portal] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+    if ($e instanceof PDOException && in_array($e->errorInfo[1] ?? 0, [1062, 1451], false)) {
+        http_response_code(409);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => false, 'error' => $msg], JSON_UNESCAPED_UNICODE);
+        return;
+    }
     $debug = false;
     try { $debug = !empty(config()['debug']); } catch (Throwable $x) {}
     http_response_code(500);

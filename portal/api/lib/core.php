@@ -17,9 +17,9 @@ class ApiError extends Exception {
 function config(): array {
     static $cfg = null;
     if ($cfg === null) {
-        $file = __DIR__ . '/../config.php';
-        if (!is_file($file)) throw new ApiError('Portal is not installed yet. Open install.php to set it up.', 503, ['code' => 'not_installed']);
-        $cfg = require $file;
+        require_once __DIR__ . '/env.php';
+        $cfg = load_db_config();
+        if ($cfg === null) throw new ApiError('Portal is not installed yet. Open install.php to set it up.', 503, ['code' => 'not_installed']);
     }
     return $cfg;
 }
@@ -205,7 +205,7 @@ function require_login(): array {
     // CSRF: state-changing requests must echo the session token in a header
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
         $t = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
-        if (!hash_equals($_SESSION['csrf'] ?? '', $t)) throw new ApiError('Session expired. Please refresh the page.', 419);
+        if (!hash_equals($_SESSION['csrf'] ?? '', $t)) throw new ApiError('Session expired. Please refresh the page.', 403, ['code' => 'csrf']);
     }
     return $u;
 }

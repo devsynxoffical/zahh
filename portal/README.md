@@ -9,19 +9,26 @@ bottle deliveries and returns, inventory, expenses, vendors, staff and riders, a
 
 ## Install on cPanel (about 10 minutes)
 
-1. **Database.** In cPanel → *MySQL Databases*: create a database and a user, then add the user to the
-   database with **ALL PRIVILEGES**. (Your database `devsynxc_zahh` and user `devsynxc_zahh` already exist.
-   Change that user's password there, because it was shared in chat.)
-2. **Upload.** Download `release/zahh-portal.zip` from this repository. In cPanel → *File Manager*,
-   create a folder such as `public_html/portal`, upload the zip into it and choose **Extract**.
-3. **Run setup.** Open `https://YOUR-DOMAIN/portal/api/install.php`. Enter:
-   - Database host `localhost`, database name, database user and password
-   - Business details, bottle prices and current stock
-   - Your admin name, username and password
-4. **Delete** `api/install.php` in File Manager after setup succeeds.
-5. Open `https://YOUR-DOMAIN/portal/` and log in.
+1. **Database.** In cPanel → *MySQL Databases*, make sure the database and user exist and the user is added to the
+   database with **ALL PRIVILEGES**.
+2. **Database settings in `.env`.** The portal reads its database connection from `api/.env`:
+   ```
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_NAME=cpaneluser_dbname
+   DB_USER=cpaneluser_dbuser
+   DB_PASS="your-database-password"
+   APP_DEBUG=false
+   ```
+   Copy `api/.env.example` to `api/.env` and fill it in (or use the ready-made zip that already contains it).
+   `api/.htaccess` blocks `.env` from being opened in a browser. Never commit `.env` to Git.
+3. **Upload.** In cPanel → *File Manager*, create `public_html/portal`, upload the zip there and choose **Extract**.
+4. **Create the tables.** Open `https://YOUR-DOMAIN/portal/api/install.php`. It shows the database it found in `.env`;
+   enter your business details and your admin username and password, then press **Install portal**.
+5. **Delete** `api/install.php` in File Manager.
+6. Open `https://YOUR-DOMAIN/portal/` and log in.
 
-The database password is saved only on your server in `api/config.php` (never in Git).
+If you change the database password in cPanel later, edit `DB_PASS` in `api/.env` (File Manager → Edit).
 
 ### After installing
 - **Settings → Business & invoice:** logo, phone, address, invoice prefix, invoice footer, opening cash/bank.
@@ -52,6 +59,6 @@ The database password is saved only on your server in `api/config.php` (never in
 ```bash
 cd portal
 npm install
-npm run build        # builds dist/ and release/zahh-portal.zip
+npm run build        # builds dist/ and release/zahh-portal.zip (no secrets)
 ```
 Local test: `php -S 127.0.0.1:8098 -t dist`, then open `/api/install.php`.

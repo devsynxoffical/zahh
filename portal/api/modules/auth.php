@@ -51,6 +51,7 @@ function route_auth(string $method, ?int $id, string $action): void {
         respond(true);
     }
     if ($action === 'me' && $method === 'GET') {
+        db()->query('SELECT 1 FROM users LIMIT 1'); // reports "not installed" if tables are missing
         if (!current_user()) throw new ApiError('Please log in.', 401);
         respond(me_payload());
     }
