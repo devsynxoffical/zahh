@@ -45,4 +45,9 @@ writeFileSync(join(stage, 'admin/api/uploads/index.html'), '');
 console.log('4/4 Zipping…');
 const name = withEnv ? 'zahh-website-and-portal-PRIVATE.zip' : 'zahh-website-and-portal.zip';
 run(`cd "${stage}" && zip -qr "../${name}" .`);
+// Some hosts' virus scanners (Sanesecurity "Foxhole JS_Zip") reject any .zip that contains .js files.
+// The same files as .tar.gz are not affected, and cPanel File Manager extracts .tar.gz too.
+const tgz = name.replace(/\.zip$/, '.tar.gz');
+run(`tar -czf "${join(out, tgz)}" -C "${stage}" .`);
+console.log(`Also: deploy/out/${tgz}  (use this if your host's virus scan rejects the .zip)`);
 console.log(`\nDone: deploy/out/${name}${withEnv ? '  (contains api/.env with the database password — do not share)' : '  (add admin/api/.env before uploading)'}`);
