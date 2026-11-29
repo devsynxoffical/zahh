@@ -83,6 +83,7 @@ if (installed($envCfg)) {
             @chmod($cfgFile, 0640);
             }
             $done = true;
+            $removed = @unlink(__FILE__); // setup is one-time: remove this file automatically
         } catch (Throwable $e) {
             if (isset($pdo) && $pdo->inTransaction()) $pdo->rollBack();
             $error = $e->getMessage();
@@ -91,7 +92,7 @@ if (installed($envCfg)) {
 }
 ?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install ZAHH Portal</title>
+<title>Set up ZAHH Management Portal</title>
 <style>
 :root{--navy:#152759;--bg:#eef3f9;--line:#d7e0ec;--text:#14213d;--muted:#5b6b82;--green:#16a34a;--red:#dc2626}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
@@ -109,7 +110,8 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10
 <?php elseif ($done): ?>
   <div class="card"><h2 class="ok">✓ Installation complete</h2>
   <p>Your database tables are created and your admin account is ready.</p>
-  <p><b>Important:</b> delete <b>api/install.php</b> now using cPanel File Manager.</p>
+  <?php if (!empty($removed)): ?><p>For security this setup page has deleted itself.</p>
+  <?php else: ?><p><b>Important:</b> delete <b>api/install.php</b> now using cPanel File Manager.</p><?php endif; ?>
   <a class="btn" href="../">Log in to the portal</a></div>
 <?php else: ?>
   <?php if ($error): ?><div class="err"><?= $h($error) ?></div><?php endif; ?>

@@ -104,9 +104,9 @@ export default function App() {
   useEffect(() => { setUnauthorizedHandler(() => setState('login')); boot(); }, [boot]);
 
   if (state === 'loading') return <div style={{ paddingTop: 120 }}><Spinner /></div>;
-  if (state === 'not_installed') return (
+  if (state === 'not_installed') { window.location.replace('api/install.php'); return (
     <div className="login"><div className="card"><h2>Setup required</h2><p className="muted">The portal is not connected to a database yet.</p><a className="btn block lg" href="api/install.php">Run setup</a></div></div>
-  );
+  ); }
   if (state === 'login' || !me || !lookups) return <><Login onDone={boot} /><ToastHost /></>;
 
   const ctx: Ctx = {
