@@ -1,0 +1,11 @@
+# Only index.php, install.php and invoice.php are meant to be opened directly.
+Options -Indexes
+<FilesMatch "^(config\.php|config\.sample\.php|schema\.sql|.*\.log)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
