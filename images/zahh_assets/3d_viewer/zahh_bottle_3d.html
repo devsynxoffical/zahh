@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAHH 1500 ml, 3D bottle</title>
+<style>
+  html,body{margin:0;height:100%;background:#eef3f8;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#13214f;overflow:hidden}
+  #bg{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 20%,#ffffff 0%,#e6eef7 55%,#cfdcea 100%)}
+  #bg.night{background:radial-gradient(110% 80% at 50% 30%,#1e2f6a 0%,#0f1a3d 60%,#08102a 100%)}
+  canvas{position:fixed;inset:0;display:block;cursor:grab;z-index:1}
+  canvas:active{cursor:grabbing}
+  #ui{z-index:2;position:fixed;left:24px;bottom:24px;display:flex;gap:10px;align-items:center}
+  button{font:500 14px/1 inherit;padding:11px 16px;border:1px solid rgba(19,33,79,.25);border-radius:999px;background:rgba(255,255,255,.8);color:#13214f;cursor:pointer;backdrop-filter:blur(6px);transition:all .2s ease}
+  button:hover{background:#fff}
+  button:focus-visible{outline:2px solid #13214f;outline-offset:2px}
+  #title{z-index:2;position:fixed;left:24px;top:22px;font-size:15px;line-height:1.4;opacity:.85}
+  #title b{display:block;font-size:22px;letter-spacing:.06em}
+  .night #title,.night button{color:#e9eefb;border-color:rgba(255,255,255,.3);background:rgba(20,30,70,.6)}
+  #hint{z-index:2;position:fixed;right:24px;bottom:28px;font-size:13px;opacity:.6}
+  .night #hint{color:#e9eefb}
+  #loading{z-index:3;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(238,243,248,0.7);font-size:16px;font-weight:600;color:#13214f;transition:opacity .4s ease;pointer-events:none}
+  #loading.hidden{opacity:0}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="loading">Loading 3D Bottle Model...</div>
+<div id="title"><b>ZAHH</b>1500 ml &bull; Authentic Textured 3D Model</div>
+<div id="ui">
+  <button id="spin">Pause spin</button>
+  <button id="theme">Dark studio</button>
+  <button id="shot">Save PNG</button>
+</div>
+<div id="hint">Drag to rotate, scroll to zoom</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="GLTFLoader.js"></script>
+<script>
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.physicallyCorrectLights = true;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0, 3.8, 17.5);
+let camTarget = new THREE.Vector3(0, 3.6, 0);
+
+// ---------- studio environment ----------
+function makeStudio(dark){
+  const s = new THREE.Scene();
+  s.background = new THREE.Color(dark ? 0x0d1636 : 0xdfe8f2);
+  const wall = new THREE.MeshBasicMaterial({color: dark ? 0x111b45 : 0xf2f6fa, side:THREE.BackSide});
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(40,40,40), wall));
+  const soft = (w,h,x,y,z,ry,i)=>{
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:0xffffff}));
+    m.material.color.multiplyScalar(i); m.position.set(x,y,z); m.rotation.y = ry; m.lookAt(0,4,0); s.add(m);
+  };
+  soft(6,14,-9,8,6,0,2.6);
+  soft(4,14, 10,6,4,0,1.6);
+  soft(14,3, 0,16,0,0,1.1);
+  soft(20,6, 0,3,-14,0, dark?0.4:1.2);
+  return s;
+}
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+let envLight = pmrem.fromScene(makeStudio(false), 0.04).texture;
+let envDark  = pmrem.fromScene(makeStudio(true), 0.04).texture;
+scene.environment = envLight;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c7d8, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-6,10,8); key.castShadow = true; scene.add(key);
+const rim = new THREE.DirectionalLight(0xdfe9ff, 1.4); rim.position.set(7,6,-6); scene.add(rim);
+
+// Contact shadow disc
+const shadowTex = (()=>{ const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d');
+  const r=g.createRadialGradient(128,128,10,128,128,128); r.addColorStop(0,'rgba(10,20,50,.45)'); r.addColorStop(1,'rgba(10,20,50,0)');
+  g.fillStyle=r; g.fillRect(0,0,256,256); return new THREE.CanvasTexture(c); })();
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6), new THREE.MeshBasicMaterial({map:shadowTex, transparent:true, depthWrite:false}));
+shadow.rotation.x = -Math.PI/2; shadow.position.y = 0.005; scene.add(shadow);
+
+const bottle = new THREE.Group();
+scene.add(bottle);
+
+// ---------- Load 3D GLB Model ----------
+const loader = new THREE.GLTFLoader();
+const modelPaths = [
+  './zahh_bottle_textured.glb',
+  '/images/zahh_bottle_textured.glb',
+  '../zahh_bottle_textured.glb',
+  '/public/images/zahh_bottle_textured.glb',
+  'zahh_bottle_textured.glb'
+];
+
+function hideLoader(){
+  const el = document.getElementById('loading');
+  if(el) el.classList.add('hidden');
+}
+
+function loadModel(idx){
+  if(idx >= modelPaths.length){
+    console.error("All 3D model paths failed to load.");
+    hideLoader();
+    return;
+  }
+  loader.load(modelPaths[idx], (gltf) => {
+    const model = gltf.scene;
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const targetHeight = 7.2;
+    const scale = targetHeight / (size.y || 1.9);
+    model.scale.setScalar(scale);
+
+    // Position so bottle base rests on ground plane at y=0.01
+    model.position.y = -box.min.y * scale;
+    const center = box.getCenter(new THREE.Vector3());
+    model.position.x = -center.x * scale;
+    model.position.z = -center.z * scale;
+
+    model.traverse((child) => {
+      if(child.isMesh){
+        child.castShadow = true;
+        child.receiveShadow = true;
+        if(child.material){
+          child.material.envMapIntensity = 1.25;
+          child.material.roughness = Math.min(child.material.roughness, 0.45);
+          child.material.metalness = 0.05;
+          child.material.needsUpdate = true;
+        }
+      }
+    });
+
+    bottle.add(model);
+    hideLoader();
+  }, undefined, (err) => {
+    console.warn("Attempting next 3D path after error on", modelPaths[idx], err);
+    loadModel(idx + 1);
+  });
+}
+loadModel(0);
+
+// ---------- Interaction ----------
+let spinning = true, dragging=false, lx=0, ly=0, rotY=0.35, rotX=0.0, vel=0;
+const c = renderer.domElement;
+c.addEventListener('pointerdown', e=>{dragging=true; lx=e.clientX; ly=e.clientY; c.setPointerCapture(e.pointerId);});
+c.addEventListener('pointermove', e=>{ if(!dragging) return; const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+  rotY += dx*0.008; vel = dx*0.008; rotX = Math.max(-0.5, Math.min(0.5, rotX + dy*0.004)); });
+c.addEventListener('pointerup', ()=>dragging=false);
+c.addEventListener('wheel', e=>{ e.preventDefault(); camera.position.z = Math.max(9, Math.min(24, camera.position.z + e.deltaY*0.01)); }, {passive:false});
+
+document.getElementById('spin').onclick = e=>{ spinning=!spinning; e.target.textContent = spinning?'Pause spin':'Resume spin'; };
+document.getElementById('theme').onclick = e=>{
+  const d = document.body.classList.toggle('night');
+  document.getElementById('bg').classList.toggle('night', d);
+  scene.environment = d?envDark:envLight;
+  key.intensity = d?1.6:2.4;
+  bottle.traverse(ch => {
+    if(ch.isMesh && ch.material){
+      ch.material.envMapIntensity = d ? 1.6 : 1.25;
+      ch.material.needsUpdate = true;
+    }
+  });
+  e.target.textContent = d?'Light studio':'Dark studio';
+};
+document.getElementById('shot').onclick = ()=>{
+  renderer.render(scene, camera);
+  const a = document.createElement('a');
+  a.download = 'zahh-bottle-3d.png';
+  a.href = renderer.domElement.toDataURL('image/png');
+  a.click();
+};
+
+addEventListener('resize', ()=>{
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce) spinning=false;
+
+let t = 0;
+function loop(){
+  requestAnimationFrame(loop);
+  t += 0.016;
+  if(!dragging){
+    if(spinning) rotY += 0.004;
+    rotY += vel;
+    vel *= 0.92;
+  }
+  bottle.rotation.set(rotX, rotY, 0);
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+}
+loop();
+</script>
+</body>
+</html>
