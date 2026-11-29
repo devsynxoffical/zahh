@@ -57,16 +57,6 @@ export const ContactDistributionPage: React.FC<Props> = ({ onNavigate }) => {
               <span>24/7 WhatsApp concierge &amp; priority bookings</span>
             </div>
 
-            <div className="hub-card" style={{ borderTop: '3px solid #0ea5e9' }}>
-              <h4>👤 Syed Haider Ali</h4>
-              <p style={{ fontWeight: 700, color: 'var(--text-dark)', fontSize: '1.1rem' }}>
-                <a href="tel:+923135655252" style={{ color: 'inherit' }}>
-                  0313 5655252
-                </a>
-              </p>
-              <span>Operations, Allocations &amp; Commercial Partnerships</span>
-            </div>
-
             <div className="hub-card" style={{ borderTop: '3px solid #6366f1' }}>
               <h4>✉️ Corporate Email</h4>
               <p style={{ fontWeight: 700, color: 'var(--text-dark)', fontSize: '1rem' }}>

@@ -5,8 +5,6 @@ export const FloatingContactButtons: React.FC = () => {
 
   const mainPhone = '03711353951';
   const mainPhoneFormatted = '0371 1353951';
-  const haiderPhone = '03135655252';
-  const haiderPhoneFormatted = '0313 5655252';
   const email = 'info@zahhbeverages.com';
   const facebookUrl = 'https://www.facebook.com/p/ZAHH-Beverages-61587931507114/';
   const instagramUrl = 'https://www.instagram.com/zahh_beverages/';
@@ -52,18 +50,6 @@ export const FloatingContactButtons: React.FC = () => {
               </div>
             </a>
 
-            <a href={`tel:+923135655252`} className="floating-contact-link person">
-              <span className="floating-link-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
-              </span>
-              <div>
-                <div className="floating-link-title">Syed Haider Ali</div>
-                <div className="floating-link-sub">{haiderPhoneFormatted}</div>
-              </div>
-            </a>
 
             <a href={`mailto:${email}`} className="floating-contact-link email">
               <span className="floating-link-icon">

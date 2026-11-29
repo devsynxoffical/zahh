@@ -142,9 +142,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             <a href="tel:+923711353951" className="clean-drawer-phone">
               Main Concierge: 0371 1353951
             </a>
-            <a href="tel:+923135655252" className="clean-drawer-phone" style={{ marginTop: '4px', fontSize: '0.85rem' }}>
-              Syed Haider Ali: 0313 5655252
-            </a>
             <button
               onClick={(e) => handleLinkClick(e, '/our-bottles')}
               className="clean-order-btn full-width"

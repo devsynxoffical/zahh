@@ -101,7 +101,7 @@ export const DeliveryBooking: React.FC = () => {
                   <input
                     type="tel"
                     required
-                    placeholder="0371 1353951 / 0313 5655252"
+                    placeholder="0371 1353951"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="form-input"
@@ -168,7 +168,6 @@ export const DeliveryBooking: React.FC = () => {
 
           <div className="concierge-phone-line" style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.86rem' }}>
             <div>Prefer direct dispatch? Main / WhatsApp: <a href="tel:+923711353951">0371 1353951</a></div>
-            <div>Direct Contact: <a href="tel:+923135655252">0313 5655252 (Syed Haider Ali)</a></div>
           </div>
         </div>
       </div>

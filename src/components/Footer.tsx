@@ -31,7 +31,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.84rem', color: '#93b5dd' }}>
             <div>📍 <strong>Location:</strong> Chakwal, Punjab, Pakistan</div>
             <div>📱 <strong>Main &amp; WhatsApp:</strong> <a href="https://wa.me/923711353951" target="_blank" rel="noopener noreferrer" style={{ color: '#ffffff' }}>0371 1353951</a></div>
-            <div>👤 <strong>Syed Haider Ali:</strong> <a href="tel:+923135655252" style={{ color: '#ffffff' }}>0313 5655252</a></div>
             <div>✉️ <strong>Email:</strong> <a href="mailto:info@zahhbeverages.com" style={{ color: '#ffffff' }}>info@zahhbeverages.com</a></div>
           </div>
           <div style={{ marginTop: '16px', display: 'flex', gap: '12px', alignItems: 'center' }}>

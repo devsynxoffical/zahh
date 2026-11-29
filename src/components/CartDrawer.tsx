@@ -117,7 +117,7 @@ export const CartDrawer: React.FC<Props> = ({ onNavigate }) => {
             className="btn btn-outline btn-sm"
             style={{ width: '100%', textAlign: 'center', display: 'block' }}
           >
-            Call: 0371 1353951 / 0313 5655252
+            Call: 0371 1353951
           </a>
         </div>
       </div>
