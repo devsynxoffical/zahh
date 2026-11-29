@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 function business_info(): array {
     return [
-        'business_name' => setting('business_name', 'Suthra Paani'),
-        'business_tagline' => setting('business_tagline', 'Pure Drinking Water'),
+        'business_name' => setting('business_name', 'ZAHH'),
+        'business_tagline' => setting('business_tagline', 'Natural & Pure Drinking Water'),
         'business_phone' => setting('business_phone', ''),
         'business_whatsapp' => setting('business_whatsapp', ''),
         'business_email' => setting('business_email', ''),
         'business_address' => setting('business_address', ''),
         'logo' => setting('logo', ''),
-        'invoice_footer' => setting('invoice_footer', 'Thank you for choosing Suthra Paani!'),
+        'invoice_footer' => setting('invoice_footer', 'Thank you for choosing ZAHH!'),
         'bottle_alert_days' => (int)setting('bottle_alert_days', '7'),
         'enforce_stock' => setting('enforce_stock', '0') === '1',
         'email_enabled' => setting('email_enabled', '0') === '1',

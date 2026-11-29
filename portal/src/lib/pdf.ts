@@ -3,25 +3,19 @@ import autoTable from 'jspdf-autotable';
 import type { Business } from '../components/ui';
 import { dmy, phone, rs } from './format';
 
-const NAVY: [number, number, number] = [11, 42, 91];
+const NAVY: [number, number, number] = [21, 39, 89];
 const MUTED: [number, number, number] = [91, 107, 130];
 
 let defaultLogo: string | null | undefined;
-async function svgToPng(url: string): Promise<string | null> {
+async function imageToDataUrl(url: string): Promise<string | null> {
   try {
-    const svg = await (await fetch(url)).text();
-    const img = new Image();
-    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
-    await img.decode();
-    const c = document.createElement('canvas');
-    c.width = 256; c.height = 256;
-    c.getContext('2d')!.drawImage(img, 0, 0, 256, 256);
-    return c.toDataURL('image/png');
+    const blob = await (await fetch(url)).blob();
+    return await new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => res(null); r.readAsDataURL(blob); });
   } catch { return null; }
 }
 async function logoFor(biz: Business): Promise<string | null> {
   if (biz.logo) return biz.logo;
-  if (defaultLogo === undefined) defaultLogo = await svgToPng('logo.svg');
+  if (defaultLogo === undefined) defaultLogo = await imageToDataUrl('logo.png');
   return defaultLogo;
 }
 
@@ -39,7 +33,7 @@ async function header(doc: jsPDF, biz: Business, title: string, right: string[])
   }
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
-  doc.text(biz.business_name || 'Suthra Paani', x, 13);
+  doc.text(biz.business_name || 'ZAHH', x, 13);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
   const contact = [biz.business_address, [phone(biz.business_phone), biz.business_email].filter(Boolean).join('  |  ')].filter(Boolean);
   contact.forEach((l, i) => doc.text(l, x, 19 + i * 4.5));

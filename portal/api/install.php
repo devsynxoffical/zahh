@@ -17,8 +17,8 @@ function installed(string $cfgFile): bool {
 }
 
 $error = ''; $done = false;
-$v = array_merge(['db_host' => 'localhost', 'db_port' => '3306', 'db_name' => '', 'db_user' => '', 'business_name' => 'Suthra Paani',
-    'business_phone' => '', 'business_address' => '', 'admin_name' => '', 'admin_user' => 'admin', 'stock_full' => '0', 'stock_empty' => '0',
+$v = array_merge(['db_host' => 'localhost', 'db_port' => '3306', 'db_name' => '', 'db_user' => '', 'business_name' => 'ZAHH',
+    'business_phone' => '0371 1353951', 'business_address' => 'Chakwal, Punjab, Pakistan', 'business_email' => 'info@zahhbeverages.com', 'admin_name' => '', 'admin_user' => 'admin', 'stock_full' => '0', 'stock_empty' => '0',
     'large_price' => '390', 'small_price' => '60'], array_map(fn($x) => is_string($x) ? trim($x) : '', $_POST));
 
 if (installed($cfgFile)) {
@@ -46,9 +46,9 @@ if (installed($cfgFile)) {
             $pdo->beginTransaction();
             $set = $pdo->prepare('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)');
             foreach ([
-                'business_name' => $v['business_name'] ?: 'Suthra Paani', 'business_tagline' => 'Pure Drinking Water', 'business_phone' => $v['business_phone'],
-                'business_whatsapp' => $v['business_phone'], 'business_address' => $v['business_address'], 'business_email' => '',
-                'invoice_prefix' => 'SP-', 'invoice_footer' => 'Thank you for choosing Suthra Paani! Please return empty bottles on your next delivery.',
+                'business_name' => $v['business_name'] ?: 'ZAHH', 'business_tagline' => 'Natural & Pure Drinking Water', 'business_phone' => $v['business_phone'],
+                'business_whatsapp' => $v['business_phone'], 'business_address' => $v['business_address'], 'business_email' => $v['business_email'],
+                'invoice_prefix' => 'ZAHH-', 'invoice_footer' => 'Thank you for choosing ZAHH! Please return empty bottles on your next delivery.',
                 'bottle_alert_days' => '7', 'enforce_stock' => '0', 'opening_cash' => '0', 'opening_bank' => '0', 'email_enabled' => '0', 'email_from' => '',
                 'public_url' => '',
             ] as $k => $val) $set->execute([$k, $val]);
@@ -86,9 +86,9 @@ if (installed($cfgFile)) {
 }
 ?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install Suthra Paani Portal</title>
+<title>Install ZAHH Portal</title>
 <style>
-:root{--navy:#0b2a5b;--bg:#eef3f9;--line:#d7e0ec;--text:#14213d;--muted:#5b6b82;--green:#16a34a;--red:#dc2626}
+:root{--navy:#152759;--bg:#eef3f9;--line:#d7e0ec;--text:#14213d;--muted:#5b6b82;--green:#16a34a;--red:#dc2626}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
 header{background:var(--navy);color:#fff;padding:22px 16px}header h1{margin:0 auto;max-width:720px;font-size:20px}
 main{max-width:720px;margin:20px auto;padding:0 16px 40px}.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 20px rgba(11,42,91,.06)}
@@ -97,7 +97,7 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10
 @media(max-width:560px){.grid{grid-template-columns:1fr}}button,.btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
 .err{background:#fef2f2;color:var(--red);border:1px solid #fecaca;padding:12px;border-radius:10px;margin-bottom:16px}.ok{color:var(--green)}p.hint{color:var(--muted);font-size:13px;margin:4px 0}
 </style></head><body>
-<header><h1>Suthra Paani Management Portal · Setup</h1></header>
+<header><h1>ZAHH Management Portal · Setup</h1></header>
 <main>
 <?php if ($locked): ?>
   <div class="card"><h2>Already installed</h2><p>The portal is already set up. For security, delete <b>api/install.php</b> from your hosting using cPanel File Manager.</p><a class="btn" href="../">Open the portal</a></div>
@@ -123,7 +123,8 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10
         <div><label>Business name</label><input name="business_name" value="<?= $h($v['business_name']) ?>"></div>
         <div><label>Business phone / WhatsApp</label><input name="business_phone" value="<?= $h($v['business_phone']) ?>" placeholder="0300 1234567"></div>
       </div>
-      <label>Business address</label><input name="business_address" value="<?= $h($v['business_address']) ?>">
+      <div class="grid"><div><label>Business address</label><input name="business_address" value="<?= $h($v['business_address']) ?>"></div>
+      <div><label>Business email</label><input name="business_email" value="<?= $h($v['business_email']) ?>"></div></div>
       <div class="grid">
         <div><label>Large bottle (19 L) price, Rs.</label><input name="large_price" inputmode="decimal" value="<?= $h($v['large_price']) ?>"></div>
         <div><label>Small bottle (1.5 L) price, Rs.</label><input name="small_price" inputmode="decimal" value="<?= $h($v['small_price']) ?>"></div>

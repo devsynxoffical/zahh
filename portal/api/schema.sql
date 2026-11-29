@@ -1,4 +1,4 @@
--- Suthra Paani Management Portal - database schema
+-- ZAHH Management Portal - database schema
 -- MySQL 5.7+ / MariaDB 10.3+ (InnoDB, utf8mb4)
 
 SET NAMES utf8mb4;

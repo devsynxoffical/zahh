@@ -1,5 +1,5 @@
 <?php
-// Suthra Paani Management Portal - JSON API
+// ZAHH Management Portal - JSON API
 // Routes: index.php?r=<resource>[/<id>[/<action>]]
 declare(strict_types=1);
 

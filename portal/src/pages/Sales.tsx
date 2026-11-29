@@ -252,7 +252,7 @@ export function InvoicePreview({ d }: { d: any }) {
   return (
     <div className="doc-preview">
       <div className="doc-head">
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}><img src={biz.logo || 'logo.svg'} alt="" /><div><b style={{ fontSize: 17 }}>{biz.business_name}</b><div className="small" style={{ opacity: .85 }}>{biz.business_address}</div><div className="small" style={{ opacity: .85 }}>{phone(biz.business_phone)} {biz.business_email}</div></div></div>
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}><img src={biz.logo || 'logo.png'} alt="" /><div><b style={{ fontSize: 17 }}>{biz.business_name}</b><div className="small" style={{ opacity: .85 }}>{biz.business_address}</div><div className="small" style={{ opacity: .85 }}>{phone(biz.business_phone)} {biz.business_email}</div></div></div>
         <div style={{ textAlign: 'right' }}><b style={{ fontSize: 18, letterSpacing: '.05em' }}>INVOICE</b><div>{inv.invoice_no}</div><div className="small">Date: {dmy(inv.invoice_date)}</div><div style={{ marginTop: 4 }}><Badge s={d.status === 'cancelled' ? 'cancelled' : inv.status} /></div></div>
       </div>
       <div className="doc-body">

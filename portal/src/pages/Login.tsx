@@ -19,7 +19,7 @@ export function Login({ onDone }: { onDone: () => void }) {
   return (
     <div className="login">
       <form className="card" onSubmit={submit}>
-        <div className="logo"><img src="logo.svg" alt="" /><h2>Suthra Paani</h2><div className="muted">Management Portal · Sign in</div></div>
+        <div className="logo"><img src="logo.png" alt="ZAHH" /><h2>Management Portal</h2><div className="muted">Sign in to continue</div></div>
         <div className="form">
           {err && <div className="alert err">{err}</div>}
           <Field label="Username"><input className="input" autoComplete="username" autoCapitalize="none" value={u} onChange={(e) => setU(e.target.value)} required autoFocus /></Field>

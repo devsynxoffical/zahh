@@ -1,6 +1,6 @@
-# Suthra Paani Management Portal
+# ZAHH Management Portal
 
-Water bottle distribution management (ERP) for Suthra Paani: customers, daily sales, invoices, payments,
+Water bottle distribution management (ERP) for ZAHH: customers, daily sales, invoices, payments,
 bottle deliveries and returns, inventory, expenses, vendors, staff and riders, accounts and reports.
 
 - **Backend:** PHP 8 + MySQL/MariaDB (runs on normal cPanel hosting, no extra software needed)
@@ -12,7 +12,7 @@ bottle deliveries and returns, inventory, expenses, vendors, staff and riders, a
 1. **Database.** In cPanel → *MySQL Databases*: create a database and a user, then add the user to the
    database with **ALL PRIVILEGES**. (Your database `devsynxc_zahh` and user `devsynxc_zahh` already exist.
    Change that user's password there, because it was shared in chat.)
-2. **Upload.** Download `release/suthra-paani-portal.zip` from this repository. In cPanel → *File Manager*,
+2. **Upload.** Download `release/zahh-portal.zip` from this repository. In cPanel → *File Manager*,
    create a folder such as `public_html/portal`, upload the zip into it and choose **Extract**.
 3. **Run setup.** Open `https://YOUR-DOMAIN/portal/api/install.php`. Enter:
    - Database host `localhost`, database name, database user and password
@@ -39,7 +39,7 @@ The database password is saved only on your server in `api/config.php` (never in
 
 ## Business rules built in
 - Every sale belongs to a customer, or is marked walk-in (walk-ins must pay in full).
-- Invoice numbers are automatic and unique (e.g. `SP-000001`).
+- Invoice numbers are automatic and unique (e.g. `ZAHH-000001`).
 - Payments are applied to the chosen invoice, then opening balance, then oldest invoices. Extra money is kept as advance
   and applied to the next invoice automatically. An invoice is **paid only when its full amount is received**.
 - Revenue is counted once when invoiced. Cash/bank change only when money is received or paid.
@@ -52,6 +52,6 @@ The database password is saved only on your server in `api/config.php` (never in
 ```bash
 cd portal
 npm install
-npm run build        # builds dist/ and release/suthra-paani-portal.zip
+npm run build        # builds dist/ and release/zahh-portal.zip
 ```
 Local test: `php -S 127.0.0.1:8098 -t dist`, then open `/api/install.php`.

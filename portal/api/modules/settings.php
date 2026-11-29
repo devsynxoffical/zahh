@@ -141,7 +141,7 @@ function route_backup(string $method, ?int $id, string $action): void {
     if ($method === 'GET') {
         audit('backup', 'database', null);
         $pdo = db();
-        $out = "-- Suthra Paani Portal backup " . date('d-m-Y H:i') . " (Asia/Karachi)\nSET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS=0;\n";
+        $out = "-- ZAHH Portal backup " . date('d-m-Y H:i') . " (Asia/Karachi)\nSET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS=0;\n";
         foreach (BACKUP_TABLES as $t) {
             $out .= "DELETE FROM `$t`;\n";
             $rows = all("SELECT * FROM `$t`");
@@ -156,7 +156,7 @@ function route_backup(string $method, ?int $id, string $action): void {
         }
         $out .= "SET FOREIGN_KEY_CHECKS=1;\n";
         header('Content-Type: application/sql; charset=utf-8');
-        header('Content-Disposition: attachment; filename="suthra-paani-backup-' . date('Y-m-d-His') . '.sql"');
+        header('Content-Disposition: attachment; filename="zahh-backup-' . date('Y-m-d-His') . '.sql"');
         echo $out;
         exit;
     }
@@ -164,7 +164,7 @@ function route_backup(string $method, ?int $id, string $action): void {
         $b = body();
         if (($b['confirm'] ?? '') !== 'RESTORE') throw new ApiError('Type RESTORE to confirm.', 422);
         $sql = (string)($b['sql'] ?? '');
-        if (!str_starts_with($sql, '-- Suthra Paani Portal backup')) throw new ApiError('This is not a Suthra Paani backup file.', 422);
+        if (!str_starts_with($sql, '-- ZAHH Portal backup')) throw new ApiError('This is not a ZAHH backup file.', 422);
         // Only allow the statement types our own backup writes, on our own tables.
         $stmts = split_sql($sql);
         $allowed = '/^(SET NAMES utf8mb4|SET FOREIGN_KEY_CHECKS=[01]|DELETE FROM `(' . implode('|', BACKUP_TABLES) . ')`|INSERT INTO `(' . implode('|', BACKUP_TABLES) . ')` \()/';

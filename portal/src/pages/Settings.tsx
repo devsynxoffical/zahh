@@ -82,13 +82,13 @@ function BusinessSettings() {
         <div className="row2"><Field label="Phone"><input className="input" value={f.business_phone} onChange={(e) => set('business_phone', e.target.value)} /></Field><Field label="WhatsApp"><input className="input" value={f.business_whatsapp} onChange={(e) => set('business_whatsapp', e.target.value)} /></Field></div>
         <Field label="Email"><input className="input" value={f.business_email} onChange={(e) => set('business_email', e.target.value)} /></Field>
         <Field label="Address"><input className="input" value={f.business_address} onChange={(e) => set('business_address', e.target.value)} /></Field>
-        <div className="row2"><Field label="Invoice number prefix" help="e.g. SP- gives SP-000123"><input className="input" value={f.invoice_prefix} onChange={(e) => set('invoice_prefix', e.target.value)} /></Field><Field label="Bottle alert after (days)"><input className="input num" value={f.bottle_alert_days} onChange={(e) => set('bottle_alert_days', e.target.value.replace(/\D/g, ''))} /></Field></div>
+        <div className="row2"><Field label="Invoice number prefix" help="e.g. ZAHH- gives ZAHH-000123"><input className="input" value={f.invoice_prefix} onChange={(e) => set('invoice_prefix', e.target.value)} /></Field><Field label="Bottle alert after (days)"><input className="input num" value={f.bottle_alert_days} onChange={(e) => set('bottle_alert_days', e.target.value.replace(/\D/g, ''))} /></Field></div>
         <Field label="Invoice footer message"><textarea className="input" value={f.invoice_footer} onChange={(e) => set('invoice_footer', e.target.value)} /></Field>
         <Field label="Public portal address (optional)" help="e.g. https://yourdomain.com/portal/ — used in WhatsApp invoice links. Leave blank to use the current address."><input className="input" value={f.public_url} onChange={(e) => set('public_url', e.target.value)} /></Field>
       </div>
       <div className="form">
         <h3>Logo</h3>
-        <div className="btns"><img src={f.logo || 'logo.svg'} alt="" style={{ width: 64, height: 64, borderRadius: 14, objectFit: 'contain', border: '1px solid var(--line)' }} />
+        <div className="btns"><img src={f.logo || 'logo.png'} alt="" style={{ width: 64, height: 64, borderRadius: 14, objectFit: 'contain', border: '1px solid var(--line)' }} />
           <label className="btn ghost"><Icon name="upload" /> Upload logo<input type="file" accept="image/png,image/jpeg" hidden onChange={(e) => pickLogo(e.target.files?.[0])} /></label>
           {f.logo && <button className="btn ghost" onClick={async () => { await post('settings/logo', { logo: '' }); await reloadMe(); reload(); }}>Use default</button>}</div>
         <h3 style={{ marginTop: 10 }}>Opening balances</h3>

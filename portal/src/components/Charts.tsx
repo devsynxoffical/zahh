@@ -6,7 +6,7 @@ ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, LineElement
 ChartJS.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
 ChartJS.defaults.color = '#5b6b82';
 
-export const C = { navy: '#0b2a5b', blue: '#2563eb', sky: '#60a5fa', green: '#16a34a', mint: '#4ade80', amber: '#f59e0b', red: '#ef4444', grey: '#cbd5e1' };
+export const C = { navy: '#152759', blue: '#2563eb', sky: '#60a5fa', green: '#16a34a', mint: '#4ade80', amber: '#f59e0b', red: '#ef4444', grey: '#cbd5e1' };
 export const PALETTE = [C.blue, C.green, C.navy, C.sky, C.mint, C.amber, '#8b5cf6', '#14b8a6', '#f97316', '#64748b', '#ec4899', '#0ea5e9'];
 
 type DS = { label: string; data: number[]; color: string; type?: 'bar' | 'line'; fill?: boolean };

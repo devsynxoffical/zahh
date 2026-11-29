@@ -131,7 +131,7 @@ export default function App() {
     <AppCtx.Provider value={ctx}>
       <div className="shell">
         <aside className="sidebar">
-          <div className="brand"><img src={me.business.logo || 'logo.svg'} alt="" /><div><b>{me.business.business_name}</b><small>Management Portal</small></div></div>
+          <div className="brand"><img src={me.business.logo || 'logo.png'} alt="" /><div><b>{me.business.business_name}</b><small>Management Portal</small></div></div>
           <nav className="nav">
             {SIDEBAR.map((g) => (
               <div key={g.group}>
@@ -146,7 +146,7 @@ export default function App() {
           <header className="topbar">
             {found?.r.backTo || (route.path !== '/' && !bottom.some((b) => b.to === route.path)) ? (
               <button className="back" onClick={() => back(found?.r.backTo || '/')} aria-label="Back"><Icon name="back" size={20} /></button>
-            ) : <img className="mobile-brand" src={me.business.logo || 'logo.svg'} alt="" />}
+            ) : <img className="mobile-brand" src={me.business.logo || 'logo.png'} alt="" />}
             <h1>{title}</h1>
             <a className="back show-sm" href="#/more" aria-label="All modules"><Icon name="grid" size={18} /></a>
             <div className="user"><span>{me.user.name}</span><a href="#/settings?tab=account" className="avatar" title="My account" style={{ color: '#fff' }}>{initials(me.user.name)}</a></div>

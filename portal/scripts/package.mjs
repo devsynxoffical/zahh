@@ -12,6 +12,6 @@ writeFileSync(`${out}/uploads/index.html`, '');
 rmSync(`${out}/config.php`, { force: true });
 rmSync('release', { recursive: true, force: true });
 mkdirSync('release', { recursive: true });
-execSync('cd dist && zip -qr ../release/suthra-paani-portal.zip .', { stdio: 'inherit' });
-console.log('Created release/suthra-paani-portal.zip');
+execSync('cd dist && zip -qr ../release/zahh-portal.zip .', { stdio: 'inherit' });
+console.log('Created release/zahh-portal.zip');
 if (existsSync(`${out}/config.php`)) throw new Error('config.php must not be packaged');

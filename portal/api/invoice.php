@@ -19,7 +19,7 @@ $items = all('SELECT * FROM sale_items WHERE sale_id = ? ORDER BY id', [$sale['i
 $cust = $sale['customer_id'] ? one('SELECT c.*, a.name area_name FROM customers c LEFT JOIN areas a ON a.id = c.area_id WHERE c.id = ?', [$sale['customer_id']]) : null;
 $custBal = $cust ? customer_balance((int)$cust['id']) : 0.0;
 $biz = [
-    'name' => setting('business_name', 'Suthra Paani'), 'tagline' => setting('business_tagline', ''), 'phone' => setting('business_phone', ''),
+    'name' => setting('business_name', 'ZAHH'), 'tagline' => setting('business_tagline', ''), 'phone' => setting('business_phone', ''),
     'email' => setting('business_email', ''), 'address' => setting('business_address', ''), 'logo' => setting('logo', ''), 'footer' => setting('invoice_footer', ''),
 ];
 $m = fn($v) => 'Rs. ' . number_format((float)$v, (fmod((float)$v, 1.0) == 0.0) ? 0 : 2);
@@ -36,22 +36,22 @@ $badge = ['paid' => '#16a34a', 'partial' => '#d97706', 'unpaid' => '#dc2626', 'c
 <style>
 body{margin:0;background:#eef3f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14213d}
 .wrap{max-width:760px;margin:16px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(11,42,91,.08)}
-.head{background:#0b2a5b;color:#fff;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.head img{height:54px;width:auto;background:#fff;border-radius:10px;padding:4px}.biz h1{margin:6px 0 2px;font-size:22px}.biz p{margin:2px 0;opacity:.85;font-size:13px}
+.head{background:#152759;color:#fff;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.head img{height:64px;width:auto}.biz h1{margin:6px 0 2px;font-size:22px}.biz p{margin:2px 0;opacity:.85;font-size:13px}
 .meta{text-align:right}.meta h2{margin:0;font-size:24px;letter-spacing:.06em}.meta p{margin:3px 0;font-size:13px;opacity:.9}
 .badge{display:inline-block;padding:4px 12px;border-radius:99px;background:<?= $badge ?>;color:#fff;font-weight:700;font-size:12px;text-transform:uppercase;margin-top:6px}
 .body{padding:22px 24px}.to{font-size:14px;line-height:1.5;margin-bottom:16px}.to b{font-size:16px}
-table{width:100%;border-collapse:collapse;font-size:14px}th{background:#f1f5fb;text-align:left;padding:10px;color:#0b2a5b}td{padding:10px;border-bottom:1px solid #e5ebf3}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#f1f5fb;text-align:left;padding:10px;color:#152759}td{padding:10px;border-bottom:1px solid #e5ebf3}
 .r{text-align:right}.sum{margin-left:auto;max-width:340px;margin-top:16px}.sum div{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
-.sum .tot{font-weight:800;font-size:17px;border-top:2px solid #0b2a5b;padding-top:10px;margin-top:4px}.foot{padding:16px 24px 24px;color:#5b6b82;font-size:13px;text-align:center}
-.print{display:block;margin:0 auto 24px;background:#0b2a5b;color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;font-size:15px}
+.sum .tot{font-weight:800;font-size:17px;border-top:2px solid #152759;padding-top:10px;margin-top:4px}.foot{padding:16px 24px 24px;color:#5b6b82;font-size:13px;text-align:center}
+.print{display:block;margin:0 auto 24px;background:#152759;color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;font-size:15px}
 @media print{body{background:#fff}.wrap{box-shadow:none;margin:0}.print{display:none}}
 @media(max-width:560px){.meta{text-align:left}.head,.body{padding:18px}}
 </style></head><body>
 <div class="wrap">
   <div class="head">
     <div class="biz">
-      <?php if ($biz['logo']): ?><img src="<?= $h($biz['logo']) ?>" alt=""><?php endif; ?>
+      <img src="<?= $h($biz['logo'] ?: '../logo.png') ?>" alt="">
       <h1><?= $h($biz['name']) ?></h1>
       <?php if ($biz['tagline']): ?><p><?= $h($biz['tagline']) ?></p><?php endif; ?>
       <p><?= $h($biz['address']) ?></p>

@@ -118,7 +118,7 @@ function route_sales(string $method, ?int $id, string $action): void {
             $sale['created_by'] = uid();
             $sid = insert('sales', $sale);
             foreach ($d['items'] as $it) insert('sale_items', $it + ['sale_id' => $sid]);
-            $prefix = setting('invoice_prefix', 'SP-') ?: 'SP-';
+            $prefix = setting('invoice_prefix', 'ZAHH-') ?: 'ZAHH-';
             $invNo = next_number('invoice', $prefix, 6);
             $iid = insert('invoices', ['invoice_no' => $invNo, 'sale_id' => $sid, 'customer_id' => $sale['customer_id'], 'invoice_date' => $sale['sale_date'],
                 'total' => $sale['total'], 'previous_balance' => $prev, 'public_token' => bin2hex(random_bytes(16))]);
@@ -266,7 +266,7 @@ function send_mail_with_pdf(string $to, string $subject, string $message, string
     $pdf = base64_decode(preg_replace('#^data:application/pdf;[^,]*,#', '', $pdfBase64), true);
     if ($pdf === false || !str_starts_with($pdf, '%PDF')) throw new ApiError('PDF attachment is invalid.', 422);
     if (strlen($pdf) > 5000000) throw new ApiError('PDF is too large to email.', 422);
-    $name = str_replace(["\r", "\n", '"'], '', (string)setting('business_name', 'Suthra Paani'));
+    $name = str_replace(["\r", "\n", '"'], '', (string)setting('business_name', 'ZAHH'));
     $boundary = 'b' . bin2hex(random_bytes(12));
     $headers = "From: \"$name\" <$from>\r\nReply-To: $from\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$boundary\"";
     $bodyTxt = "--$boundary\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n$message\r\n"
