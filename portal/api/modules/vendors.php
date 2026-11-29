@@ -69,7 +69,10 @@ function route_purchases(string $method, ?int $id, string $action): void {
         if (!$vid || !one('SELECT id FROM vendors WHERE id = ?', [$vid])) throw new ApiError('Select a vendor.', 422);
         $bt = id_($b['bottle_type_id'] ?? null);
         $qty = num($b['qty'] ?? null, 'Quantity', 0.01, null, true);
-        if ($bt && floor($qty) != $qty) throw new ApiError('Bottle quantity must be a whole number.', 422);
+        if ($bt && floor($qty) != $qty) throw new ApiError('Quantity must be a whole number for products.', 422);
+        $unit = enum_($b['unit'] ?? '', ['pet', 'bottle'], 'Unit', 'pet');
+        $pack = $bt ? max(1, (int)val('SELECT pack_size FROM bottle_types WHERE id = ?', [$bt])) : 1;
+        $stockBottles = (int)$qty * ($unit === 'pet' ? $pack : 1);
         $price = num($b['unit_price'] ?? null, 'Unit price', 0, null, true);
         $row = [
             'vendor_id' => $vid,
@@ -77,15 +80,16 @@ function route_purchases(string $method, ?int $id, string $action): void {
             'item' => s($b['item'] ?? '', 160, true, 'Item'),
             'bottle_type_id' => $bt,
             'stock_state' => enum_($b['stock_state'] ?? '', ['empty', 'full'], 'Stock state', 'empty'),
+            'unit' => $unit,
             'qty' => $qty, 'unit_price' => $price, 'total' => money($qty * $price),
             'category_id' => id_($b['category_id'] ?? null),
             'notes' => s($b['notes'] ?? '', 2000),
             'created_by' => uid(),
         ];
-        $nid = tx(function () use ($row, $bt, $qty) {
+        $nid = tx(function () use ($row, $bt, $stockBottles) {
             $nid = insert('purchases', $row);
             if ($bt) add_movement(['movement_date' => $row['purchase_date'], 'type' => 'purchase', 'bottle_type_id' => $bt, 'purchase_id' => $nid,
-                'qty' => (int)$qty, 'notes' => 'Purchased: ' . $row['item']] + movement_deltas('purchase', (int)$qty, 'customer', $row['stock_state']));
+                'qty' => $stockBottles, 'notes' => 'Purchased: ' . $row['item']] + movement_deltas('purchase', $stockBottles, 'customer', $row['stock_state']));
             audit('create', 'purchase', $nid, $row);
             return $nid;
         });

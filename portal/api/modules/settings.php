@@ -6,7 +6,8 @@ function route_lookups(string $method, ?int $id, string $action): void {
     require_login();
     respond([
         'areas' => all('SELECT id, name, active FROM areas ORDER BY name'),
-        'bottle_types' => all('SELECT id, name, size_label, default_price, returnable, active FROM bottle_types ORDER BY sort_order, id'),
+        'bottle_types' => all('SELECT id, name, size_label, pack_size, default_price, bottle_price, returnable, active FROM bottle_types ORDER BY sort_order, id'),
+        'has_returnable' => (bool)val('SELECT COUNT(*) FROM bottle_types WHERE returnable = 1 AND active = 1'),
         'categories' => all('SELECT id, name, is_direct_cost, active FROM expense_categories ORDER BY name'),
         'staff' => all("SELECT id, name, job_role, phone, status FROM staff ORDER BY name"),
         'vendors' => all("SELECT id, name, phone, status FROM vendors ORDER BY name"),
@@ -65,7 +66,9 @@ function route_bottle_types(string $method, ?int $id, string $action): void {
     $row = [
         'name' => s($b['name'] ?? '', 60, true, 'Name'),
         'size_label' => s($b['size_label'] ?? '', 30) ?? '',
-        'default_price' => num($b['default_price'] ?? 0, 'Price'),
+        'pack_size' => int_($b['pack_size'] ?? 1, 'Bottles per pet', 1, true),
+        'default_price' => num($b['default_price'] ?? 0, 'Price per pet'),
+        'bottle_price' => num($b['bottle_price'] ?? 0, 'Price per loose bottle'),
         'returnable' => !empty($b['returnable']) ? 1 : 0,
         'active' => array_key_exists('active', $b) ? (!empty($b['active']) ? 1 : 0) : 1,
         'sort_order' => int_($b['sort_order'] ?? 0, 'Sort order'),
@@ -133,28 +136,13 @@ function route_audit(string $method, ?int $id, string $action): void {
     respond(all("SELECT * FROM audit_logs WHERE $where ORDER BY id DESC LIMIT 500", $p));
 }
 
-const BACKUP_TABLES = ['settings', 'counters', 'staff', 'users', 'areas', 'bottle_types', 'expense_categories', 'customers', 'orders', 'sales',
-    'sale_items', 'invoices', 'payments', 'payment_allocations', 'vendors', 'purchases', 'vendor_payments', 'expenses', 'bottle_movements', 'audit_logs'];
+require_once __DIR__ . '/../lib/backup.php';
 
 function route_backup(string $method, ?int $id, string $action): void {
     require_role('admin');
     if ($method === 'GET') {
         audit('backup', 'database', null);
-        $pdo = db();
-        $out = "-- ZAHH Portal backup " . date('d-m-Y H:i') . " (Asia/Karachi)\nSET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS=0;\n";
-        foreach (BACKUP_TABLES as $t) {
-            $out .= "DELETE FROM `$t`;\n";
-            $rows = all("SELECT * FROM `$t`");
-            foreach (array_chunk($rows, 200) as $chunk) {
-                $cols = '`' . implode('`,`', array_keys($chunk[0])) . '`';
-                $vals = [];
-                foreach ($chunk as $r) {
-                    $vals[] = '(' . implode(',', array_map(fn($v) => $v === null ? 'NULL' : $pdo->quote((string)$v), array_values($r))) . ')';
-                }
-                $out .= "INSERT INTO `$t` ($cols) VALUES\n" . implode(",\n", $vals) . ";\n";
-            }
-        }
-        $out .= "SET FOREIGN_KEY_CHECKS=1;\n";
+        $out = build_backup_sql();
         header('Content-Type: application/sql; charset=utf-8');
         header('Content-Disposition: attachment; filename="zahh-backup-' . date('Y-m-d-His') . '.sql"');
         echo $out;

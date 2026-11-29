@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { get } from '../lib/api';
-import { dmy, monthLabel, n0, rs } from '../lib/format';
+import { dmy, fmtPack, monthLabel, n0, rs } from '../lib/format';
 import { Icon } from '../components/Icon';
 import { BarChart, C, DonutChart, HBarChart, LineChart } from '../components/Charts';
 import { Badge, Empty, ErrorBox, Spinner, Stat, useApp, useLoad } from '../components/ui';
@@ -36,11 +36,27 @@ export function Dashboard() {
         </div>
       </div>
 
+      <div className="card">
+        <div className="card-head"><h3>Pets sold</h3><a className="btn ghost sm" href="#/reports/bottle-movements">Details</a></div>
+        <div className="grid g2">
+          {d.products.map((p: any) => (
+            <div className="calc num" key={p.id}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}><b style={{ fontSize: 15 }}>{p.name}</b><span className="badge blue">1 pet = {p.pack_size} bottles</span></div>
+              <div className="line"><span>Today</span><span className="b">{n0(p.pets_today)} pets{+p.loose_today ? ` + ${n0(p.loose_today)} loose` : ''}</span></div>
+              <div className="line"><span>This month</span><span className="b">{n0(p.pets_month)} pets{+p.loose_month ? ` + ${n0(p.loose_month)} loose` : ''}</span></div>
+              <div className="line small"><span className="muted">Bottles this month</span><span>{n0(p.bottles_month)} · {rs(p.value_month)}</span></div>
+              <div className={'line total ' + (p.stock.full < 0 ? 'due' : '')}><span>Stock ready</span><span>{fmtPack(p.stock.full, p.pack_size)}</span></div>
+            </div>
+          ))}
+        </div>
+        {d.products.length > 1 && <div className="small muted" style={{ marginTop: 8 }}>All products: <b>{n0(c.pets_today)}</b> pets today · <b>{n0(c.pets_month)}</b> pets this month</div>}
+      </div>
+
       <div className="quick">
         <a href="#/sales/new"><span><Icon name="cart" /></span>Add Daily Sale</a>
         <a href="#/payments/new"><span><Icon name="cash" /></span>Add Payment</a>
         <a href="#/customers/new"><span><Icon name="users" /></span>Add Customer</a>
-        <a href="#/returns?new=1"><span><Icon name="return" /></span>Bottle Return</a>
+        {d.has_returnable ? <a href="#/returns?new=1"><span><Icon name="return" /></span>Bottle Return</a> : <a href="#/inventory"><span><Icon name="box" /></span>Stock</a>}
         {can('manager') ? <a href="#/expenses?new=1"><span><Icon name="receipt" /></span>Add Expense</a> : <a href="#/deliveries"><span><Icon name="truck" /></span>Deliveries</a>}
         <a href="#/sales/new"><span><Icon name="invoice" /></span>Create Invoice</a>
       </div>
@@ -52,15 +68,15 @@ export function Dashboard() {
         {full && <Stat icon="wallet" label="Profit (month)" value={rs(c.profit_month)} tone={c.profit_month >= 0 ? 'green' : 'red'} hint={`Margin ${c.margin_month}%`} href="#/accounts" />}
         <Stat icon="cash" label="Payments received (month)" value={rs(c.payments_month)} tone="green" hint={`${rs(c.payments_today)} today`} href="#/payments" />
         <Stat icon="alert" label="Outstanding payments" value={rs(c.outstanding)} tone="red" hint={`${c.debtors} customers owe`} href="#/payments?tab=lists" />
-        <Stat icon="truck" label="Bottles delivered (month)" value={n0(c.delivered_month)} hint={`${c.delivered_today} today`} href="#/reports/bottle-movements" />
-        <Stat icon="return" label="Bottles returned (month)" value={n0(c.returned_month)} tone="green" hint={`${c.returned_today} today`} href="#/returns" />
-        <Stat icon="bottle" label="Filled bottles in stock" value={n0(c.stock_full)} tone={c.stock_full < 0 ? 'red' : 'navy'} hint={`${c.stock_empty} empty in stock`} href="#/inventory" />
-        <Stat icon="users" label="Bottles not returned" value={n0(c.with_customers)} tone="amber" hint={`${c.bottle_alerts} overdue customers`} href="#/returns?tab=alerts" />
+        <Stat icon="box" label="Pets sold today" value={n0(c.pets_today)} hint={`${n0(c.delivered_today)} bottles`} href="#/reports/bottle-movements" />
+        <Stat icon="box" label="Pets sold (month)" value={n0(c.pets_month)} tone="green" hint={`${n0(c.delivered_month)} bottles`} href="#/reports/bottle-movements" />
+        <Stat icon="bottle" label="Empty bottles in stock" value={n0(c.stock_empty)} tone="navy" hint="Ready for filling" href="#/inventory" />
+        {d.has_returnable && <Stat icon="users" label="Bottles not returned" value={n0(c.with_customers)} tone="amber" hint={`${c.bottle_alerts} overdue customers`} href="#/returns?tab=alerts" />}
         <Stat icon="users" label="Active customers" value={n0(c.active_customers)} href="#/customers" />
         <Stat icon="calendar" label="Daily orders" value={n0(c.orders_today + c.pending_orders_today)} hint={`${c.pending_orders_today} pending delivery`} href="#/deliveries" />
       </div>
 
-      {c.bottle_alerts > 0 && <a className="alert warn" href="#/returns?tab=alerts"><Icon name="alert" size={18} /><div>{c.bottle_alerts} customer(s) have not returned bottles for {business.bottle_alert_days}+ days. Tap to view.</div></a>}
+      {d.has_returnable && c.bottle_alerts > 0 && <a className="alert warn" href="#/returns?tab=alerts"><Icon name="alert" size={18} /><div>{c.bottle_alerts} customer(s) have not returned bottles for {business.bottle_alert_days}+ days. Tap to view.</div></a>}
 
       <div className="grid g2">
         {full && <div className="card"><div className="card-head"><h3>Monthly profit &amp; loss</h3><span className="sub">Last 12 months</span></div>
@@ -74,12 +90,12 @@ export function Dashboard() {
             { label: 'Sales', data: d.daily.map((x: any) => +x.revenue), color: C.blue },
             { label: 'Collected', data: d.daily.map((x: any) => +x.received), color: C.green, fill: false },
           ]} /></div></div>
-        <div className="card"><div className="card-head"><h3>Average bottle deliveries by day</h3><span className="sub">Last 8 weeks</span></div>
-          <div className="chart-box sm"><BarChart isMoney={false} labels={d.weekday.map((w: any) => w.day)} sets={[{ label: 'Avg bottles', data: d.weekday.map((w: any) => w.avg), color: C.navy }]} /></div></div>
-        <div className="card"><div className="card-head"><h3>Bottle deliveries &amp; returns</h3><span className="sub">Last 6 months</span></div>
+        <div className="card"><div className="card-head"><h3>Average pets sold by day</h3><span className="sub">Last 8 weeks</span></div>
+          <div className="chart-box sm"><BarChart isMoney={false} labels={d.weekday.map((w: any) => w.day)} sets={[{ label: 'Avg pets', data: d.weekday.map((w: any) => w.avg), color: C.navy }]} /></div></div>
+        <div className="card"><div className="card-head"><h3>{d.has_returnable ? 'Pets sold & bottles returned' : 'Pets sold per month'}</h3><span className="sub">Last 6 months</span></div>
           <div className="chart-box sm"><BarChart isMoney={false} labels={d.bottles_monthly.map((m: any) => monthLabel(m.period))} sets={[
-            { label: 'Delivered', data: d.bottles_monthly.map((m: any) => m.delivered), color: C.blue },
-            { label: 'Returned', data: d.bottles_monthly.map((m: any) => m.returned), color: C.green },
+            { label: 'Pets sold', data: d.bottles_monthly.map((m: any) => m.delivered), color: C.blue },
+            ...(d.has_returnable ? [{ label: 'Returned', data: d.bottles_monthly.map((m: any) => m.returned), color: C.green }] : []),
           ]} /></div></div>
         <div className="card"><div className="card-head"><h3>Top customers</h3><span className="sub">This month</span></div>
           {d.top_customers.length ? <div className="chart-box sm"><HBarChart labels={d.top_customers.map((x: any) => x.name)} data={d.top_customers.map((x: any) => +x.total)} /></div> : <Empty text="No sales this month yet." />}</div>
@@ -87,9 +103,9 @@ export function Dashboard() {
           {d.areas.length ? <div className="chart-box sm"><DonutChart labels={d.areas.map((x: any) => x.name)} data={d.areas.map((x: any) => +x.total)} /></div> : <Empty text="No sales this month yet." />}</div>
         {full && <div className="card"><div className="card-head"><h3>Expenses by category</h3><span className="sub">This month</span></div>
           {d.expense_categories.length ? <div className="chart-box sm"><DonutChart labels={d.expense_categories.map((x: any) => x.name)} data={d.expense_categories.map((x: any) => +x.total)} /></div> : <Empty text="No expenses this month." />}</div>}
-        <div className="card"><div className="card-head"><h3>Bottle price breakdown</h3><span className="sub">This month</span></div>
+        <div className="card"><div className="card-head"><h3>Sales by product &amp; price</h3><span className="sub">This month</span></div>
           {d.bottle_breakdown.length ? <div className="list">{d.bottle_breakdown.map((b: any, i: number) => (
-            <div className="li" key={i}><div className="dot"><Icon name="bottle" size={18} /></div><div className="grow"><div className="t1">{b.name}</div><div className="t2">{n0(b.qty)} sold × {rs(b.price)}</div></div><div className="amt num">{rs(b.total)}</div></div>
+            <div className="li" key={i}><div className="dot"><Icon name="bottle" size={18} /></div><div className="grow"><div className="t1">{b.name}</div><div className="t2">{n0(b.qty)} {b.unit === 'pet' ? 'pets' : b.unit === 'bottle' ? 'loose bottles' : ''} sold × {rs(b.price)}</div></div><div className="amt num">{rs(b.total)}</div></div>
           ))}</div> : <Empty text="No sales this month yet." />}</div>
         <div className="card"><div className="card-head"><h3>Monthly cash inflow</h3><span className="sub">Payments actually received</span></div>
           <div className="chart-box sm"><BarChart labels={d.monthly.map((m: any) => monthLabel(m.period))} sets={[{ label: 'Cash received', data: d.monthly.map((m: any) => +m.received), color: C.green }]} /></div></div>

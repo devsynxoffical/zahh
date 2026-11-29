@@ -135,12 +135,13 @@ function reallocate_for_sale(int $saleId): void {
 
 // ---------- bottle movements ----------
 /** Build the state deltas for a movement type. */
-function movement_deltas(string $type, int $qty, string $from = 'customer', string $state = 'empty'): array {
+/** Stock is counted in bottles. Only refillable (returnable) products stay "with the customer" after a sale. */
+function movement_deltas(string $type, int $qty, string $from = 'customer', string $state = 'empty', bool $returnable = false): array {
     $d = ['d_full' => 0, 'd_empty' => 0, 'd_customer' => 0, 'd_damaged' => 0, 'd_lost' => 0];
     switch ($type) {
         case 'purchase': $d[$state === 'full' ? 'd_full' : 'd_empty'] = $qty; break;
         case 'fill': $d['d_empty'] = -$qty; $d['d_full'] = $qty; break;
-        case 'delivery': $d['d_full'] = -$qty; $d['d_customer'] = $qty; break;
+        case 'delivery': $d['d_full'] = -$qty; if ($returnable) $d['d_customer'] = $qty; break;
         case 'return': $d['d_customer'] = -$qty; $d['d_empty'] = $qty; break;
         case 'customer_opening': $d['d_customer'] = $qty; break;
         case 'damage':
@@ -160,11 +161,23 @@ function stock_warning(int $btype, string $field, int $needed): ?string {
     $lvl = stock_levels($btype);
     $have = $lvl[$field];
     if ($have - $needed < 0) {
-        $name = val('SELECT name FROM bottle_types WHERE id = ?', [$btype]);
-        $label = $field === 'full' ? 'filled' : $field;
-        $msg = "Only $have $label \"$name\" bottles in stock (needed $needed).";
+        $t = one('SELECT name, pack_size FROM bottle_types WHERE id = ?', [$btype]);
+        $label = $field === 'full' ? 'ready to sell' : $field;
+        $msg = "Only " . fmt_pack($have, (int)$t['pack_size']) . " of {$t['name']} $label in stock (needed " . fmt_pack($needed, (int)$t['pack_size']) . ").";
         if (setting('enforce_stock', '0') === '1') throw new ApiError($msg . ' Record a fill or purchase first.', 422);
         return $msg;
     }
     return null;
+}
+
+/** 64 bottles with pack 6 → "10 pets + 4 bottles" */
+function fmt_pack(int $bottles, int $pack): string {
+    if ($pack <= 1) return $bottles . ' bottle' . (abs($bottles) === 1 ? '' : 's');
+    $sign = $bottles < 0 ? '-' : '';
+    $b = abs($bottles);
+    $pets = intdiv($b, $pack); $rest = $b % $pack;
+    $out = [];
+    if ($pets || !$rest) $out[] = $pets . ' pet' . ($pets === 1 ? '' : 's');
+    if ($rest) $out[] = $rest . ' bottle' . ($rest === 1 ? '' : 's');
+    return $sign . implode(' + ', $out);
 }

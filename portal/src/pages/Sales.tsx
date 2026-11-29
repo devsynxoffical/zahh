@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { get, post, put } from '../lib/api';
-import { dmy, n0, phone, rs, round2, today, toNum } from '../lib/format';
+import { dmy, n0, phone, rs, round2, today, toNum, unitWord } from '../lib/format';
 import { go } from '../lib/router';
 import { invoicePdf } from '../lib/pdf';
 import { invoiceLink } from '../lib/share';
@@ -8,8 +8,19 @@ import { Icon } from '../components/Icon';
 import { DocActions, ExportBar } from '../components/Export';
 import { ask, Badge, Col, CustomerLite, CustomerPicker, DataTable, DateRange, ErrorBox, Field, invalidateCustomers, loadCustomers, MoneyInput, presetRange, Range, Seg, Spinner, toast, toastErr, useApp, useLoad } from '../components/ui';
 
-type Item = { bottle_type_id: string; description: string; qty: string; unit_price: string; empties_collected: string };
-const blankItem = (bt = '', price = ''): Item => ({ bottle_type_id: bt, description: '', qty: '1', unit_price: price, empties_collected: '0' });
+type Item = { bottle_type_id: string; description: string; unit: 'pet' | 'bottle'; qty: string; unit_price: string; empties_collected: string };
+type Product = { id: number; pack_size: number; default_price: string; bottle_price: string; returnable: number };
+const blankItem = (bt = '', price = '', unit: 'pet' | 'bottle' = 'pet'): Item => ({ bottle_type_id: bt, description: '', unit, qty: '1', unit_price: price, empties_collected: '0' });
+/** price for a product line: per pet (customer's own price if this is their usual product) or per loose bottle */
+function priceFor(t: Product | undefined, unit: 'pet' | 'bottle', c?: CustomerLite | null): string {
+  if (!t) return '';
+  if (unit === 'pet' || +t.pack_size <= 1) {
+    if (c && String(c.bottle_type_id) === String(t.id) && +c.bottle_price > 0) return String(+c.bottle_price);
+    return String(+t.default_price);
+  }
+  return String(+t.bottle_price > 0 ? +t.bottle_price : Math.round((+t.default_price / +t.pack_size) * 100) / 100);
+}
+const defaultUnit = (t?: Product) => (t && +t.pack_size > 1 ? 'pet' : 'bottle') as 'pet' | 'bottle';
 
 export function SaleForm({ id, q }: { id?: number; q: Record<string, string> }) {
   const { lookups, business } = useApp();
@@ -20,7 +31,7 @@ export function SaleForm({ id, q }: { id?: number; q: Record<string, string> }) 
   const [walkName, setWalkName] = useState('');
   const [walkPhone, setWalkPhone] = useState('');
   const [date, setDate] = useState(today());
-  const [items, setItems] = useState<Item[]>([blankItem(types[0] ? String(types[0].id) : '', types[0] ? String(+types[0].default_price) : '')]);
+  const [items, setItems] = useState<Item[]>([blankItem(types[0] ? String(types[0].id) : '', priceFor(types[0], defaultUnit(types[0])), defaultUnit(types[0]))]);
   const [discount, setDiscount] = useState('0');
   const [delivery, setDelivery] = useState('0');
   const [received, setReceived] = useState('');
@@ -44,7 +55,7 @@ export function SaleForm({ id, q }: { id?: number; q: Record<string, string> }) 
           setWalkIn(!!+s.is_walk_in); setWalkName(s.walk_in_name || ''); setWalkPhone(phone(s.walk_in_phone));
           setCustomer(s.customer_id ? list.find((c) => c.id === +s.customer_id) || null : null);
           setDate(s.sale_date);
-          setItems(s.items.map((it: any) => ({ bottle_type_id: it.bottle_type_id ? String(it.bottle_type_id) : '', description: it.bottle_type_id ? '' : it.description, qty: String(it.qty), unit_price: String(+it.unit_price), empties_collected: String(it.empties_collected) })));
+          setItems(s.items.map((it: any) => ({ bottle_type_id: it.bottle_type_id ? String(it.bottle_type_id) : '', description: it.bottle_type_id ? '' : it.description, unit: it.unit === 'bottle' ? 'bottle' : 'pet', qty: String(it.qty), unit_price: String(+it.unit_price), empties_collected: String(it.empties_collected) })));
           setDiscount(String(+s.discount)); setDelivery(String(+s.delivery_charges)); setReceived(String(+s.received_at_sale));
           setMethod(s.sale_payment?.method || 'Cash'); setReference(s.sale_payment?.reference || ''); setRider(s.rider_id ? String(s.rider_id) : ''); setNotes(s.notes || '');
           setOldTotal(+s.total);
@@ -52,7 +63,7 @@ export function SaleForm({ id, q }: { id?: number; q: Record<string, string> }) 
         } else if (q.customer) {
           const list = await loadCustomers(true);
           const c = list.find((x) => x.id === +q.customer);
-          if (c) pickCustomer(c, q.qty ? +q.qty : undefined, q.bottle);
+          if (c) pickCustomer(c, q.qty ? +q.qty : undefined, q.bottle, q.unit);
           if (q.rider) setRider(q.rider);
         }
       } catch (e) { toastErr(e); }
@@ -60,21 +71,22 @@ export function SaleForm({ id, q }: { id?: number; q: Record<string, string> }) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  function pickCustomer(c: CustomerLite | null, qty?: number, bottle?: string) {
+  function pickCustomer(c: CustomerLite | null, qty?: number, bottle?: string, unit?: string) {
     setCustomer(c);
     if (!c) return;
     const bt = bottle || (c.bottle_type_id ? String(c.bottle_type_id) : items[0]?.bottle_type_id || '');
     const t = types.find((x) => String(x.id) === bt);
-    const price = +c.bottle_price > 0 && (!bottle || bt === String(c.bottle_type_id)) ? String(+c.bottle_price) : t?.default_price ? String(+t.default_price) : '';
-    setItems((list) => [{ ...list[0] ?? blankItem(), bottle_type_id: bt, unit_price: price, qty: qty ? String(qty) : list[0]?.qty || '1' }, ...list.slice(1)]);
+    const u = unit === 'bottle' ? 'bottle' : defaultUnit(t);
+    setItems((list) => [{ ...(list[0] ?? blankItem()), bottle_type_id: bt, unit: u, unit_price: priceFor(t, u, c), qty: qty ? String(qty) : list[0]?.qty || '1' }, ...list.slice(1)]);
   }
 
   const setItem = (i: number, patch: Partial<Item>) => setItems((l) => l.map((it, j) => (j === i ? { ...it, ...patch } : it)));
   const onType = (i: number, bt: string) => {
     const t = types.find((x) => String(x.id) === bt);
-    const custPrice = customer && String(customer.bottle_type_id) === bt && +customer.bottle_price > 0 ? String(+customer.bottle_price) : '';
-    setItem(i, { bottle_type_id: bt, unit_price: custPrice || (t ? String(+t.default_price) : items[i].unit_price), empties_collected: '0' });
+    const u = defaultUnit(t);
+    setItem(i, { bottle_type_id: bt, unit: u, unit_price: t ? priceFor(t, u, customer) : items[i].unit_price, empties_collected: '0' });
   };
+  const onUnit = (i: number, u: 'pet' | 'bottle') => setItem(i, { unit: u, unit_price: priceFor(typeOf(items[i].bottle_type_id), u, customer) });
 
   const calc = useMemo(() => {
     const lines = items.map((it) => round2(toNum(it.qty) * toNum(it.unit_price)));
@@ -95,7 +107,7 @@ export function SaleForm({ id, q }: { id?: number; q: Record<string, string> }) 
     if (walkIn && Math.abs(calc.rec - calc.final) > 0.004) return setErr(`Walk-in sales must be paid in full: ${rs(calc.final)}.`);
     const body = {
       customer_id: walkIn ? null : customer!.id, is_walk_in: walkIn ? 1 : 0, walk_in_name: walkName, walk_in_phone: walkPhone, sale_date: date,
-      items: items.map((it) => ({ bottle_type_id: it.bottle_type_id || null, description: it.bottle_type_id ? '' : it.description, qty: it.qty, unit_price: it.unit_price || 0, empties_collected: it.empties_collected || 0 })),
+      items: items.map((it) => ({ bottle_type_id: it.bottle_type_id || null, description: it.bottle_type_id ? '' : it.description, unit: it.unit, qty: it.qty, unit_price: it.unit_price || 0, empties_collected: it.empties_collected || 0 })),
       discount: discount || 0, delivery_charges: delivery || 0, amount_received: received || 0, payment_method: method, payment_reference: reference,
       rider_id: rider || null, order_id: orderId || null, notes,
     };
@@ -135,23 +147,26 @@ export function SaleForm({ id, q }: { id?: number; q: Record<string, string> }) 
             const t = typeOf(it.bottle_type_id);
             return (
               <div className="item-row" key={i}>
-                <Field label="Bottle size / product" className="span2">
+                <Field label="Product" className="span2">
                   <select className="input" value={it.bottle_type_id} onChange={(e) => onType(i, e.target.value)}>
                     {types.map((t) => <option key={t.id} value={t.id}>{t.name}{t.size_label ? ` (${t.size_label})` : ''}</option>)}
                     <option value="">Custom product…</option>
                   </select>
                   {!it.bottle_type_id && <input className="input" style={{ marginTop: 6 }} placeholder="Product name" value={it.description} onChange={(e) => setItem(i, { description: e.target.value })} required />}
                 </Field>
-                <Field label="Quantity"><input className="input num" inputMode="numeric" value={it.qty} onChange={(e) => setItem(i, { qty: e.target.value.replace(/\D/g, '') })} required /></Field>
-                <Field label="Price / bottle"><MoneyInput value={it.unit_price} onChange={(v) => setItem(i, { unit_price: v })} required /></Field>
-                <Field label="Empties back">{t && +t.returnable ? <input className="input num" inputMode="numeric" value={it.empties_collected} onChange={(e) => setItem(i, { empties_collected: e.target.value.replace(/\D/g, '') })} /> : <input className="input" value="—" readOnly />}</Field>
-                <div><div className="small muted b" style={{ fontSize: 11 }}>Amount</div><div className="line-total num">{rs(calc.lines[i])}</div></div>
+                <Field label="Sold as">{t && +t.pack_size > 1
+                  ? <select className="input" value={it.unit} onChange={(e) => onUnit(i, e.target.value as 'pet' | 'bottle')}><option value="pet">Pet ({t.pack_size} bottles)</option><option value="bottle">Loose bottle</option></select>
+                  : <input className="input" value={t ? 'Bottle' : 'Item'} readOnly />}
+                  {t && +t.returnable ? <input className="input num" style={{ marginTop: 6 }} inputMode="numeric" placeholder="Empties back" value={it.empties_collected} onChange={(e) => setItem(i, { empties_collected: e.target.value.replace(/\D/g, '') })} /> : null}</Field>
+                <Field label={t ? (it.unit === 'pet' && +t.pack_size > 1 ? 'Pets' : 'Bottles') : 'Quantity'}><input className="input num" inputMode="numeric" value={it.qty} onChange={(e) => setItem(i, { qty: e.target.value.replace(/\D/g, '') })} required /></Field>
+                <Field label={t ? (it.unit === 'pet' && +t.pack_size > 1 ? 'Price / pet' : 'Price / bottle') : 'Price'}><MoneyInput value={it.unit_price} onChange={(v) => setItem(i, { unit_price: v })} required /></Field>
+                <div><div className="small muted b" style={{ fontSize: 11 }}>Amount</div><div className="line-total num">{rs(calc.lines[i])}</div>{t && it.unit === 'pet' && +t.pack_size > 1 && <div className="small muted">= {(+it.qty || 0) * +t.pack_size} bottles</div>}</div>
                 <button type="button" className="iconbtn" disabled={items.length === 1} onClick={() => setItems((l) => l.filter((_, j) => j !== i))} aria-label="Remove item"><Icon name="trash" size={16} /></button>
               </div>
             );
           })}
         </div>
-        <button type="button" className="btn ghost sm" style={{ marginTop: 10 }} onClick={() => setItems((l) => [...l, blankItem(types[0] ? String(types[0].id) : '', types[0]?.default_price ? String(+types[0].default_price) : '')])}><Icon name="plus" /> Add another product</button>
+        <button type="button" className="btn ghost sm" style={{ marginTop: 10 }} onClick={() => setItems((l) => [...l, blankItem(types[0] ? String(types[0].id) : '', priceFor(types[0], defaultUnit(types[0]), customer), defaultUnit(types[0]))])}><Icon name="plus" /> Add another product</button>
       </div>
 
       <div className="grid g2">
@@ -177,7 +192,7 @@ export function SaleForm({ id, q }: { id?: number; q: Record<string, string> }) 
         <div className="card">
           <h3 style={{ marginBottom: 12 }}>Calculation</h3>
           <div className="calc num">
-            {items.map((it, i) => <div className="line small" key={i}><span className="muted">{it.qty || 0} × {rs(it.unit_price)} {typeOf(it.bottle_type_id)?.name || it.description}</span><span>{rs(calc.lines[i])}</span></div>)}
+            {items.map((it, i) => { const t = typeOf(it.bottle_type_id); return <div className="line small" key={i}><span className="muted">{it.qty || 0} {t ? unitWord(+t.pack_size > 1 ? it.unit : 'bottle', it.qty) : '×'} {t?.name || it.description} @ {rs(it.unit_price)}</span><span>{rs(calc.lines[i])}</span></div>; })}
             <div className="line"><span>Subtotal</span><span>{rs(calc.subtotal)}</span></div>
             <div className="line"><span>− Discount</span><span>{rs(discount)}</span></div>
             <div className="line"><span>+ Delivery charges</span><span>{rs(delivery)}</span></div>
@@ -211,7 +226,8 @@ export function SalesList({ q }: { q: Record<string, string> }) {
     { key: 'sale_date', label: 'Date', type: 'date' },
     { key: 'invoice_no', label: 'Invoice', render: (r) => <b>{r.invoice_no}</b> },
     { key: 'customer_name', label: 'Customer', render: (r) => <div><div className="b">{r.customer_name}</div><div className="small muted">{r.items_text}</div></div>, text: (r) => r.customer_name },
-    { key: 'qty', label: 'Bottles', type: 'int', total: true, hideSm: true },
+    { key: 'pets', label: 'Pets', type: 'int', total: true },
+    { key: 'bottles', label: 'Bottles', type: 'int', total: true, hideSm: true },
     { key: 'rider_name', label: 'Rider', hideSm: true },
     { key: 'total', label: 'Total', type: 'money', total: true },
     { key: 'paid_amount', label: 'Paid', type: 'money', total: true, hideSm: true },
@@ -225,7 +241,7 @@ export function SalesList({ q }: { q: Record<string, string> }) {
         <div className="stat"><div className="ic"><Icon name="cart" /></div><div><div className="lbl">Sales</div><div className="val num">{rs(sum('total'))}</div><div className="hint">{rows.length} invoices</div></div></div>
         <div className="stat green"><div className="ic"><Icon name="cash" /></div><div><div className="lbl">Paid on these</div><div className="val num">{rs(sum('paid_amount'))}</div></div></div>
         <div className="stat red"><div className="ic"><Icon name="alert" /></div><div><div className="lbl">Unpaid on these</div><div className="val num">{rs(sum('balance'))}</div></div></div>
-        <div className="stat navy"><div className="ic"><Icon name="bottle" /></div><div><div className="lbl">Bottles</div><div className="val num">{n0(sum('qty'))}</div><div className="hint">{n0(sum('empties'))} empties collected</div></div></div>
+        <div className="stat navy"><div className="ic"><Icon name="box" /></div><div><div className="lbl">Pets sold</div><div className="val num">{n0(sum('pets'))}</div><div className="hint">{n0(sum('bottles'))} bottles in total{sum('loose') ? ` · ${n0(sum('loose'))} loose` : ''}</div></div></div>
       </div>
       <div className="card">
         <div className="toolbar">
@@ -238,8 +254,8 @@ export function SalesList({ q }: { q: Record<string, string> }) {
         </div>
         <div className="card-head"><span className="sub">{dmy(range.from)} – {dmy(range.to)}</span>
           <ExportBar title="Sales" subtitle={`${dmy(range.from)} to ${dmy(range.to)}`} filename={`sales-${range.from}-to-${range.to}`} rows={rows}
-            cols={[{ key: 'sale_date', label: 'Date', type: 'date' }, { key: 'invoice_no', label: 'Invoice' }, { key: 'customer_name', label: 'Customer' }, { key: 'items_text', label: 'Items' }, { key: 'qty', label: 'Bottles', type: 'int' }, { key: 'rider_name', label: 'Rider' }, { key: 'total', label: 'Total', type: 'money' }, { key: 'paid_amount', label: 'Paid', type: 'money' }, { key: 'balance', label: 'Balance', type: 'money' }, { key: 'pay_status', label: 'Status' }]}
-            totals={{ qty: sum('qty'), total: sum('total'), paid_amount: sum('paid_amount'), balance: sum('balance') }} />
+            cols={[{ key: 'sale_date', label: 'Date', type: 'date' }, { key: 'invoice_no', label: 'Invoice' }, { key: 'customer_name', label: 'Customer' }, { key: 'items_text', label: 'Items' }, { key: 'pets', label: 'Pets', type: 'int' }, { key: 'bottles', label: 'Bottles', type: 'int' }, { key: 'rider_name', label: 'Rider' }, { key: 'total', label: 'Total', type: 'money' }, { key: 'paid_amount', label: 'Paid', type: 'money' }, { key: 'balance', label: 'Balance', type: 'money' }, { key: 'pay_status', label: 'Status' }]}
+            totals={{ pets: sum('pets'), bottles: sum('bottles'), total: sum('total'), paid_amount: sum('paid_amount'), balance: sum('balance') }} />
         </div>
         {error ? <ErrorBox error={error} retry={reload} /> : loading ? <Spinner /> : <DataTable cols={cols} rows={rows} foot onRow={(r) => go('/sales/' + r.id)} rowClass={(r) => r.status === 'cancelled' ? 'void' : ''} empty="No sales in this period." />}
       </div>
@@ -262,7 +278,7 @@ export function InvoicePreview({ d }: { d: any }) {
         </div>
         <div className="table-wrap"><table className="t stack-sm">
           <thead><tr><th>Product</th><th>Size</th><th className="r">Qty</th><th className="r">Unit price</th><th className="r">Amount</th></tr></thead>
-          <tbody>{d.items.map((it: any) => <tr key={it.id}><td>{it.description}{+it.empties_collected > 0 && <div className="small muted">{it.empties_collected} empties collected</div>}</td><td data-label="Size">{it.size_label || '—'}</td><td data-label="Qty" className="r num">{it.qty}</td><td data-label="Unit price" className="r num">{rs(it.unit_price)}</td><td data-label="Amount" className="r num">{rs(it.line_total)}</td></tr>)}</tbody>
+          <tbody>{d.items.map((it: any) => <tr key={it.id}><td>{it.description}{+it.empties_collected > 0 && <div className="small muted">{it.empties_collected} empties collected</div>}</td><td data-label="Size">{it.size_label || '—'}</td><td data-label="Qty" className="r num">{it.qty} {unitWord(it.unit, it.qty)}{it.unit === 'pet' && <div className="small muted">{it.bottles} bottles</div>}</td><td data-label="Unit price" className="r num">{rs(it.unit_price)}{it.unit !== 'item' && <div className="small muted">per {it.unit}</div>}</td><td data-label="Amount" className="r num">{rs(it.line_total)}</td></tr>)}</tbody>
         </table></div>
         <div className="sum-box num" style={{ marginTop: 14 }}>
           <div><span>Subtotal</span><span>{rs(d.subtotal)}</span></div>
@@ -290,9 +306,9 @@ export function SaleView({ id }: { id: number }) {
   const name = c?.name || d.walk_in_name || 'Customer';
   const link = invoiceLink(inv.public_token);
   const waText = `Assalam-o-Alaikum ${name},\n\n${d.business.business_name} invoice ${inv.invoice_no} (${dmy(inv.invoice_date)})\n` +
-    d.items.map((it: any) => `• ${it.qty} × ${it.description} @ ${rs(it.unit_price)} = ${rs(it.line_total)}`).join('\n') +
+    d.items.map((it: any) => `• ${it.qty} ${unitWord(it.unit, it.qty) || '×'} ${it.description} @ ${rs(it.unit_price)}${it.unit !== 'item' ? '/' + it.unit : ''} = ${rs(it.line_total)}`).join('\n') +
     `\n\nTotal: ${rs(inv.total)}\nReceived: ${rs(inv.paid_amount)}\nBalance on this invoice: ${rs(inv.balance)}` +
-    (c ? `\nTotal account balance: ${rs(c.balance)}\nBottles with you: ${c.bottles_held}` : '') + `\n\nView invoice: ${link}\n\nShukriya!`;
+    (c ? `\nTotal account balance: ${rs(c.balance)}` + (+c.bottles_held > 0 ? `\nEmpty bottles with you: ${c.bottles_held}` : '') : '') + `\n\nView invoice: ${link}\n\nShukriya!`;
   const cancel = async () => {
     const reason = await ask({ title: `Cancel sale ${inv.invoice_no}?`, message: <>The invoice will be marked <b>cancelled</b>, its bottles are reversed and money received with this sale is marked as returned to the customer. The record stays in history.</>, input: 'Reason for cancelling', confirm: 'Cancel sale', danger: true });
     if (!reason) return;

@@ -58,3 +58,16 @@ export const initials = (name = '') => name.split(/\s+/).filter(Boolean).slice(0
 export const toNum = (v: unknown) => { const n = parseFloat(String(v ?? '')); return isFinite(n) ? n : 0; };
 export const round2 = (v: number) => Math.round((v + Number.EPSILON) * 100) / 100;
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** 64 bottles, pack 6 → "10 pets + 4 bottles" (pack 1 → "64 bottles") */
+export function fmtPack(bottles: number | string, pack: number | string): string {
+  const b = Math.round(Number(bottles || 0)), p = Math.max(1, Number(pack || 1));
+  const plural = (n: number, w: string) => `${n.toLocaleString('en-US')} ${w}${n === 1 ? '' : 's'}`;
+  if (p <= 1) return plural(b, 'bottle');
+  const sign = b < 0 ? '-' : '', a = Math.abs(b), pets = Math.floor(a / p), rest = a % p;
+  const parts = [];
+  if (pets || !rest) parts.push(plural(pets, 'pet'));
+  if (rest) parts.push(plural(rest, 'bottle'));
+  return sign + parts.join(' + ');
+}
+export const unitWord = (u: string, n: number | string) => (u === 'pet' ? (Number(n) === 1 ? 'pet' : 'pets') : u === 'bottle' ? (Number(n) === 1 ? 'bottle' : 'bottles') : '');

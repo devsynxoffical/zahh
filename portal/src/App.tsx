@@ -20,7 +20,7 @@ import { Reports, ReportView } from './pages/Reports';
 import { Settings } from './pages/Settings';
 import { More } from './pages/More';
 
-type NavItem = { to: string; label: string; icon: string; role?: 'manager' | 'admin' };
+type NavItem = { to: string; label: string; icon: string; role?: 'manager' | 'admin'; refill?: boolean };
 const SIDEBAR: { group: string; items: NavItem[] }[] = [
   { group: 'Main', items: [
     { to: '/', label: 'Home', icon: 'home' }, { to: '/sales/new', label: 'New Sale', icon: 'plus' }, { to: '/sales', label: 'Sales', icon: 'cart' },
@@ -28,7 +28,7 @@ const SIDEBAR: { group: string; items: NavItem[] }[] = [
   ] },
   { group: 'Delivery', items: [
     { to: '/deliveries', label: "Today's Deliveries", icon: 'truck' }, { to: '/schedule', label: 'Day Schedule', icon: 'calendar' },
-    { to: '/returns', label: 'Bottle Returns', icon: 'return' }, { to: '/inventory', label: 'Inventory', icon: 'bottle' }, { to: '/riders', label: 'Riders & Fleet', icon: 'rider' },
+    { to: '/returns', label: 'Bottle Returns', icon: 'return', refill: true }, { to: '/inventory', label: 'Stock (Pets)', icon: 'box' }, { to: '/riders', label: 'Riders & Fleet', icon: 'rider' },
   ] },
   { group: 'Business', items: [
     { to: '/accounts', label: 'Accounts', icon: 'wallet', role: 'manager' }, { to: '/expenses', label: 'Expenses', icon: 'receipt', role: 'manager' },
@@ -71,7 +71,7 @@ const ROUTES: Route[] = [
   { p: '/riders', title: 'Riders & Fleet', el: () => <Riders /> },
   { p: '/deliveries', title: "Today's Deliveries", el: () => <Deliveries mode="today" /> },
   { p: '/schedule', title: 'Day Schedule', el: (_, q) => <Deliveries mode="schedule" date={q.date} /> },
-  { p: '/inventory', title: 'Bottle Inventory', el: () => <Inventory /> },
+  { p: '/inventory', title: 'Stock (Pets)', el: () => <Inventory /> },
   { p: '/returns', title: 'Bottle Returns', el: (_, q) => <BottleReturns q={q} /> },
   { p: '/accounts', title: 'Accounts', el: () => <Accounts />, role: 'manager' },
   { p: '/reports', title: 'Reports', el: () => <Reports /> },
@@ -136,7 +136,7 @@ export default function App() {
             {SIDEBAR.map((g) => (
               <div key={g.group}>
                 <div className="group">{g.group}</div>
-                {g.items.filter((i) => !i.role || ctx.can(i.role)).map((i) => <a key={i.to} href={'#' + i.to} className={isActive(i.to) ? 'active' : ''}><Icon name={i.icon} />{i.label}</a>)}
+                {g.items.filter((i) => (!i.role || ctx.can(i.role)) && (!i.refill || lookups.has_returnable)).map((i) => <a key={i.to} href={'#' + i.to} className={isActive(i.to) ? 'active' : ''}><Icon name={i.icon} />{i.label}</a>)}
               </div>
             ))}
           </nav>

@@ -10,7 +10,7 @@ export function Settings({ q }: { q: Record<string, string> }) {
   const { can } = useApp();
   const opts: [TabKey, string][] = [['account', 'My account']];
   if (can('admin')) opts.push(['business', 'Business & invoice']);
-  if (can('manager')) opts.push(['bottles', 'Bottle sizes & prices'], ['areas', 'Areas / sectors'], ['categories', 'Expense categories']);
+  if (can('manager')) opts.push(['bottles', 'Products & prices'], ['areas', 'Areas / sectors'], ['categories', 'Expense categories']);
   if (can('admin')) opts.push(['users', 'Users & roles'], ['backup', 'Backup & restore']);
   if (can('manager')) opts.push(['audit', 'Audit log']);
   const [tab, setTab] = useState<TabKey>((q.tab as TabKey) && opts.some((o) => o[0] === q.tab) ? (q.tab as TabKey) : can('admin') ? 'business' : 'account');
@@ -41,7 +41,7 @@ function Account() {
   return (
     <div className="grid g2">
       <div><dl className="kv"><dt>Name</dt><dd>{user.name}</dd><dt>Username</dt><dd>{user.username}</dd><dt>Role</dt><dd><Badge s="blue">{user.role}</Badge></dd></dl>
-        <p className="small muted" style={{ marginTop: 14 }}>Admin: everything. Manager: all business records, reports and settings except users &amp; backups. Employee: sales, customers, payments, deliveries and bottle returns.</p>
+        <p className="small muted" style={{ marginTop: 14 }}>Admin: everything. Manager: all business records, reports and settings except users &amp; backups. Employee: sales, customers, payments, deliveries and stock.</p>
         <button className="btn ghost" onClick={logout}><Icon name="logout" /> Log out</button></div>
       <div className="form"><h3>Change password</h3>
         <Field label="Current password"><input type="password" className="input" value={f.current} onChange={(e) => setF({ ...f, current: e.target.value })} autoComplete="current-password" /></Field>
@@ -111,18 +111,26 @@ function BottleTypes() {
   const save = async () => {
     try { edit.id ? await put(`bottle-types/${edit.id}`, edit) : await post('bottle-types', edit); await reloadLookups(); toast('Saved.'); setEdit(null); reload(); } catch (e) { toastErr(e); }
   };
+  const perBottle = (e: any) => +e.pack_size > 0 && +e.default_price > 0 ? Math.round((+e.default_price / +e.pack_size) * 100) / 100 : 0;
   if (error) return <ErrorBox error={error} retry={reload} />;
   return (
     <>
-      <div className="toolbar"><span className="muted">These sizes and default prices appear on the sale form. Each customer can also have their own price.</span><div className="grow" /><button className="btn green" onClick={() => setEdit({ name: '', size_label: '', default_price: '', returnable: 1, active: 1, sort_order: (data?.length || 0) + 1 })}><Icon name="plus" /> Add size</button></div>
-      {loading ? <Spinner /> : <DataTable rows={data || []} onRow={(r) => setEdit({ ...r, default_price: String(+r.default_price) })}
-        cols={[{ key: 'name', label: 'Name' }, { key: 'size_label', label: 'Size' }, { key: 'default_price', label: 'Default price', type: 'money' }, { key: 'returnable', label: 'Returnable bottle', render: (r: any) => +r.returnable ? <Badge s="green">Yes — track returns</Badge> : <Badge s="">No (disposable)</Badge> }, { key: 'active', label: 'Status', render: (r: any) => <Badge s={+r.active ? 'active' : 'void'}>{+r.active ? 'Active' : 'Hidden'}</Badge> }]} />}
-      {edit && <Modal title={edit.id ? 'Edit bottle size' : 'Add bottle size'} onClose={() => setEdit(null)} footer={<><button className="btn ghost" onClick={() => setEdit(null)}>Cancel</button><button className="btn green" onClick={save}>Save</button></>}>
+      <div className="toolbar"><span className="muted">Products you sell. 1 pet = a carton of bottles. Each customer can also have their own pet price.</span><div className="grow" /><button className="btn green" onClick={() => setEdit({ name: '', size_label: '', pack_size: '6', default_price: '', bottle_price: '', returnable: 0, active: 1, sort_order: (data?.length || 0) + 1 })}><Icon name="plus" /> Add product</button></div>
+      {loading ? <Spinner /> : <DataTable rows={data || []} onRow={(r) => setEdit({ ...r, default_price: String(+r.default_price), bottle_price: String(+r.bottle_price), pack_size: String(r.pack_size) })}
+        cols={[{ key: 'name', label: 'Product' }, { key: 'size_label', label: 'Size' }, { key: 'pack_size', label: 'Bottles per pet', type: 'int' }, { key: 'default_price', label: 'Price per pet', type: 'money' }, { key: 'bottle_price', label: 'Price per loose bottle', type: 'money' },
+          { key: 'returnable', label: 'Empties returned?', render: (r: any) => +r.returnable ? <Badge s="green">Yes — refill</Badge> : <Badge s="">No (PET)</Badge> }, { key: 'active', label: 'Status', render: (r: any) => <Badge s={+r.active ? 'active' : 'void'}>{+r.active ? 'Active' : 'Hidden'}</Badge> }]} />}
+      {edit && <Modal title={edit.id ? 'Edit product' : 'Add product'} onClose={() => setEdit(null)} footer={<><button className="btn ghost" onClick={() => setEdit(null)}>Cancel</button><button className="btn green" onClick={save}>Save</button></>}>
         <div className="form">
-          <div className="row2"><Field label="Name" required><input className="input" value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} placeholder="Large Bottle" /></Field><Field label="Size label"><input className="input" value={edit.size_label} onChange={(e) => setEdit({ ...edit, size_label: e.target.value })} placeholder="19 Litre" /></Field></div>
-          <div className="row2"><Field label="Default price"><MoneyInput value={edit.default_price} onChange={(v) => setEdit({ ...edit, default_price: v })} /></Field><Field label="Sort order"><input className="input num" value={edit.sort_order} onChange={(e) => setEdit({ ...edit, sort_order: e.target.value.replace(/\D/g, '') })} /></Field></div>
-          <label className="check"><input type="checkbox" checked={!!+edit.returnable} onChange={(e) => setEdit({ ...edit, returnable: e.target.checked ? 1 : 0 })} /> Returnable (track empty bottle returns and stock)</label>
+          <div className="row2"><Field label="Product name" required><input className="input" value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} placeholder="1.5 Litre" /></Field><Field label="Size label"><input className="input" value={edit.size_label} onChange={(e) => setEdit({ ...edit, size_label: e.target.value })} placeholder="1.5 L" /></Field></div>
+          <Field label="Bottles in one pet (carton)" required help="e.g. 6 for 1.5 L, 12 for 500 ml. Use 1 if sold only as single bottles."><input className="input num" inputMode="numeric" value={edit.pack_size} onChange={(e) => setEdit({ ...edit, pack_size: e.target.value.replace(/\D/g, '') })} /></Field>
+          <div className="row2">
+            <Field label={+edit.pack_size > 1 ? 'Price per pet' : 'Price per bottle'}><MoneyInput value={edit.default_price} onChange={(v) => setEdit({ ...edit, default_price: v })} /></Field>
+            {+edit.pack_size > 1 && <Field label="Price per loose bottle" help={perBottle(edit) ? `Pet price ÷ ${edit.pack_size} = Rs. ${perBottle(edit)}` : ''}><MoneyInput value={edit.bottle_price} onChange={(v) => setEdit({ ...edit, bottle_price: v })} /></Field>}
+          </div>
+          <Field label="Sort order"><input className="input num" value={edit.sort_order} onChange={(e) => setEdit({ ...edit, sort_order: e.target.value.replace(/\D/g, '') })} /></Field>
+          <label className="check"><input type="checkbox" checked={!!+edit.returnable} onChange={(e) => setEdit({ ...edit, returnable: e.target.checked ? 1 : 0 })} /> Refill bottle — customers return empties (leave off for PET)</label>
           <label className="check"><input type="checkbox" checked={!!+edit.active} onChange={(e) => setEdit({ ...edit, active: e.target.checked ? 1 : 0 })} /> Active (show on sale form)</label>
+          {edit.id && <div className="help">Changing bottles per pet only affects new sales and how stock is shown; past invoices keep their numbers.</div>}
         </div>
       </Modal>}
     </>

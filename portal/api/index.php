@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/lib/core.php';
 require __DIR__ . '/lib/ledger.php';
+require __DIR__ . '/lib/migrate.php';
 
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
@@ -61,6 +62,7 @@ $modules = [
     'accounts' => 'accounts', 'reports' => 'reports', 'mail' => 'settings',
 ];
 if (!isset($modules[$resource])) throw new ApiError('Not found.', 404);
+run_migrations(); // one-time database upgrades after new files are uploaded (backs up first)
 require __DIR__ . '/modules/' . $modules[$resource] . '.php';
 
 $fn = 'route_' . str_replace('-', '_', $resource);

@@ -20,7 +20,7 @@ export function Deliveries({ mode, date: initial }: { mode: 'today' | 'schedule'
   const assign = async (o: any, rid: string) => { try { await put(`orders/${o.id}`, { ...o, rider_id: rid || null }); reload(); } catch (e) { toastErr(e); } };
   const cancel = async (o: any) => { if (!(await ask({ title: `Cancel order for ${o.customer_name}?`, confirm: 'Cancel order', danger: true }))) return; try { await put(`orders/${o.id}`, { status: 'cancelled' }); reload(); } catch (e) { toastErr(e); } };
   const generate = async () => { try { const r = await post('orders/generate', { date, rider_id: rider || null }); toast(`${r.created} orders created from the weekly schedule.`); reload(); } catch (e) { toastErr(e); } };
-  const deliver = (o: any) => go(`/sales/new?customer=${o.customer_id}&order=${o.id}&qty=${o.qty}${o.bottle_type_id ? '&bottle=' + o.bottle_type_id : ''}${o.rider_id ? '&rider=' + o.rider_id : ''}`);
+  const deliver = (o: any) => go(`/sales/new?customer=${o.customer_id}&order=${o.id}&qty=${o.qty}&unit=${o.unit || 'pet'}${o.bottle_type_id ? '&bottle=' + o.bottle_type_id : ''}${o.rider_id ? '&rider=' + o.rider_id : ''}`);
   const quickAdd = async (c: any) => { try { await post('orders', { customer_id: c.id, order_date: date, bottle_type_id: c.bottle_type_id, qty: 1, rider_id: rider || null }); reload(); } catch (e) { toastErr(e); } };
 
   return (
@@ -35,16 +35,16 @@ export function Deliveries({ mode, date: initial }: { mode: 'today' | 'schedule'
         <select className="input" style={{ width: 'auto' }} value={rider} onChange={(e) => setRider(e.target.value)}><option value="">All riders</option>{riders.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
         <div className="grow" />
         <button className="btn green" onClick={() => setAdding(null)}><Icon name="plus" /> Add order</button>
-        {data && <ExportBar title={`Delivery Sheet ${dmy(date)}`} subtitle={data.weekday} filename={`deliveries-${date}`} rows={pending} cols={[{ key: 'customer_name', label: 'Customer' }, { key: 'mobile', label: 'Phone', type: 'phone' }, { key: 'address', label: 'Address' }, { key: 'area_name', label: 'Area' }, { key: 'bottle_name', label: 'Bottle' }, { key: 'qty', label: 'Qty', type: 'int' }, { key: 'rider_name', label: 'Rider' }]} />}
+        {data && <ExportBar title={`Delivery Sheet ${dmy(date)}`} subtitle={data.weekday} filename={`deliveries-${date}`} rows={pending} cols={[{ key: 'customer_name', label: 'Customer' }, { key: 'mobile', label: 'Phone', type: 'phone' }, { key: 'address', label: 'Address' }, { key: 'area_name', label: 'Area' }, { key: 'bottle_name', label: 'Product' }, { key: 'qty', label: 'Pets', type: 'int' }, { key: 'rider_name', label: 'Rider' }]} />}
       </div></div>
 
       {loading || !data ? <Spinner /> : <>
         <div className="card">
-          <div className="card-head"><h3>Pending deliveries ({pending.length})</h3><span className="sub">{pending.reduce((s: number, o: any) => s + +o.qty, 0)} bottles to deliver</span></div>
+          <div className="card-head"><h3>Pending deliveries ({pending.length})</h3><span className="sub">{pending.filter((o: any) => o.unit !== 'bottle').reduce((s: number, o: any) => s + +o.qty, 0)} pets to deliver</span></div>
           {pending.length === 0 ? <Empty icon="truck" text="No pending orders for this day." /> : <div className="list">{pending.map((o: any) => (
             <div className="li" key={o.id} style={{ flexWrap: 'wrap' }}>
               <div className="dot"><Icon name="truck" size={18} /></div>
-              <div className="grow"><a className="t1" href={'#/customers/' + o.customer_id} style={{ color: 'inherit' }}>{o.customer_name}</a><div className="t2">{o.qty} × {o.bottle_name || 'bottle'} · {phone(o.mobile)} · {o.address}{o.area_name ? ', ' + o.area_name : ''}</div></div>
+              <div className="grow"><a className="t1" href={'#/customers/' + o.customer_id} style={{ color: 'inherit' }}>{o.customer_name}</a><div className="t2">{o.qty} {o.unit === 'bottle' ? 'bottles' : 'pets'} of {o.bottle_name || 'product'} · {phone(o.mobile)} · {o.address}{o.area_name ? ', ' + o.area_name : ''}</div></div>
               <select className="input" style={{ width: 150 }} value={o.rider_id || ''} onChange={(e) => assign(o, e.target.value)} aria-label="Assign rider"><option value="">Assign rider…</option>{riders.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
               <button className="btn green sm" onClick={() => deliver(o)}><Icon name="check" /> Deliver</button>
               <button className="iconbtn" onClick={() => cancel(o)} aria-label="Cancel"><Icon name="x" size={15} /></button>
@@ -60,11 +60,11 @@ export function Deliveries({ mode, date: initial }: { mode: 'today' | 'schedule'
         <div className="grid g2">
           <div className="card"><div className="card-head"><h3>Delivered / closed orders ({done.length})</h3></div>
             {done.length === 0 ? <div className="muted">None yet.</div> : <div className="list">{done.map((o: any) => (
-              <div className="li" key={o.id}><div className="grow"><div className="t1">{o.customer_name}</div><div className="t2">{o.qty} × {o.bottle_name || 'bottle'} · {o.rider_name || 'No rider'}{o.invoice_no ? ' · ' + o.invoice_no : ''}</div></div><Badge s={o.status} /></div>))}</div>}
+              <div className="li" key={o.id}><div className="grow"><div className="t1">{o.customer_name}</div><div className="t2">{o.qty} {o.unit === 'bottle' ? 'bottles' : 'pets'} of {o.bottle_name || 'product'} · {o.rider_name || 'No rider'}{o.invoice_no ? ' · ' + o.invoice_no : ''}</div></div><Badge s={o.status} /></div>))}</div>}
           </div>
           <div className="card"><div className="card-head"><h3>Sales recorded this day ({data.sales.length})</h3><span className="sub">{rs(data.sales.reduce((s: number, x: any) => s + +x.total, 0))}</span></div>
             {data.sales.length === 0 ? <div className="muted">No sales recorded.</div> : <div className="list">{data.sales.map((s: any) => (
-              <a className="li" key={s.id} href={'#/sales/' + s.id}><div className="grow"><div className="t1">{s.customer_name}</div><div className="t2">{s.invoice_no} · {s.qty} bottles · {s.rider_name || 'No rider'}</div></div><div className="amt num">{rs(s.total)}</div></a>))}</div>}
+              <a className="li" key={s.id} href={'#/sales/' + s.id}><div className="grow"><div className="t1">{s.customer_name}</div><div className="t2">{s.invoice_no} · {s.pets} pets ({s.bottles} bottles) · {s.rider_name || 'No rider'}</div></div><div className="amt num">{rs(s.total)}</div></a>))}</div>}
           </div>
         </div>
       </>}
@@ -89,8 +89,8 @@ function OrderModal({ date, riderId, onClose, onSaved }: { date: string; riderId
         <Field label="Customer" required><CustomerPicker value={c} onChange={(x) => { setC(x); if (x?.bottle_type_id) setF((o) => ({ ...o, bottle_type_id: String(x.bottle_type_id) })); }} autoFocus /></Field>
         <div className="row3">
           <Field label="Date"><input type="date" className="input" value={f.order_date} onChange={(e) => setF({ ...f, order_date: e.target.value })} /></Field>
-          <Field label="Bottle"><select className="input" value={f.bottle_type_id} onChange={(e) => setF({ ...f, bottle_type_id: e.target.value })}><option value="">—</option>{lookups.bottle_types.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
-          <Field label="Quantity"><input className="input num" inputMode="numeric" value={f.qty} onChange={(e) => setF({ ...f, qty: e.target.value.replace(/\D/g, '') })} /></Field>
+          <Field label="Product"><select className="input" value={f.bottle_type_id} onChange={(e) => setF({ ...f, bottle_type_id: e.target.value })}><option value="">—</option>{lookups.bottle_types.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
+          <Field label="Pets"><input className="input num" inputMode="numeric" value={f.qty} onChange={(e) => setF({ ...f, qty: e.target.value.replace(/\D/g, '') })} /></Field>
         </div>
         <Field label="Rider"><select className="input" value={f.rider_id} onChange={(e) => setF({ ...f, rider_id: e.target.value })}><option value="">— Assign later —</option>{lookups.staff.filter((s) => s.status === 'active').map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>
         <Field label="Notes"><input className="input" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>

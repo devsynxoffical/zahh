@@ -3,6 +3,8 @@
 declare(strict_types=1);
 require __DIR__ . '/lib/core.php';
 require __DIR__ . '/lib/ledger.php';
+require __DIR__ . '/lib/migrate.php';
+try { run_migrations(); } catch (Throwable $e) { /* shown as "not found" below */ }
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
 header('Referrer-Policy: no-referrer');
@@ -70,7 +72,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#f1f5fb;t
       <?php else: ?><b><?= $h($sale['walk_in_name'] ?: 'Walk-in customer') ?></b><br><?= $h($fmtPhone($sale['walk_in_phone'])) ?><?php endif; ?>
     </div>
     <table><thead><tr><th>Product</th><th class="r">Qty</th><th class="r">Unit Price</th><th class="r">Amount</th></tr></thead><tbody>
-    <?php foreach ($items as $it): ?><tr><td><?= $h($it['description']) ?></td><td class="r"><?= (int)$it['qty'] ?></td><td class="r"><?= $m($it['unit_price']) ?></td><td class="r"><?= $m($it['line_total']) ?></td></tr><?php endforeach; ?>
+    <?php foreach ($items as $it): $u = $it['unit'] ?? 'item'; $qn = (int)$it['qty']; ?><tr><td><?= $h($it['description']) ?></td><td class="r"><?= $qn ?> <?= $u === 'pet' ? ($qn === 1 ? 'pet' : 'pets') : ($u === 'bottle' ? ($qn === 1 ? 'bottle' : 'bottles') : '') ?><?php if ($u === 'pet'): ?><div style="font-size:12px;color:#5b6b82"><?= (int)$it['bottles'] ?> bottles</div><?php endif; ?></td><td class="r"><?= $m($it['unit_price']) ?><?php if ($u !== 'item'): ?><div style="font-size:12px;color:#5b6b82">per <?= $u ?></div><?php endif; ?></td><td class="r"><?= $m($it['line_total']) ?></td></tr><?php endforeach; ?>
     </tbody></table>
     <div class="sum">
       <div><span>Subtotal</span><span><?= $m($sale['subtotal']) ?></span></div>

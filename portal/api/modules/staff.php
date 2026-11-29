@@ -46,13 +46,14 @@ function route_staff(string $method, ?int $id, string $action): void {
 
 function rider_performance(string $from, string $to, ?int $only = null): array {
     $w = $only ? 'WHERE st.id = ?' : "WHERE st.status = 'active' OR st.id IN (SELECT rider_id FROM sales WHERE sale_date BETWEEN ? AND ? AND rider_id IS NOT NULL)";
-    $p = [$from, $to, $from, $to, $from, $to, $from, $to, $from, $to, $from, $to];
+    $p = [$from, $to, $from, $to, $from, $to, $from, $to, $from, $to, $from, $to, $from, $to];
     $p = array_merge($p, $only ? [$only] : [$from, $to]);
     return all("SELECT st.id, st.name, st.job_role, st.phone,
         (SELECT COUNT(*) FROM sales s WHERE s.rider_id = st.id AND s.status='active' AND s.sale_date BETWEEN ? AND ?) sales_count,
         (SELECT COALESCE(SUM(s.total),0) FROM sales s WHERE s.rider_id = st.id AND s.status='active' AND s.sale_date BETWEEN ? AND ?) sales_total,
         (SELECT COALESCE(SUM(p.amount),0) FROM payments p WHERE p.received_by = st.id AND p.status='active' AND p.payment_date BETWEEN ? AND ?) collected,
         (SELECT COALESCE(SUM(m.qty),0) FROM bottle_movements m WHERE m.staff_id = st.id AND m.type='delivery' AND m.status='active' AND m.movement_date BETWEEN ? AND ?) bottles_delivered,
+        (SELECT COALESCE(SUM(IF(si.unit='pet', si.qty, 0)),0) FROM sale_items si JOIN sales s ON s.id = si.sale_id WHERE s.rider_id = st.id AND s.status='active' AND s.sale_date BETWEEN ? AND ?) pets_sold,
         (SELECT COALESCE(SUM(m.qty),0) FROM bottle_movements m WHERE m.staff_id = st.id AND m.type='return' AND m.status='active' AND m.movement_date BETWEEN ? AND ?) bottles_returned,
         (SELECT COUNT(DISTINCT s.sale_date) FROM sales s WHERE s.rider_id = st.id AND s.status='active' AND s.sale_date BETWEEN ? AND ?) active_days
       FROM staff st $w ORDER BY sales_total DESC, st.name", $p);

@@ -9,6 +9,7 @@ function order_row(array $b): array {
         'order_date' => date_($b['order_date'] ?? today(), 'Delivery date'),
         'bottle_type_id' => id_($b['bottle_type_id'] ?? null),
         'qty' => int_($b['qty'] ?? 1, 'Quantity', 1, true),
+        'unit' => enum_($b['unit'] ?? '', ['pet', 'bottle'], 'Unit', 'pet'),
         'rider_id' => id_($b['rider_id'] ?? null),
         'notes' => s($b['notes'] ?? '', 1000),
     ];
@@ -37,7 +38,8 @@ function route_orders(string $method, ?int $id, string $action): void {
               LEFT JOIN sales s ON s.id = o.sale_id LEFT JOIN invoices i ON i.sale_id = o.sale_id
               WHERE $w ORDER BY o.status = 'pending' DESC, a.name, c.name", $p);
         $delivered = all("SELECT s.id, s.total, i.invoice_no, COALESCE(c.name, s.walk_in_name) customer_name, st.name rider_name,
-                (SELECT SUM(qty) FROM sale_items WHERE sale_id = s.id) qty
+                (SELECT SUM(IF(unit='pet', qty, 0)) FROM sale_items WHERE sale_id = s.id) pets,
+                (SELECT SUM(bottles) FROM sale_items WHERE sale_id = s.id) bottles
               FROM sales s JOIN invoices i ON i.sale_id = s.id LEFT JOIN customers c ON c.id = s.customer_id LEFT JOIN staff st ON st.id = s.rider_id
               WHERE s.sale_date = ? AND s.status = 'active' ORDER BY s.id DESC", [$date]);
         respond(['date' => $date, 'weekday' => date('l', strtotime($date)), 'orders' => $orders, 'suggested' => scheduled_customers($date), 'sales' => $delivered]);

@@ -9,7 +9,8 @@ export type User = { id: number; name: string; username: string; role: 'admin' |
 export type Business = { business_name: string; business_tagline: string; business_phone: string; business_whatsapp: string; business_email: string; business_address: string; logo: string; invoice_footer: string; bottle_alert_days: number; enforce_stock: boolean; email_enabled: boolean };
 export type Lookups = {
   areas: { id: number; name: string; active: number }[];
-  bottle_types: { id: number; name: string; size_label: string; default_price: string; returnable: number; active: number }[];
+  bottle_types: { id: number; name: string; size_label: string; pack_size: number; default_price: string; bottle_price: string; returnable: number; active: number }[];
+  has_returnable: boolean;
   categories: { id: number; name: string; is_direct_cost: number; active: number }[];
   staff: { id: number; name: string; job_role: string; phone: string; status: string }[];
   vendors: { id: number; name: string; phone: string; status: string }[];
@@ -200,7 +201,7 @@ export function CustomerPicker({ value, onChange, includeInactive, autoFocus }: 
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="b">{value.name} <span className="faint small">{value.code}</span></div>
           <div className="small muted">{phone(value.mobile)}{value.address ? ' · ' + value.address : ''}{value.area_name ? ' · ' + value.area_name : ''}</div>
-          <div className="small" style={{ marginTop: 3 }}>Balance: <b className={Number(value.balance) > 0 ? 'red-t' : 'green-t'}>{rs(value.balance)}</b> · Bottles with customer: <b>{n0(value.bottles_held)}</b></div>
+          <div className="small" style={{ marginTop: 3 }}>Balance: <b className={Number(value.balance) > 0 ? 'red-t' : 'green-t'}>{rs(value.balance)}</b>{+value.bottles_held > 0 && <> · Bottles with customer: <b>{n0(value.bottles_held)}</b></>}</div>
         </div>
         <button type="button" className="btn sm ghost" onClick={() => onChange(null)}>Change</button>
       </div>

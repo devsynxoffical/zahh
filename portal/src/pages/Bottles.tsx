@@ -1,45 +1,55 @@
 import { useEffect, useState } from 'react';
 import { get, post } from '../lib/api';
-import { dmy, n0, phone, today } from '../lib/format';
+import { dmy, fmtPack, n0, phone, today } from '../lib/format';
 import { openWhatsApp } from '../lib/share';
 import { Icon } from '../components/Icon';
 import { ExportBar } from '../components/Export';
 import { ask, Badge, CustomerLite, CustomerPicker, DataTable, DateRange, ErrorBox, Field, invalidateCustomers, loadCustomers, Modal, presetRange, Range, Spinner, Tabs, toast, toastErr, useApp, useLoad, withDuplicateCheck } from '../components/ui';
 
-const TYPE_LABEL: Record<string, string> = { opening: 'Opening stock', customer_opening: 'Customer opening', purchase: 'Purchased', fill: 'Filled', delivery: 'Delivered', return: 'Returned', damage: 'Damaged', lost: 'Lost', adjust: 'Adjustment' };
+const TYPE_LABEL: Record<string, string> = { opening: 'Opening stock', customer_opening: 'Customer opening', purchase: 'Purchased', fill: 'Filled', delivery: 'Sold', return: 'Returned', damage: 'Damaged', lost: 'Lost', adjust: 'Adjustment' };
 const TONE: Record<string, string> = { delivery: 'blue', return: 'green', fill: 'green', purchase: 'blue', damage: 'red', lost: 'red' };
 
 export function Inventory() {
-  const { can } = useApp();
+  const { can, lookups } = useApp();
   const [range, setRange] = useState<Range>(presetRange('month'));
   const [modal, setModal] = useState('');
   const { data, error, loading, reload } = useLoad(() => get('bottles/inventory', { from: range.from, to: range.to }), [range.from, range.to]);
   if (error) return <ErrorBox error={error} retry={reload} />;
   if (loading || !data) return <Spinner />;
-  const t = data.totals;
+  const types = data.types.filter((x: any) => +x.active || +x.stock.full || +x.stock.empty);
+  const refill = lookups.has_returnable;
   return (
     <div className="stack">
-      <div className="grid g4 stats">
-        <div className={'stat ' + (t.full < 0 ? 'red' : 'green')}><div className="ic"><Icon name="bottle" /></div><div><div className="lbl">Filled &amp; ready</div><div className="val">{n0(t.full)}</div><div className="hint">Full bottles in stock</div></div></div>
-        <div className="stat"><div className="ic"><Icon name="box" /></div><div><div className="lbl">Empty in stock</div><div className="val">{n0(t.empty)}</div><div className="hint">Need filling</div></div></div>
-        <div className="stat amber"><div className="ic"><Icon name="users" /></div><div><div className="lbl">With customers</div><div className="val">{n0(t.customer)}</div><div className="hint">Not yet returned</div></div></div>
-        <div className="stat red"><div className="ic"><Icon name="alert" /></div><div><div className="lbl">Damaged / Lost</div><div className="val">{n0(t.damaged)} / {n0(t.lost)}</div></div></div>
+      <div className="grid g2">
+        {types.map((x: any) => (
+          <div className="card" key={x.id}>
+            <div className="card-head"><h3>{x.name}{x.size_label && x.name.indexOf(x.size_label) < 0 ? ` (${x.size_label})` : ''}</h3><span className="badge blue">1 pet = {x.pack_size} bottles</span></div>
+            <div className="calc num">
+              <div className={'line total ' + (x.stock.full < 0 ? 'due' : '')} style={{ marginTop: 0, borderTop: 0, paddingTop: 0 }}><span>Ready to sell</span><span>{fmtPack(x.stock.full, x.pack_size)}</span></div>
+              <div className="line small"><span className="muted">= bottles</span><span>{n0(x.stock.full)}</span></div>
+              <div className="line"><span>Empty bottles (to fill)</span><span>{n0(x.stock.empty)}</span></div>
+              {refill && +x.returnable ? <div className="line"><span>With customers</span><span>{n0(x.stock.customer)}</span></div> : null}
+              <div className="line"><span>Damaged / lost</span><span>{n0(x.stock.damaged)} / {n0(x.stock.lost)}</span></div>
+              <div className="line small" style={{ marginTop: 6 }}><span className="muted">Sold in period</span><span>{fmtPack(x.period.delivered, x.pack_size)}</span></div>
+              <div className="line small"><span className="muted">Filled / added in period</span><span>{fmtPack(x.period.filled + x.period.purchased, x.pack_size)}</span></div>
+            </div>
+            {x.stock.full < 0 && <div className="alert warn small" style={{ marginTop: 10 }}>More was sold than recorded in stock. Record filling or opening stock to correct it.</div>}
+          </div>
+        ))}
       </div>
-      {t.full < 0 && <div className="alert warn"><Icon name="alert" size={18} />More bottles were delivered than were recorded as filled. Record today's filling (or opening stock) so the stock is correct.</div>}
       {can('manager') && <div className="btns">
-        <button className="btn green" onClick={() => setModal('fill')}><Icon name="drop" /> Record filling</button>
-        <button className="btn" onClick={() => setModal('purchase')}><Icon name="plus" /> Bottles purchased</button>
+        <button className="btn green" onClick={() => setModal('fill')}><Icon name="drop" /> Record filling (pets ready)</button>
+        <button className="btn" onClick={() => setModal('purchase')}><Icon name="plus" /> Stock purchased</button>
         <button className="btn ghost" onClick={() => setModal('damage')}>Damaged</button>
         <button className="btn ghost" onClick={() => setModal('lost')}>Lost</button>
         <button className="btn ghost" onClick={() => setModal('opening')}>Opening stock</button>
         <button className="btn ghost" onClick={() => setModal('adjust')}>Adjust / correct</button>
       </div>}
       <div className="card">
-        <div className="card-head"><h3>Stock by bottle size</h3><DateRange value={range} onChange={setRange} /></div>
-        <DataTable rows={data.types.map((x: any) => ({ id: x.id, name: x.name + (x.size_label ? ` (${x.size_label})` : ''), ...x.stock, ...Object.fromEntries(Object.entries(x.period).map(([k, v]) => ['p_' + k, v])) }))}
-          cols={[{ key: 'name', label: 'Bottle' }, { key: 'full', label: 'Full', type: 'int' }, { key: 'empty', label: 'Empty', type: 'int' }, { key: 'customer', label: 'With customers', type: 'int' }, { key: 'damaged', label: 'Damaged', type: 'int', hideSm: true }, { key: 'lost', label: 'Lost', type: 'int', hideSm: true },
-            { key: 'p_purchased', label: 'Purchased*', type: 'int', hideSm: true }, { key: 'p_filled', label: 'Filled*', type: 'int', hideSm: true }, { key: 'p_delivered', label: 'Delivered*', type: 'int' }, { key: 'p_returned', label: 'Returned*', type: 'int' }]} />
-        <div className="help" style={{ marginTop: 8 }}>* in the selected period. Other columns are current stock.</div>
+        <div className="card-head"><h3>Stock report</h3><DateRange value={range} onChange={setRange} /></div>
+        <DataTable rows={types.map((x: any) => ({ id: x.id, name: x.name, ready: fmtPack(x.stock.full, x.pack_size), full: x.stock.full, empty: x.stock.empty, damaged: x.stock.damaged, lost: x.stock.lost, sold: fmtPack(x.period.delivered, x.pack_size), added: fmtPack(x.period.filled + x.period.purchased, x.pack_size) }))}
+          cols={[{ key: 'name', label: 'Product' }, { key: 'ready', label: 'Ready to sell' }, { key: 'full', label: 'Ready (bottles)', type: 'int', hideSm: true }, { key: 'empty', label: 'Empty bottles', type: 'int' }, { key: 'damaged', label: 'Damaged', type: 'int', hideSm: true }, { key: 'lost', label: 'Lost', type: 'int', hideSm: true }, { key: 'sold', label: 'Sold*' }, { key: 'added', label: 'Filled / added*' }]} />
+        <div className="help" style={{ marginTop: 8 }}>* in the selected period. Stock is counted in bottles and shown as pets + loose bottles.</div>
       </div>
       <MovementLog />
       {modal && <MovementModal type={modal} onClose={() => setModal('')} onSaved={() => { setModal(''); reload(); }} />}
@@ -63,7 +73,7 @@ function MovementLog({ customerId, type }: { customerId?: number; type?: string 
     <div className="card">
       <div className="card-head"><h3>{type === 'return' ? 'Return history' : 'Bottle movement log'}</h3>
         <ExportBar title={type === 'return' ? 'Bottle Returns' : 'Bottle Movements'} subtitle={`${dmy(range.from)} to ${dmy(range.to)}`} filename={`bottles-${t || 'all'}-${range.from}`} rows={rows}
-          cols={[{ key: 'movement_date', label: 'Date', type: 'date' }, { key: 'type', label: 'Type', text: (m: any) => TYPE_LABEL[m.type] }, { key: 'bottle_name', label: 'Bottle' }, { key: 'customer_name', label: 'Customer' }, { key: 'qty', label: 'Qty', type: 'int' }, { key: 'staff_name', label: 'Staff' }, { key: 'invoice_no', label: 'Invoice' }, { key: 'notes', label: 'Notes' }]} /></div>
+          cols={[{ key: 'movement_date', label: 'Date', type: 'date' }, { key: 'type', label: 'Type', text: (m: any) => TYPE_LABEL[m.type] }, { key: 'bottle_name', label: 'Product' }, { key: 'customer_name', label: 'Customer' }, { key: 'qty', label: 'Quantity', text: (m: any) => fmtPack(m.qty, m.pack_size) }, { key: 'staff_name', label: 'Staff' }, { key: 'invoice_no', label: 'Invoice' }, { key: 'notes', label: 'Notes' }]} /></div>
       <div className="toolbar">
         <DateRange value={range} onChange={setRange} />
         {!type && <select className="input" style={{ width: 'auto' }} value={t} onChange={(e) => setT(e.target.value)}><option value="">All types</option>{Object.entries(TYPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>}
@@ -72,40 +82,67 @@ function MovementLog({ customerId, type }: { customerId?: number; type?: string 
       {error ? <ErrorBox error={error} retry={reload} /> : loading ? <Spinner /> : <DataTable rows={rows} foot empty="No entries in this period."
         cols={[{ key: 'movement_date', label: 'Date', type: 'date' }, { key: 'type', label: 'Type', render: (m: any) => <Badge s={TONE[m.type] || ''}>{TYPE_LABEL[m.type]}</Badge> }, { key: 'bottle_name', label: 'Bottle', hideSm: true },
           { key: 'customer_name', label: 'Customer', render: (m: any) => m.customer_id ? <a href={'#/customers/' + m.customer_id}>{m.customer_name}</a> : <span className="muted">{m.sale_id ? 'Walk-in' : 'Company stock'}</span> },
-          { key: 'qty', label: 'Qty', type: 'int', total: true }, { key: 'staff_name', label: 'By', hideSm: true }, { key: 'notes', label: 'Notes', hideSm: true, render: (m: any) => <span className="small muted">{m.invoice_no ? m.invoice_no + ' ' : ''}{m.notes}</span> },
+          { key: 'qty', label: 'Quantity', render: (m: any) => fmtPack(m.qty, m.pack_size), text: (m: any) => fmtPack(m.qty, m.pack_size) }, { key: 'staff_name', label: 'By', hideSm: true }, { key: 'notes', label: 'Notes', hideSm: true, render: (m: any) => <span className="small muted">{m.invoice_no ? m.invoice_no + ' ' : ''}{m.notes}</span> },
           ...(can('manager') ? [{ key: 'act', label: '', render: (m: any) => !m.sale_id && !m.purchase_id && m.type !== 'customer_opening' ? <button className="iconbtn" onClick={() => voidIt(m)} aria-label="Void"><Icon name="x" size={15} /></button> : null }] : [])]} />}
     </div>
   );
 }
 
+function PetsInput({ pack, pets, bottles, onChange, allowNegative }: { pack: number; pets: string; bottles: string; onChange: (pets: string, bottles: string) => void; allowNegative?: boolean }) {
+  const clean = (v: string) => v.replace(allowNegative ? /[^\d-]/g : /\D/g, '');
+  if (pack <= 1) return <input className="input num" inputMode="numeric" value={bottles} onChange={(e) => onChange('0', clean(e.target.value))} placeholder="Bottles" />;
+  return (
+    <div className="row2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+      <div className="input-group"><input className="input num" style={{ borderRadius: '11px 0 0 11px' }} inputMode="numeric" value={pets} onChange={(e) => onChange(clean(e.target.value), bottles)} placeholder="0" /><span className="pre" style={{ borderRadius: '0 11px 11px 0', borderLeft: 0, borderRight: '1px solid var(--line)' }}>pets</span></div>
+      <div className="input-group"><input className="input num" style={{ borderRadius: '11px 0 0 11px' }} inputMode="numeric" value={bottles} onChange={(e) => onChange(pets, clean(e.target.value))} placeholder="0" /><span className="pre" style={{ borderRadius: '0 11px 11px 0', borderLeft: 0, borderRight: '1px solid var(--line)' }}>bottles</span></div>
+    </div>
+  );
+}
+const toBottles = (pets: string, bottles: string, pack: number) => (parseInt(pets || '0', 10) || 0) * pack + (parseInt(bottles || '0', 10) || 0);
+
 function MovementModal({ type, onClose, onSaved }: { type: string; onClose: () => void; onSaved: () => void }) {
   const { lookups } = useApp();
-  const [f, setF] = useState({ bottle_type_id: lookups.bottle_types[0] ? String(lookups.bottle_types[0].id) : '', movement_date: today(), qty: '', d_full: '', d_empty: '', from: type === 'lost' ? 'customer' : 'empty', stock_state: 'empty', staff_id: '', notes: '' });
+  const products = lookups.bottle_types.filter((t) => +t.active);
+  const [f, setF] = useState({ bottle_type_id: products[0] ? String(products[0].id) : '', movement_date: today(), from: type === 'lost' ? 'full' : 'empty', stock_state: 'full', staff_id: '', notes: '' });
+  const [q, setQ] = useState({ pets: '', bottles: '' });         // main quantity (pets + loose bottles)
+  const [full, setFull] = useState({ pets: '', bottles: '' });   // opening/adjust: ready stock
+  const [empty, setEmpty] = useState('');                        // opening/adjust: empty bottles
   const [cust, setCust] = useState<CustomerLite | null>(null);
   const [busy, setBusy] = useState(false);
-  const titles: Record<string, string> = { fill: 'Record bottle filling', purchase: 'Bottles purchased (no vendor bill)', damage: 'Record damaged bottles', lost: 'Record lost bottles', opening: 'Set opening stock', adjust: 'Adjust / correct stock' };
+  const prod = lookups.bottle_types.find((t) => String(t.id) === f.bottle_type_id);
+  const pack = Math.max(1, +(prod?.pack_size || 1));
+  const titles: Record<string, string> = { fill: 'Record filling (ready to sell)', purchase: 'Stock purchased (no vendor bill)', damage: 'Record damaged stock', lost: 'Record lost stock', opening: 'Set opening stock', adjust: 'Adjust / correct stock' };
+  const two = type === 'opening' || type === 'adjust';
+  // filling turns empty bottles into ready pets; purchase can add ready pets or empty bottles
+  const inPets = type === 'fill' || (type === 'purchase' && f.stock_state === 'full') || ((type === 'damage' || type === 'lost') && f.from === 'full');
+  const qty = inPets ? toBottles(q.pets, q.bottles, pack) : parseInt(q.bottles || '0', 10) || 0;
   const save = async () => {
     setBusy(true);
-    try { await post('bottles/movements', { ...f, type, customer_id: cust?.id }); invalidateCustomers(); toast('Saved.'); onSaved(); } catch (e) { toastErr(e); } finally { setBusy(false); }
+    try {
+      const body: any = { ...f, type, customer_id: cust?.id };
+      if (two) { body.d_full = toBottles(full.pets, full.bottles, pack); body.d_empty = parseInt(empty || '0', 10) || 0; }
+      else body.qty = qty;
+      await post('bottles/movements', body); invalidateCustomers(); toast('Saved.'); onSaved();
+    } catch (e) { toastErr(e); } finally { setBusy(false); }
   };
-  const two = type === 'opening' || type === 'adjust';
   return (
     <Modal title={titles[type]} onClose={onClose} footer={<><button className="btn ghost" onClick={onClose}>Cancel</button><button className="btn green" disabled={busy} onClick={save}>Save</button></>}>
       <div className="form">
         <div className="row2">
-          <Field label="Bottle size"><select className="input" value={f.bottle_type_id} onChange={(e) => setF({ ...f, bottle_type_id: e.target.value })}>{lookups.bottle_types.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
+          <Field label="Product"><select className="input" value={f.bottle_type_id} onChange={(e) => setF({ ...f, bottle_type_id: e.target.value })}>{products.map((t) => <option key={t.id} value={t.id}>{t.name} (pet of {t.pack_size})</option>)}</select></Field>
           <Field label="Date"><input type="date" className="input" value={f.movement_date} onChange={(e) => setF({ ...f, movement_date: e.target.value })} /></Field>
         </div>
-        {two ? <div className="row2">
-          <Field label={type === 'adjust' ? 'Change in FULL bottles (+/−)' : 'Full bottles'}><input className="input num" value={f.d_full} onChange={(e) => setF({ ...f, d_full: e.target.value.replace(/[^\d-]/g, '') })} /></Field>
-          <Field label={type === 'adjust' ? 'Change in EMPTY bottles (+/−)' : 'Empty bottles'}><input className="input num" value={f.d_empty} onChange={(e) => setF({ ...f, d_empty: e.target.value.replace(/[^\d-]/g, '') })} /></Field>
-        </div> : <Field label="Number of bottles" required><input className="input num" inputMode="numeric" value={f.qty} autoFocus onChange={(e) => setF({ ...f, qty: e.target.value.replace(/\D/g, '') })} /></Field>}
-        {type === 'fill' && <div className="help">Moves empty bottles to filled &amp; ready for delivery.</div>}
-        {type === 'purchase' && <Field label="Bottles arrive"><select className="input" value={f.stock_state} onChange={(e) => setF({ ...f, stock_state: e.target.value })}><option value="empty">Empty</option><option value="full">Filled</option></select></Field>}
-        {(type === 'damage' || type === 'lost') && <>
-          <Field label="Where were these bottles?"><select className="input" value={f.from} onChange={(e) => setF({ ...f, from: e.target.value })}><option value="empty">Empty stock</option><option value="full">Filled stock</option><option value="customer">With a customer</option></select></Field>
-          {f.from === 'customer' && <Field label="Customer" required><CustomerPicker value={cust} onChange={setCust} includeInactive /></Field>}
-        </>}
+        {type === 'purchase' && <Field label="What arrived"><select className="input" value={f.stock_state} onChange={(e) => setF({ ...f, stock_state: e.target.value })}><option value="full">Filled pets, ready to sell</option><option value="empty">Empty bottles (to be filled)</option></select></Field>}
+        {(type === 'damage' || type === 'lost') && <Field label="From"><select className="input" value={f.from} onChange={(e) => setF({ ...f, from: e.target.value })}><option value="full">Ready stock (pets)</option><option value="empty">Empty bottles</option>{lookups.has_returnable && <option value="customer">With a customer</option>}</select></Field>}
+        {f.from === 'customer' && (type === 'damage' || type === 'lost') && <Field label="Customer" required><CustomerPicker value={cust} onChange={setCust} includeInactive /></Field>}
+        {two ? <>
+          <Field label={type === 'adjust' ? 'Change in ready stock (+ add / − remove)' : 'Ready to sell'}><PetsInput pack={pack} pets={full.pets} bottles={full.bottles} onChange={(p, b) => setFull({ pets: p, bottles: b })} allowNegative={type === 'adjust'} /></Field>
+          <Field label={type === 'adjust' ? 'Change in empty bottles (+ / −)' : 'Empty bottles'}><input className="input num" inputMode="numeric" value={empty} onChange={(e) => setEmpty(e.target.value.replace(type === 'adjust' ? /[^\d-]/g : /\D/g, ''))} placeholder="0" /></Field>
+        </> : <Field label={inPets ? 'How many' : 'Empty bottles'} required help={inPets && pack > 1 ? `= ${qty} bottles` : undefined}>
+          {inPets ? <PetsInput pack={pack} pets={q.pets} bottles={q.bottles} onChange={(p, b) => setQ({ pets: p, bottles: b })} />
+            : <input className="input num" inputMode="numeric" value={q.bottles} autoFocus onChange={(e) => setQ({ ...q, bottles: e.target.value.replace(/\D/g, '') })} />}
+        </Field>}
+        {type === 'fill' && <div className="help">Turns empty bottles into pets that are ready to sell.</div>}
         {type === 'fill' && <Field label="Filled by"><select className="input" value={f.staff_id} onChange={(e) => setF({ ...f, staff_id: e.target.value })}><option value="">—</option>{lookups.staff.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
         <Field label={type === 'adjust' ? 'Reason (required)' : 'Notes'}><input className="input" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>
       </div>

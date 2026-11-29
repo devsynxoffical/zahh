@@ -25,7 +25,7 @@ export function Customers({ q }: { q: Record<string, string> }) {
     { key: 'name', label: 'Customer', render: (c) => <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}><div className="dot">{initials(c.name)}</div><div><div className="b">{c.name}</div><div className="small muted">{c.code} · {c.customer_type}</div></div></div>, text: (c) => c.name },
     { key: 'mobile', label: 'Mobile', type: 'phone' },
     { key: 'area_name', label: 'Area', hideSm: true },
-    { key: 'bottles_held', label: 'Bottles', type: 'int', total: true, hideSm: true },
+    ...(lookups.has_returnable ? [{ key: 'bottles_held', label: 'Bottles held', type: 'int' as const, total: true, hideSm: true }] : []),
     { key: 'last_sale', label: 'Last sale', type: 'date', hideSm: true },
     { key: 'balance', label: 'Balance', type: 'money', total: true, render: (c) => <b className={+c.balance > 0 ? 'red-t' : +c.balance < 0 ? 'green-t' : ''}>{rs(c.balance)}</b> },
     { key: 'status', label: 'Status', render: (c) => <Badge s={c.status} />, hideSm: true },
@@ -108,12 +108,12 @@ export function CustomerForm({ id }: { id?: number }) {
         <Field label="Account status">{can('manager') || !id ? <select className="input" value={f.status} onChange={(e) => set('status', e.target.value)}><option value="active">Active</option><option value="inactive">Inactive</option></select> : <input className="input" readOnly value={f.status} />}</Field>
       </div>
       <div className="row2">
-        <Field label="Usual bottle size"><select className="input" value={f.bottle_type_id} onChange={(e) => { const t = lookups.bottle_types.find((x) => String(x.id) === e.target.value); setF((x) => ({ ...x, bottle_type_id: e.target.value, bottle_price: t ? String(+t.default_price) : x.bottle_price })); }}><option value="">— None —</option>{lookups.bottle_types.map((t) => <option key={t.id} value={t.id}>{t.name} {t.size_label && `(${t.size_label})`}</option>)}</select></Field>
-        <Field label="Bottle price for this customer"><MoneyInput value={f.bottle_price} onChange={(v) => set('bottle_price', v)} /></Field>
+        <Field label="Usual product"><select className="input" value={f.bottle_type_id} onChange={(e) => { const t = lookups.bottle_types.find((x) => String(x.id) === e.target.value); setF((x) => ({ ...x, bottle_type_id: e.target.value, bottle_price: t ? String(+t.default_price) : x.bottle_price })); }}><option value="">— None —</option>{lookups.bottle_types.map((t) => <option key={t.id} value={t.id}>{t.name} {t.size_label && `(${t.size_label})`}</option>)}</select></Field>
+        <Field label="Price per pet for this customer" help="Used automatically on new sales of their usual product"><MoneyInput value={f.bottle_price} onChange={(v) => set('bottle_price', v)} /></Field>
       </div>
       <div className="row3">
         <Field label="Opening balance" help={id && !can('manager') ? 'Only a manager can change this.' : 'Amount already owed (negative = advance)'}><div className="input-group"><span className="pre">Rs.</span><input className="input num" inputMode="decimal" value={f.opening_balance} readOnly={!!id && !can('manager')} onChange={(e) => set('opening_balance', e.target.value.replace(/[^\d.-]/g, ''))} /></div></Field>
-        <Field label="Bottles already with customer" help="Before using this system"><input className="input num" inputMode="numeric" value={f.opening_bottles} onChange={(e) => set('opening_bottles', e.target.value.replace(/\D/g, ''))} /></Field>
+        {lookups.has_returnable ? <Field label="Bottles already with customer" help="Before using this system"><input className="input num" inputMode="numeric" value={f.opening_bottles} onChange={(e) => set('opening_bottles', e.target.value.replace(/\D/g, ''))} /></Field> : <div />}
         <Field label="Security deposit (if any)"><MoneyInput value={f.security_deposit} onChange={(v) => set('security_deposit', v)} /></Field>
       </div>
       <Field label="Regular delivery days" help="Used for the Day Schedule">
@@ -126,12 +126,13 @@ export function CustomerForm({ id }: { id?: number }) {
 }
 
 export function CustomerProfile({ id }: { id: number }) {
-  const { can, business } = useApp();
+  const { can, business, lookups } = useApp();
   const [tab, setTab] = useState<'sales' | 'payments' | 'bottles' | 'statement'>('sales');
   const { data: c, error, loading, reload } = useLoad(() => get(`customers/${id}`), [id]);
   if (error) return <ErrorBox error={error} retry={reload} />;
   if (loading || !c) return <Spinner />;
   const held = c.bottles.reduce((s: number, b: any) => s + +b.held, 0);
+  const petsBought = c.products.reduce((s: number, p: any) => s + +p.pets, 0);
   const remove = async () => {
     const ok = await ask({ title: `Delete ${c.name}?`, message: 'If this customer has any sales, payments or bottle history they will be deactivated instead, so accounting history is never lost.', confirm: 'Delete', danger: true });
     if (!ok) return;
@@ -157,7 +158,7 @@ export function CustomerProfile({ id }: { id: number }) {
           <div className="btns">
             <a className="btn green" href={'#/sales/new?customer=' + id}><Icon name="cart" /> New Sale</a>
             <a className="btn" href={'#/payments/new?customer=' + id}><Icon name="cash" /> Receive Payment</a>
-            <a className="btn ghost" href={'#/returns?new=1&customer=' + id}><Icon name="return" /> Bottle Return</a>
+            {lookups.has_returnable && <a className="btn ghost" href={'#/returns?new=1&customer=' + id}><Icon name="return" /> Bottle Return</a>}
             <a className="btn ghost" href={`#/customers/${id}/edit`}><Icon name="edit" /> Edit</a>
             {can('manager') && <button className="btn ghost" onClick={toggle}>{c.status === 'active' ? 'Deactivate' : 'Activate'}</button>}
             {can('manager') && <button className="btn ghost" onClick={remove}><Icon name="trash" /></button>}
@@ -168,27 +169,33 @@ export function CustomerProfile({ id }: { id: number }) {
         <div className={'stat ' + (+c.balance > 0 ? 'red' : 'green')}><div className="ic"><Icon name="wallet" /></div><div><div className="lbl">{+c.balance < 0 ? 'Advance balance' : 'Outstanding balance'}</div><div className="val num">{rs(Math.abs(c.balance))}</div><div className="hint">Opening {rs(c.opening_balance)}</div></div></div>
         <div className="stat"><div className="ic"><Icon name="cart" /></div><div><div className="lbl">Total purchases</div><div className="val num">{rs(c.totals.sales_total)}</div><div className="hint">{c.totals.sales_count} invoices</div></div></div>
         <div className="stat green"><div className="ic"><Icon name="cash" /></div><div><div className="lbl">Total paid</div><div className="val num">{rs(c.totals.paid_total)}</div></div></div>
-        <div className={'stat ' + (held > 0 ? 'amber' : 'navy')}><div className="ic"><Icon name="bottle" /></div><div><div className="lbl">Bottles with customer</div><div className="val num">{n0(held)}</div><div className="hint">{c.bottles.map((b: any) => `${b.name}: ${b.delivered} out / ${b.returned} back`).join(' · ') || 'No bottles yet'}</div></div></div>
+        {lookups.has_returnable && held > 0
+          ? <div className="stat amber"><div className="ic"><Icon name="bottle" /></div><div><div className="lbl">Bottles with customer</div><div className="val num">{n0(held)}</div></div></div>
+          : <div className="stat navy"><div className="ic"><Icon name="box" /></div><div><div className="lbl">Pets bought</div><div className="val num">{n0(petsBought)}</div><div className="hint">{c.products.map((p: any) => `${p.name}: ${n0(p.pets)} pets${+p.loose ? ` + ${n0(p.loose)} loose` : ''}`).join(' · ') || 'Nothing yet'}</div></div></div>}
       </div>
       <div className="card">
-        <Tabs value={tab} onChange={setTab} options={[['sales', `Sales (${c.sales.length})`], ['payments', `Payments (${c.payments.length})`], ['bottles', 'Bottles'], ['statement', 'Statement / Ledger']]} />
+        <Tabs value={tab} onChange={setTab} options={[['sales', `Sales (${c.sales.length})`], ['payments', `Payments (${c.payments.length})`], ['bottles', 'Products'], ['statement', 'Statement / Ledger']]} />
         {tab === 'sales' && <DataTable rows={c.sales} onRow={(s: any) => go('/sales/' + s.id)} foot rowClass={(s: any) => s.status === 'cancelled' ? 'void' : ''} empty="No sales yet."
-          cols={[{ key: 'sale_date', label: 'Date', type: 'date' }, { key: 'invoice_no', label: 'Invoice' }, { key: 'qty', label: 'Bottles', type: 'int', total: true }, { key: 'total', label: 'Total', type: 'money', total: true }, { key: 'paid_amount', label: 'Paid', type: 'money', total: true }, { key: 'balance', label: 'Balance', type: 'money', total: true }, { key: 'pay_status', label: 'Status', render: (s: any) => <Badge s={s.status === 'cancelled' ? 'cancelled' : s.pay_status} /> }]} />}
+          cols={[{ key: 'sale_date', label: 'Date', type: 'date' }, { key: 'invoice_no', label: 'Invoice' }, { key: 'pets', label: 'Pets', type: 'int', total: true }, { key: 'bottles', label: 'Bottles', type: 'int', total: true, hideSm: true }, { key: 'total', label: 'Total', type: 'money', total: true }, { key: 'paid_amount', label: 'Paid', type: 'money', total: true }, { key: 'balance', label: 'Balance', type: 'money', total: true }, { key: 'pay_status', label: 'Status', render: (s: any) => <Badge s={s.status === 'cancelled' ? 'cancelled' : s.pay_status} /> }]} />}
         {tab === 'payments' && <DataTable rows={c.payments} onRow={(p: any) => go('/payments/' + p.id)} foot rowClass={(p: any) => p.status === 'void' ? 'void' : ''} empty="No payments yet."
           cols={[{ key: 'payment_date', label: 'Date', type: 'date' }, { key: 'receipt_no', label: 'Receipt' }, { key: 'method', label: 'Method' }, { key: 'reference', label: 'Reference', hideSm: true }, { key: 'invoice_no', label: 'Invoice', hideSm: true }, { key: 'amount', label: 'Amount', type: 'money', total: true }, { key: 'status', label: 'Status', render: (p: any) => <Badge s={p.status} /> }]} />}
         {tab === 'bottles' && <>
-          <div className="grid g3" style={{ marginBottom: 14 }}>{c.bottles.map((b: any) => (
-            <div className="calc" key={b.id}><b>{b.name}</b>
-              <div className="line"><span>Previous / opening</span><span>{b.opening}</span></div>
-              <div className="line"><span>Total delivered</span><span>{b.delivered}</span></div>
-              <div className="line"><span>Empty returned</span><span>{b.returned}</span></div>
-              {+b.written_off > 0 && <div className="line"><span>Damaged / lost</span><span>{b.written_off}</span></div>}
-              <div className="line total"><span>With customer now</span><span>{b.held}</span></div>
-              <div className="small muted">Last delivery {dmy(b.last_delivery) || '—'} · Last return {dmy(b.last_return) || '—'}</div>
-            </div>))}
+          <div className="grid g3" style={{ marginBottom: 14 }}>
+            {c.products.map((p: any) => (
+              <div className="calc num" key={p.id}><b>{p.name}</b>
+                <div className="line"><span>Pets bought</span><span className="b">{n0(p.pets)}</span></div>
+                {+p.loose > 0 && <div className="line"><span>Loose bottles</span><span>{n0(p.loose)}</span></div>}
+                <div className="line total"><span>Total bottles</span><span>{n0(p.bottles)}</span></div>
+                <div className="small muted">1 pet = {p.pack_size} bottles · last bought {dmy(p.last_sale) || '—'}</div>
+              </div>))}
+            {c.bottles.map((b: any) => (
+              <div className="calc" key={'r' + b.id}><b>{b.name} — empties</b>
+                <div className="line"><span>Delivered</span><span>{b.delivered}</span></div>
+                <div className="line"><span>Empty returned</span><span>{b.returned}</span></div>
+                <div className="line total"><span>With customer now</span><span>{b.held}</span></div>
+              </div>))}
           </div>
-          <DataTable rows={c.movements} rowClass={(m: any) => m.status === 'void' ? 'void' : ''} empty="No bottle movements."
-            cols={[{ key: 'movement_date', label: 'Date', type: 'date' }, { key: 'type', label: 'Type', render: (m: any) => <Badge s={m.type === 'return' ? 'green' : m.type === 'delivery' ? 'blue' : 'amber'}>{m.type.replace('_', ' ')}</Badge> }, { key: 'bottle_name', label: 'Bottle' }, { key: 'qty', label: 'Qty', type: 'int' }, { key: 'd_customer', label: 'Change', type: 'int' }, { key: 'notes', label: 'Notes', hideSm: true }]} />
+          {c.products.length === 0 && c.bottles.length === 0 && <div className="muted">This customer has not bought any products yet.</div>}
         </>}
         {tab === 'statement' && <Statement id={id} business={business} />}
       </div>
@@ -202,7 +209,7 @@ function Statement({ id, business }: { id: number; business: any }) {
   if (error) return <ErrorBox error={error} retry={reload} />;
   const c = st?.customer;
   const label = range.preset === 'all' ? 'All time' : `${dmy(range.from)} to ${dmy(range.to)}`;
-  const text = c ? `Assalam-o-Alaikum ${c.name},\n\nYour ${business.business_name} account statement (${label}):\nOpening: ${rs(st.opening)}\nBilled: ${rs(st.total_debit)}\nPaid: ${rs(st.total_credit)}\nBalance due: ${rs(st.closing)}\nBottles with you: ${st.bottles.held}\n\nShukriya!` : '';
+  const text = c ? `Assalam-o-Alaikum ${c.name},\n\nYour ${business.business_name} account statement (${label}):\nOpening: ${rs(st.opening)}\nBilled: ${rs(st.total_debit)}\nPaid: ${rs(st.total_credit)}\nBalance due: ${rs(st.closing)}\nPets bought: ${st.bottles.pets}${+st.bottles.held > 0 ? `\nEmpty bottles with you: ${st.bottles.held}` : ''}\n\nShukriya!` : '';
   return (
     <div className="stack">
       <div className="toolbar"><DateRange value={range} onChange={setRange} presets={['month', 'lastmonth', 'year', 'all']} /></div>

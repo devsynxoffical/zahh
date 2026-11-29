@@ -93,7 +93,9 @@ export async function invoicePdf(d: any): Promise<jsPDF> {
   autoTable(doc, {
     startY: y,
     head: [['#', 'Product', 'Bottle Size', 'Qty', 'Unit Price', 'Amount']],
-    body: d.items.map((it: any, i: number) => [i + 1, it.description, it.size_label || it.bottle_name || '-', it.qty, rs(it.unit_price), rs(it.line_total)]),
+    body: d.items.map((it: any, i: number) => [i + 1, it.description, it.size_label || it.bottle_name || '-',
+      it.unit === 'pet' ? `${it.qty} ${+it.qty === 1 ? 'pet' : 'pets'}\n(${it.bottles} bottles)` : it.unit === 'bottle' ? `${it.qty} ${+it.qty === 1 ? 'bottle' : 'bottles'}` : String(it.qty),
+      it.unit === 'item' ? rs(it.unit_price) : `${rs(it.unit_price)} / ${it.unit}`, rs(it.line_total)]),
     columnStyles: { 0: { cellWidth: 9 }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' } },
     ...tableStyle,
   });
@@ -112,7 +114,9 @@ export async function invoicePdf(d: any): Promise<jsPDF> {
   let ly = y;
   const empties = d.items.reduce((s: number, it: any) => s + Number(it.empties_collected || 0), 0);
   if (empties) { doc.text(`Empty bottles collected: ${empties}`, 12, ly); ly += 5; }
-  if (c) { doc.text(`Bottles with customer now: ${c.bottles_held}`, 12, ly); ly += 5; }
+  const pets = d.items.reduce((n: number, it: any) => n + (it.unit === 'pet' ? +it.qty : 0), 0), btl = d.items.reduce((n: number, it: any) => n + +(it.bottles || 0), 0);
+  if (pets || btl) { doc.text(`Total: ${pets} pets · ${btl} bottles`, 12, ly); ly += 5; }
+  if (c && +c.bottles_held > 0) { doc.text(`Bottles with customer now: ${c.bottles_held}`, 12, ly); ly += 5; }
   if (d.allocations?.length) {
     doc.text('Payments applied to this invoice:', 12, ly); ly += 5;
     d.allocations.slice(0, 8).forEach((a: any) => { doc.text(`${dmy(a.payment_date)}  ${a.receipt_no}  ${a.method}  ${rs(a.amount)}`, 14, ly); ly += 4.5; });
@@ -169,7 +173,8 @@ export async function statementPdf(st: any, biz: Business): Promise<jsPDF> {
     ...tableStyle,
   });
   y = (doc as any).lastAutoTable.finalY + 10;
-  summary(doc, y, [['Closing balance', rs(st.closing), 'total'], ['Bottles delivered (period)', String(st.bottles.delivered)], ['Bottles returned (period)', String(st.bottles.returned)], ['Bottles with customer now', String(st.bottles.held), 'bold']]);
+  summary(doc, y, [['Closing balance', rs(st.closing), 'total'], ['Pets bought (period)', String(st.bottles.pets)], ['Bottles bought (period)', String(st.bottles.delivered)],
+    ...(+st.bottles.held > 0 ? [['Bottles with customer now', String(st.bottles.held), 'bold'] as [string, string, 'bold']] : [])]);
   footer(doc, biz.invoice_footer);
   return doc;
 }

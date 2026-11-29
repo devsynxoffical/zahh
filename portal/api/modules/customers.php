@@ -72,7 +72,12 @@ function route_customers(string $method, ?int $id, string $action): void {
                   LEFT JOIN bottle_types bt ON bt.id = c.bottle_type_id WHERE c.id = ?', [$id]);
         if (!$c) throw new ApiError('Customer not found.', 404);
         $c['balance'] = customer_balance($id);
-        $c['bottles'] = all("SELECT bt.id, bt.name,
+        // what the customer bought, per product (pets + loose bottles); return figures only matter for refillable products
+        $c['products'] = all("SELECT bt.id, bt.name, bt.pack_size, SUM(IF(si.unit='pet', si.qty, 0)) pets, SUM(IF(si.unit='bottle', si.qty, 0)) loose,
+                SUM(si.bottles) bottles, MAX(s.sale_date) last_sale
+              FROM sale_items si JOIN sales s ON s.id = si.sale_id JOIN bottle_types bt ON bt.id = si.bottle_type_id
+              WHERE s.customer_id = ? AND s.status = 'active' GROUP BY bt.id, bt.name, bt.pack_size ORDER BY bt.sort_order, bt.id", [$id]);
+        $c['bottles'] = all("SELECT bt.id, bt.name, bt.pack_size, bt.returnable,
                 SUM(CASE WHEN m.type='delivery' THEN m.qty ELSE 0 END) delivered,
                 SUM(CASE WHEN m.type='return' THEN m.qty ELSE 0 END) returned,
                 SUM(CASE WHEN m.type='customer_opening' THEN m.qty ELSE 0 END) opening,
@@ -81,11 +86,12 @@ function route_customers(string $method, ?int $id, string $action): void {
                 MAX(CASE WHEN m.type='delivery' THEN m.movement_date END) last_delivery,
                 MAX(CASE WHEN m.type='return' THEN m.movement_date END) last_return
               FROM bottle_movements m JOIN bottle_types bt ON bt.id = m.bottle_type_id
-              WHERE m.customer_id = ? AND m.status = 'active' GROUP BY bt.id, bt.name", [$id]);
+              WHERE m.customer_id = ? AND m.status = 'active' AND bt.returnable = 1 GROUP BY bt.id, bt.name, bt.pack_size, bt.returnable", [$id]);
         $c['totals'] = one("SELECT COUNT(*) sales_count, COALESCE(SUM(total),0) sales_total FROM sales WHERE customer_id = ? AND status='active'", [$id]);
         $c['totals']['paid_total'] = (float)val("SELECT COALESCE(SUM(amount),0) FROM payments WHERE customer_id = ? AND status='active'", [$id]);
         $c['sales'] = all("SELECT s.id, s.sale_date, s.total, s.status, i.invoice_no, i.id invoice_id, i.paid_amount, i.balance, i.status pay_status,
-                (SELECT SUM(qty) FROM sale_items WHERE sale_id = s.id) qty
+                (SELECT SUM(IF(unit='pet', qty, 0)) FROM sale_items WHERE sale_id = s.id) pets,
+                (SELECT SUM(bottles) FROM sale_items WHERE sale_id = s.id) bottles
               FROM sales s JOIN invoices i ON i.sale_id = s.id WHERE s.customer_id = ? ORDER BY s.sale_date DESC, s.id DESC", [$id]);
         $c['payments'] = all("SELECT p.*, i.invoice_no FROM payments p LEFT JOIN invoices i ON i.id = p.invoice_id WHERE p.customer_id = ? ORDER BY p.payment_date DESC, p.id DESC", [$id]);
         $c['movements'] = all("SELECT m.*, bt.name bottle_name FROM bottle_movements m JOIN bottle_types bt ON bt.id = m.bottle_type_id
@@ -186,6 +192,8 @@ function customer_statement(int $cid, string $from, string $to): array {
     foreach ($entries as &$e) { $run += $e['debit'] - $e['credit']; $e['balance'] = money($run); unset($e['k']); }
     unset($e);
     $bottles = one("SELECT COALESCE(SUM(CASE WHEN type='delivery' AND movement_date BETWEEN ? AND ? THEN qty END),0) delivered,
+                           (SELECT COALESCE(SUM(IF(si.unit='pet', si.qty, 0)),0) FROM sale_items si JOIN sales s ON s.id = si.sale_id
+                              WHERE s.customer_id = $cid AND s.status='active' AND s.sale_date BETWEEN '$from' AND '$to') pets,
                            COALESCE(SUM(CASE WHEN type='return' AND movement_date BETWEEN ? AND ? THEN qty END),0) returned,
                            COALESCE(SUM(d_customer),0) held
                     FROM bottle_movements WHERE customer_id = ? AND status='active'", [$from, $to, $from, $to, $cid]);

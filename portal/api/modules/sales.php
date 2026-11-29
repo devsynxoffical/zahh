@@ -16,14 +16,20 @@ function parse_sale(array $b): array {
         $n = $i + 1;
         $bt = id_($it['bottle_type_id'] ?? null);
         $type = $bt ? one('SELECT * FROM bottle_types WHERE id = ?', [$bt]) : null;
-        if ($bt && !$type) throw new ApiError("Item $n: bottle size not found.", 422);
+        if ($bt && !$type) throw new ApiError("Item $n: product not found.", 422);
+        $pack = $type ? max(1, (int)$type['pack_size']) : 1;
+        // product lines are sold per pet (carton) or per loose bottle; custom lines are single items
+        $unit = !$type ? 'item' : enum_($it['unit'] ?? '', ['pet', 'bottle'], "Item $n unit", $pack > 1 ? 'pet' : 'bottle');
+        if ($type && $pack === 1) $unit = 'bottle';
         $qty = int_($it['qty'] ?? null, "Item $n quantity", 1, true);
         $price = num($it['unit_price'] ?? null, "Item $n price", 0, null, true);
-        $desc = s($it['description'] ?? '', 160) ?? ($type ? $type['name'] . ($type['size_label'] ? ' (' . $type['size_label'] . ')' : '') : null);
-        if (!$desc) throw new ApiError("Item $n: enter a product name or choose a bottle size.", 422);
+        $name = $type ? $type['name'] . ($type['size_label'] && stripos($type['name'], $type['size_label']) === false ? ' (' . $type['size_label'] . ')' : '') : null;
+        $desc = $type ? ($unit === 'pet' ? "$name — Pet of $pack" : "$name — Loose bottle") : s($it['description'] ?? '', 160);
+        if (!$desc) throw new ApiError("Item $n: enter a product name or choose a product.", 422);
         $returnable = $type ? (int)$type['returnable'] : 0;
         $empties = $returnable ? int_($it['empties_collected'] ?? 0, "Item $n empty bottles collected") : 0;
-        $items[] = ['bottle_type_id' => $bt, 'description' => $desc, 'qty' => $qty, 'unit_price' => $price,
+        $items[] = ['bottle_type_id' => $bt, 'description' => $desc, 'unit' => $unit, 'pack_size' => $unit === 'pet' ? $pack : 1, 'qty' => $qty,
+            'bottles' => $unit === 'pet' ? $qty * $pack : $qty, 'unit_price' => $price,
             'line_total' => money($qty * $price), 'returnable' => $returnable, 'empties_collected' => $empties];
     }
     if (!$items) throw new ApiError('Add at least one product to the sale.', 422);
@@ -62,17 +68,17 @@ function write_sale_movements(int $saleId, array $sale, array $items, bool $forc
     $warn = [];
     $byType = [];
     foreach ($items as $it) {
-        if (!$it['bottle_type_id'] || !$it['returnable']) continue;
+        if (!$it['bottle_type_id']) continue; // custom items are not stocked
         $t = (int)$it['bottle_type_id'];
-        $byType[$t] = $byType[$t] ?? ['qty' => 0, 'empties' => 0];
-        $byType[$t]['qty'] += $it['qty'];
+        $byType[$t] = $byType[$t] ?? ['qty' => 0, 'empties' => 0, 'returnable' => (bool)$it['returnable']];
+        $byType[$t]['qty'] += $it['bottles'];
         $byType[$t]['empties'] += $it['empties_collected'];
     }
     foreach ($byType as $t => $v) {
         if ($w = stock_warning($t, 'full', $v['qty'])) $warn[] = $w;
         $base = ['movement_date' => $sale['sale_date'], 'bottle_type_id' => $t, 'customer_id' => $sale['customer_id'], 'sale_id' => $saleId, 'staff_id' => $sale['rider_id']];
-        add_movement($base + ['type' => 'delivery', 'qty' => $v['qty']] + movement_deltas('delivery', $v['qty']));
-        if ($v['empties'] > 0) {
+        add_movement($base + ['type' => 'delivery', 'qty' => $v['qty']] + movement_deltas('delivery', $v['qty'], 'customer', 'empty', $v['returnable']));
+        if ($v['returnable'] && $v['empties'] > 0) {
             $holding = $sale['customer_id'] ? customer_bottles((int)$sale['customer_id'], $t) : 0; // includes this delivery
             if (!$sale['customer_id']) $holding = $v['qty'];
             if ($v['empties'] > $holding) {
@@ -98,9 +104,11 @@ function route_sales(string $method, ?int $id, string $action): void {
         if (!empty($_GET['q'])) { $t = '%' . $_GET['q'] . '%'; $w[] = '(i.invoice_no LIKE ? OR c.name LIKE ? OR s.walk_in_name LIKE ?)'; array_push($p, $t, $t, $t); }
         $rows = all("SELECT s.*, i.id invoice_id, i.invoice_no, i.paid_amount, i.balance, i.status pay_status,
                 COALESCE(c.name, s.walk_in_name) customer_name, c.mobile customer_mobile, a.name area_name, st.name rider_name,
-                (SELECT SUM(qty) FROM sale_items WHERE sale_id = s.id) qty,
+                (SELECT SUM(IF(unit='pet', qty, 0)) FROM sale_items WHERE sale_id = s.id) pets,
+                (SELECT SUM(IF(unit='bottle', qty, 0)) FROM sale_items WHERE sale_id = s.id) loose,
+                (SELECT SUM(bottles) FROM sale_items WHERE sale_id = s.id) bottles,
                 (SELECT SUM(empties_collected) FROM sale_items WHERE sale_id = s.id) empties,
-                (SELECT GROUP_CONCAT(CONCAT(qty,' x ',description) SEPARATOR ', ') FROM sale_items WHERE sale_id = s.id) items_text
+                (SELECT GROUP_CONCAT(CONCAT(qty,' × ',description) SEPARATOR ', ') FROM sale_items WHERE sale_id = s.id) items_text
               FROM sales s JOIN invoices i ON i.sale_id = s.id LEFT JOIN customers c ON c.id = s.customer_id
               LEFT JOIN areas a ON a.id = c.area_id LEFT JOIN staff st ON st.id = s.rider_id
               WHERE " . implode(' AND ', $w) . ' ORDER BY s.sale_date DESC, s.id DESC LIMIT 3000', $p);
@@ -205,7 +213,7 @@ function sale_detail(int $id): array {
     $s = one("SELECT s.*, st.name rider_name, u.name created_by_name FROM sales s LEFT JOIN staff st ON st.id = s.rider_id
               LEFT JOIN users u ON u.id = s.created_by WHERE s.id = ?", [$id]);
     if (!$s) throw new ApiError('Sale not found.', 404);
-    $s['items'] = all('SELECT si.*, bt.name bottle_name, bt.size_label FROM sale_items si LEFT JOIN bottle_types bt ON bt.id = si.bottle_type_id WHERE sale_id = ? ORDER BY si.id', [$id]);
+    $s['items'] = all('SELECT si.*, bt.name bottle_name, bt.size_label, bt.pack_size product_pack FROM sale_items si LEFT JOIN bottle_types bt ON bt.id = si.bottle_type_id WHERE sale_id = ? ORDER BY si.id', [$id]);
     $s['invoice'] = one('SELECT * FROM invoices WHERE sale_id = ?', [$id]);
     $s['customer'] = $s['customer_id'] ? one('SELECT c.*, a.name area_name FROM customers c LEFT JOIN areas a ON a.id = c.area_id WHERE c.id = ?', [$s['customer_id']]) : null;
     if ($s['customer']) {
@@ -234,7 +242,8 @@ function route_invoices(string $method, ?int $id, string $action): void {
         if (!empty($_GET['customer_id'])) { $w[] = 'i.customer_id = ?'; $p[] = (int)$_GET['customer_id']; }
         if (!empty($_GET['q'])) { $t = '%' . $_GET['q'] . '%'; $w[] = '(i.invoice_no LIKE ? OR c.name LIKE ? OR s.walk_in_name LIKE ?)'; array_push($p, $t, $t, $t); }
         respond(all("SELECT i.*, s.id sale_id, COALESCE(c.name, s.walk_in_name) customer_name, c.mobile customer_mobile, c.whatsapp customer_whatsapp,
-                (SELECT SUM(qty) FROM sale_items WHERE sale_id = s.id) qty
+                (SELECT SUM(IF(unit='pet', qty, 0)) FROM sale_items WHERE sale_id = s.id) pets,
+                (SELECT SUM(bottles) FROM sale_items WHERE sale_id = s.id) bottles
               FROM invoices i JOIN sales s ON s.id = i.sale_id LEFT JOIN customers c ON c.id = i.customer_id
               WHERE " . implode(' AND ', $w) . ' ORDER BY i.invoice_date DESC, i.id DESC LIMIT 3000', $p));
     }

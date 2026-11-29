@@ -51,7 +51,7 @@ export function Riders() {
   const [range, setRange] = useState<Range>(presetRange('today'));
   const { data, error, loading, reload } = useLoad(() => get<any[]>('staff/performance', { from: range.from, to: range.to }), [range.from, range.to]);
   const rows = (data || []).filter((r) => r.job_role !== 'Accountant');
-  const cols = [{ key: 'name', label: 'Staff' }, { key: 'job_role', label: 'Role' }, { key: 'sales_count', label: 'Deliveries', type: 'int' }, { key: 'bottles_delivered', label: 'Bottles Delivered', type: 'int' }, { key: 'bottles_returned', label: 'Empties Collected', type: 'int' }, { key: 'sales_total', label: 'Sales Value', type: 'money' }, { key: 'collected', label: 'Cash Collected', type: 'money' }];
+  const cols = [{ key: 'name', label: 'Staff' }, { key: 'job_role', label: 'Role' }, { key: 'sales_count', label: 'Deliveries', type: 'int' }, { key: 'pets_sold', label: 'Pets Sold', type: 'int' }, { key: 'bottles_delivered', label: 'Total Bottles', type: 'int' }, { key: 'sales_total', label: 'Sales Value', type: 'money' }, { key: 'collected', label: 'Cash Collected', type: 'money' }];
   const t = (k: string) => rows.reduce((s, r) => s + +r[k], 0);
   return (
     <div className="stack">
@@ -59,12 +59,12 @@ export function Riders() {
         <div className="toolbar"><DateRange value={range} onChange={setRange} presets={['today', 'yesterday', '7d', 'month', 'lastmonth', 'year']} /><div className="grow" /><a className="btn ghost" href="#/deliveries"><Icon name="truck" /> Today's deliveries</a><a className="btn ghost" href="#/staff"><Icon name="idcard" /> Staff</a></div>
         <div className="grid g4 stats" style={{ marginBottom: 14 }}>
           <div className="stat"><div className="ic"><Icon name="truck" /></div><div><div className="lbl">Deliveries</div><div className="val">{n0(t('sales_count'))}</div></div></div>
-          <div className="stat navy"><div className="ic"><Icon name="bottle" /></div><div><div className="lbl">Bottles delivered</div><div className="val">{n0(t('bottles_delivered'))}</div></div></div>
-          <div className="stat green"><div className="ic"><Icon name="return" /></div><div><div className="lbl">Empties collected</div><div className="val">{n0(t('bottles_returned'))}</div></div></div>
+          <div className="stat navy"><div className="ic"><Icon name="box" /></div><div><div className="lbl">Pets sold</div><div className="val">{n0(t('pets_sold'))}</div></div></div>
+          <div className="stat"><div className="ic"><Icon name="bottle" /></div><div><div className="lbl">Total bottles</div><div className="val">{n0(t('bottles_delivered'))}</div></div></div>
           <div className="stat green"><div className="ic"><Icon name="cash" /></div><div><div className="lbl">Cash collected by riders</div><div className="val num">{rs(t('collected'))}</div></div></div>
         </div>
         {rows.some((r) => +r.sales_count > 0) && <div className="chart-box sm" style={{ marginBottom: 14 }}><BarChart labels={rows.map((r) => r.name)} sets={[{ label: 'Sales value', data: rows.map((r) => +r.sales_total), color: C.blue }, { label: 'Cash collected', data: rows.map((r) => +r.collected), color: C.green }]} /></div>}
-        <div className="card-head"><h3>Rider-wise performance</h3><ExportBar title="Rider Performance" subtitle={`${dmy(range.from)} to ${dmy(range.to)}`} filename={`riders-${range.from}`} rows={rows} cols={cols} totals={{ sales_count: t('sales_count'), bottles_delivered: t('bottles_delivered'), bottles_returned: t('bottles_returned'), sales_total: t('sales_total'), collected: t('collected') }} /></div>
+        <div className="card-head"><h3>Rider-wise performance</h3><ExportBar title="Rider Performance" subtitle={`${dmy(range.from)} to ${dmy(range.to)}`} filename={`riders-${range.from}`} rows={rows} cols={cols} totals={{ sales_count: t('sales_count'), pets_sold: t('pets_sold'), bottles_delivered: t('bottles_delivered'), sales_total: t('sales_total'), collected: t('collected') }} /></div>
         {error ? <ErrorBox error={error} retry={reload} /> : loading ? <Spinner /> : <DataTable rows={rows} foot empty="Add riders in Staff Directory first." cols={cols.map((c) => ({ ...c, total: c.type === 'int' || c.type === 'money' })) as any} />}
       </div>
     </div>

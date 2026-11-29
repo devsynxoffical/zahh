@@ -8,7 +8,7 @@ const REPORTS = [
     'daily-sales' => 'Daily Sales', 'monthly-sales' => 'Monthly Sales', 'yearly-sales' => 'Yearly Sales',
     'daily-expenses' => 'Daily Expenses', 'monthly-expenses' => 'Monthly Expenses', 'net-profit' => 'Net Profit (P&L)',
     'customer-outstanding' => 'Customer Outstanding Balances', 'customer-payments' => 'Customer Payment History',
-    'unpaid-invoices' => 'Unpaid Invoices', 'bottle-movements' => 'Bottle Deliveries & Returns', 'bottle-stock' => 'Bottle Stock',
+    'unpaid-invoices' => 'Unpaid Invoices', 'bottle-movements' => 'Product Sales (Pets)', 'bottle-stock' => 'Stock (Pets)',
     'customer-sales' => 'Customer-wise Sales', 'area-sales' => 'Area-wise Sales', 'rider-performance' => 'Rider Performance',
     'vendor-payments' => 'Vendor Payments', 'cash-flow' => 'Cash Flow',
 ];
@@ -18,14 +18,15 @@ function col(string $key, string $label, string $type = 'text'): array { return 
 
 function sales_grouped(string $fmt, string $label, string $from, string $to): array {
     $rows = all("SELECT DATE_FORMAT(s.sale_date,'$fmt') period, COUNT(*) invoices,
-            SUM((SELECT SUM(qty) FROM sale_items WHERE sale_id = s.id)) bottles,
+            SUM((SELECT SUM(IF(unit='pet', qty, 0)) FROM sale_items WHERE sale_id = s.id)) pets,
+            SUM((SELECT SUM(bottles) FROM sale_items WHERE sale_id = s.id)) bottles,
             SUM(s.subtotal) subtotal, SUM(s.discount) discount, SUM(s.delivery_charges) delivery, SUM(s.total) total
           FROM sales s WHERE s.status='active' AND s.sale_date BETWEEN ? AND ? GROUP BY period ORDER BY period", [$from, $to]);
     $paid = [];
     foreach (all("SELECT DATE_FORMAT(payment_date,'$fmt') period, SUM(amount) v FROM payments WHERE status='active' AND payment_date BETWEEN ? AND ? GROUP BY period", [$from, $to]) as $r) $paid[$r['period']] = (float)$r['v'];
     foreach ($rows as &$r) $r['collected'] = $paid[$r['period']] ?? 0;
     unset($r);
-    return [[col('period', $label, $fmt === '%Y-%m-%d' ? 'date' : 'text'), col('invoices', 'Invoices', 'int'), col('bottles', 'Bottles', 'int'),
+    return [[col('period', $label, $fmt === '%Y-%m-%d' ? 'date' : 'text'), col('invoices', 'Invoices', 'int'), col('pets', 'Pets', 'int'), col('bottles', 'Total Bottles', 'int'),
         col('subtotal', 'Subtotal', 'money'), col('discount', 'Discount', 'money'), col('delivery', 'Delivery', 'money'),
         col('total', 'Sales Total', 'money'), col('collected', 'Payments Collected', 'money')], $rows];
 }
@@ -74,7 +75,7 @@ function route_reports(string $method, ?int $id, string $action): void {
         case 'customer-outstanding':
             $bal = balance_sql();
             $cols = [col('code', 'Code'), col('name', 'Customer'), col('mobile', 'Mobile', 'phone'), col('area', 'Area'), col('billed', 'Total Billed', 'money'),
-                col('paid', 'Total Paid', 'money'), col('balance', 'Outstanding', 'money'), col('bottles', 'Bottles Held', 'int'), col('last_payment', 'Last Payment', 'date')];
+                col('paid', 'Total Paid', 'money'), col('balance', 'Outstanding', 'money'), col('last_payment', 'Last Payment', 'date')];
             $rows = all("SELECT * FROM (SELECT c.code, c.name, c.mobile, a.name area,
                     c.opening_balance + COALESCE((SELECT SUM(total) FROM sales s WHERE s.customer_id = c.id AND s.status='active'),0) billed,
                     COALESCE((SELECT SUM(amount) FROM payments p WHERE p.customer_id = c.id AND p.status='active'),0) paid, $bal balance,
@@ -99,48 +100,52 @@ function route_reports(string $method, ?int $id, string $action): void {
                 ORDER BY i.invoice_date, i.id", [today(), $from, $to]);
             break;
         case 'bottle-movements':
-            $cols = [col('code', 'Code'), col('customer', 'Customer'), col('bottle', 'Bottle'), col('delivered', 'Delivered', 'int'), col('returned', 'Returned', 'int'),
-                col('net', 'Net (Period)', 'int'), col('held', 'Currently Held', 'int'), col('last_return', 'Last Return', 'date')];
-            $rows = all("SELECT c.code, c.name customer, bt.name bottle,
-                    SUM(CASE WHEN m.type='delivery' AND m.movement_date BETWEEN ? AND ? THEN m.qty ELSE 0 END) delivered,
-                    SUM(CASE WHEN m.type='return' AND m.movement_date BETWEEN ? AND ? THEN m.qty ELSE 0 END) returned,
-                    SUM(m.d_customer) held, MAX(CASE WHEN m.type='return' THEN m.movement_date END) last_return
-                FROM bottle_movements m JOIN customers c ON c.id = m.customer_id JOIN bottle_types bt ON bt.id = m.bottle_type_id
-                WHERE m.status='active'" . ($cid ? ' AND m.customer_id = ' . $cid : '') . "
-                GROUP BY c.id, c.code, c.name, bt.id, bt.name HAVING delivered > 0 OR returned > 0 OR held <> 0 ORDER BY held DESC, c.name", [$from, $to, $from, $to]);
-            foreach ($rows as &$r) $r['net'] = (int)$r['delivered'] - (int)$r['returned'];
-            unset($r);
+            $cols = [col('code', 'Code'), col('customer', 'Customer'), col('product', 'Product'), col('pets', 'Pets', 'int'), col('loose', 'Loose Bottles', 'int'),
+                col('bottles', 'Total Bottles', 'int'), col('value', 'Sales Value', 'money'), col('last_sale', 'Last Sale', 'date')];
+            $rows = all("SELECT COALESCE(c.code, '') code, COALESCE(c.name, 'Walk-in customers') customer, bt.name product,
+                    SUM(IF(si.unit='pet', si.qty, 0)) pets, SUM(IF(si.unit='bottle', si.qty, 0)) loose, SUM(si.bottles) bottles,
+                    SUM(si.line_total) value, MAX(s.sale_date) last_sale
+                FROM sale_items si JOIN sales s ON s.id = si.sale_id JOIN bottle_types bt ON bt.id = si.bottle_type_id LEFT JOIN customers c ON c.id = s.customer_id
+                WHERE s.status='active' AND s.sale_date BETWEEN ? AND ?" . ($cid ? ' AND s.customer_id = ' . $cid : '') . "
+                GROUP BY c.id, c.code, c.name, bt.id, bt.name ORDER BY bt.sort_order, pets DESC, bottles DESC", [$from, $to]);
+            $note = '1 pet = a carton of bottles (pet size is set per product in Settings → Products & prices).';
             break;
         case 'bottle-stock':
-            $cols = [col('bottle', 'Bottle'), col('full', 'Full (Ready)', 'int'), col('empty', 'Empty', 'int'), col('customer', 'With Customers', 'int'),
-                col('damaged', 'Damaged', 'int'), col('lost', 'Lost', 'int'), col('purchased', 'Purchased (Period)', 'int'), col('filled', 'Filled (Period)', 'int'),
-                col('delivered', 'Delivered (Period)', 'int'), col('returned', 'Returned (Period)', 'int')];
-            foreach (all('SELECT id, name FROM bottle_types ORDER BY sort_order, id') as $t) {
+            $cols = [col('product', 'Product'), col('pack', 'Bottles / Pet'), col('ready', 'Ready to Sell'), col('ready_bottles', 'Ready (Bottles)', 'int'),
+                col('empty', 'Empty Bottles', 'int'), col('damaged', 'Damaged', 'int'), col('lost', 'Lost', 'int'),
+                col('purchased', 'Added (Period)'), col('filled', 'Filled (Period)'), col('sold', 'Sold (Period)')];
+            foreach (all('SELECT id, name, pack_size FROM bottle_types ORDER BY sort_order, id') as $t) {
+                $pk = (int)$t['pack_size'];
                 $per = one("SELECT COALESCE(SUM(CASE WHEN type='purchase' THEN qty END),0) purchased, COALESCE(SUM(CASE WHEN type='fill' THEN qty END),0) filled,
-                    COALESCE(SUM(CASE WHEN type='delivery' THEN qty END),0) delivered, COALESCE(SUM(CASE WHEN type='return' THEN qty END),0) returned
+                    COALESCE(SUM(CASE WHEN type='delivery' THEN qty END),0) sold
                     FROM bottle_movements WHERE bottle_type_id = ? AND status='active' AND movement_date BETWEEN ? AND ?", [$t['id'], $from, $to]);
-                $rows[] = ['bottle' => $t['name']] + stock_levels((int)$t['id']) + $per;
+                $lv = stock_levels((int)$t['id']);
+                $rows[] = ['product' => $t['name'], 'pack' => $pk, 'ready' => fmt_pack($lv['full'], $pk), 'ready_bottles' => $lv['full'], 'empty' => $lv['empty'],
+                    'damaged' => $lv['damaged'], 'lost' => $lv['lost'], 'purchased' => fmt_pack((int)$per['purchased'], $pk),
+                    'filled' => fmt_pack((int)$per['filled'], $pk), 'sold' => fmt_pack((int)$per['sold'], $pk)];
             }
-            $note = 'Stock columns are current levels; period columns cover the selected dates.';
+            $note = 'Stock is counted in bottles and shown as pets + loose bottles. Period columns cover the selected dates.';
             break;
         case 'customer-sales':
-            $cols = [col('code', 'Code'), col('customer', 'Customer'), col('area', 'Area'), col('invoices', 'Invoices', 'int'), col('bottles', 'Bottles', 'int'),
+            $cols = [col('code', 'Code'), col('customer', 'Customer'), col('area', 'Area'), col('invoices', 'Invoices', 'int'), col('pets', 'Pets', 'int'), col('bottles', 'Total Bottles', 'int'),
                 col('total', 'Sales Total', 'money'), col('paid', 'Paid on These', 'money'), col('balance', 'Unpaid on These', 'money')];
             $rows = all("SELECT c.code, COALESCE(c.name, 'Walk-in customers') customer, a.name area, COUNT(*) invoices,
-                    SUM((SELECT SUM(qty) FROM sale_items WHERE sale_id = s.id)) bottles, SUM(s.total) total, SUM(i.paid_amount) paid, SUM(i.balance) balance
+                    SUM((SELECT SUM(IF(unit='pet', qty, 0)) FROM sale_items WHERE sale_id = s.id)) pets,
+                    SUM((SELECT SUM(bottles) FROM sale_items WHERE sale_id = s.id)) bottles, SUM(s.total) total, SUM(i.paid_amount) paid, SUM(i.balance) balance
                 FROM sales s JOIN invoices i ON i.sale_id = s.id LEFT JOIN customers c ON c.id = s.customer_id LEFT JOIN areas a ON a.id = c.area_id
                 WHERE s.status='active' AND s.sale_date BETWEEN ? AND ? GROUP BY c.id, c.code, c.name, a.name ORDER BY total DESC", [$from, $to]);
             break;
         case 'area-sales':
-            $cols = [col('area', 'Area / Sector'), col('customers', 'Customers', 'int'), col('invoices', 'Invoices', 'int'), col('bottles', 'Bottles', 'int'), col('total', 'Sales Total', 'money')];
+            $cols = [col('area', 'Area / Sector'), col('customers', 'Customers', 'int'), col('invoices', 'Invoices', 'int'), col('pets', 'Pets', 'int'), col('bottles', 'Total Bottles', 'int'), col('total', 'Sales Total', 'money')];
             $rows = all("SELECT COALESCE(a.name, 'Walk-in / No area') area, COUNT(DISTINCT s.customer_id) customers, COUNT(*) invoices,
-                    SUM((SELECT SUM(qty) FROM sale_items WHERE sale_id = s.id)) bottles, SUM(s.total) total
+                    SUM((SELECT SUM(IF(unit='pet', qty, 0)) FROM sale_items WHERE sale_id = s.id)) pets,
+                    SUM((SELECT SUM(bottles) FROM sale_items WHERE sale_id = s.id)) bottles, SUM(s.total) total
                 FROM sales s LEFT JOIN customers c ON c.id = s.customer_id LEFT JOIN areas a ON a.id = c.area_id
                 WHERE s.status='active' AND s.sale_date BETWEEN ? AND ? GROUP BY a.id, a.name ORDER BY total DESC", [$from, $to]);
             break;
         case 'rider-performance':
             $cols = [col('name', 'Staff'), col('job_role', 'Role'), col('active_days', 'Days Active', 'int'), col('sales_count', 'Deliveries', 'int'),
-                col('bottles_delivered', 'Bottles Delivered', 'int'), col('bottles_returned', 'Empties Collected', 'int'), col('sales_total', 'Sales Value', 'money'), col('collected', 'Cash Collected', 'money')];
+                col('pets_sold', 'Pets Sold', 'int'), col('bottles_delivered', 'Total Bottles', 'int'), col('sales_total', 'Sales Value', 'money'), col('collected', 'Cash Collected', 'money')];
             $rows = rider_performance($from, $to);
             break;
         case 'vendor-payments':

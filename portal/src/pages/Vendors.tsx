@@ -87,7 +87,7 @@ export function VendorProfile({ id }: { id: number }) {
 
 function PurchaseModal({ vendor, onClose, onSaved }: { vendor: any; onClose: () => void; onSaved: () => void }) {
   const { lookups } = useApp();
-  const [f, setF] = useState({ purchase_date: today(), item: vendor.products || '', bottle_type_id: '', stock_state: 'empty', qty: '1', unit_price: vendor.purchase_price ? String(+vendor.purchase_price) : '', category_id: '', notes: '' });
+  const [f, setF] = useState({ purchase_date: today(), item: vendor.products || '', bottle_type_id: '', stock_state: 'empty', unit: 'bottle', qty: '1', unit_price: vendor.purchase_price ? String(+vendor.purchase_price) : '', category_id: '', notes: '' });
   const [busy, setBusy] = useState(false);
   const set = (k: keyof typeof f, x: string) => setF((o) => ({ ...o, [k]: x }));
   const total = (+f.qty || 0) * (+f.unit_price || 0);
@@ -101,8 +101,9 @@ function PurchaseModal({ vendor, onClose, onSaved }: { vendor: any; onClose: () 
         <div className="row2"><Field label="Date"><input type="date" className="input" value={f.purchase_date} onChange={(e) => set('purchase_date', e.target.value)} /></Field><Field label="Item" required><input className="input" value={f.item} onChange={(e) => set('item', e.target.value)} /></Field></div>
         <div className="row2"><Field label="Quantity" required><input className="input num" inputMode="decimal" value={f.qty} onChange={(e) => set('qty', e.target.value)} /></Field><Field label="Unit price" required><MoneyInput value={f.unit_price} onChange={(x) => set('unit_price', x)} /></Field></div>
         <div className="row2">
-          <Field label="Adds bottles to inventory?" help="Choose a bottle size if you bought bottles"><select className="input" value={f.bottle_type_id} onChange={(e) => set('bottle_type_id', e.target.value)}><option value="">No (caps, labels, other)</option>{lookups.bottle_types.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
-          {f.bottle_type_id ? <Field label="Bottles arrive"><select className="input" value={f.stock_state} onChange={(e) => set('stock_state', e.target.value)}><option value="empty">Empty (need filling)</option><option value="full">Filled</option></select></Field>
+          <Field label="Adds to stock?" help="Choose a product if you bought bottles or ready pets"><select className="input" value={f.bottle_type_id} onChange={(e) => set('bottle_type_id', e.target.value)}><option value="">No (caps, labels, other)</option>{lookups.bottle_types.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
+          {f.bottle_type_id ? <Field label="What arrived"><select className="input" value={f.stock_state + ':' + f.unit} onChange={(e) => { const [st, u] = e.target.value.split(':'); setF((o) => ({ ...o, stock_state: st, unit: u })); }}>
+              <option value="empty:bottle">Empty bottles (qty = bottles)</option><option value="full:pet">Filled pets, ready to sell (qty = pets)</option><option value="full:bottle">Filled loose bottles (qty = bottles)</option></select></Field>
             : <Field label="Cost category"><select className="input" value={f.category_id} onChange={(e) => set('category_id', e.target.value)}><option value="">—</option>{lookups.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>}
         </div>
         <Field label="Notes"><input className="input" value={f.notes} onChange={(e) => set('notes', e.target.value)} /></Field>

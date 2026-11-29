@@ -20,8 +20,8 @@ function installed(?array $c): bool {
 
 $error = ''; $done = false;
 $v = array_merge(['db_host' => 'localhost', 'db_port' => '3306', 'db_name' => '', 'db_user' => '', 'business_name' => 'ZAHH',
-    'business_phone' => '0371 1353951', 'business_address' => 'Chakwal, Punjab, Pakistan', 'business_email' => 'info@zahhbeverages.com', 'admin_name' => '', 'admin_user' => 'admin', 'stock_full' => '0', 'stock_empty' => '0',
-    'large_price' => '390', 'small_price' => '60'], array_map(fn($x) => is_string($x) ? trim($x) : '', $_POST));
+    'business_phone' => '0371 1353951', 'business_address' => 'Chakwal, Punjab, Pakistan', 'business_email' => 'info@zahhbeverages.com', 'admin_name' => '', 'admin_user' => 'admin', 'stock_large' => '0', 'stock_small' => '0',
+    'large_price' => '', 'small_price' => ''], array_map(fn($x) => is_string($x) ? trim($x) : '', $_POST));
 
 if (installed($envCfg)) {
     $locked = true;
@@ -53,18 +53,17 @@ if (installed($envCfg)) {
                 'business_whatsapp' => $v['business_phone'], 'business_address' => $v['business_address'], 'business_email' => $v['business_email'],
                 'invoice_prefix' => 'ZAHH-', 'invoice_footer' => 'Thank you for choosing ZAHH! Please return empty bottles on your next delivery.',
                 'bottle_alert_days' => '7', 'enforce_stock' => '0', 'opening_cash' => '0', 'opening_bank' => '0', 'email_enabled' => '0', 'email_from' => '',
-                'public_url' => '',
+                'public_url' => '', 'schema_version' => '2',
             ] as $k => $val) $set->execute([$k, $val]);
 
             if ((int)$pdo->query('SELECT COUNT(*) FROM bottle_types')->fetchColumn() === 0) {
-                $bt = $pdo->prepare('INSERT INTO bottle_types (name, size_label, default_price, returnable, sort_order) VALUES (?, ?, ?, ?, ?)');
-                $bt->execute(['Large Bottle', '19 Litre', (float)$v['large_price'] ?: 390, 1, 1]);
-                $largeId = (int)$pdo->lastInsertId();
-                $bt->execute(['Small Bottle', '1.5 Litre', (float)$v['small_price'] ?: 60, 0, 2]);
-                $full = max(0, (int)$v['stock_full']); $empty = max(0, (int)$v['stock_empty']);
-                if ($full || $empty) {
-                    $pdo->prepare("INSERT INTO bottle_movements (movement_date, type, bottle_type_id, qty, d_full, d_empty, notes) VALUES (CURDATE(), 'opening', ?, ?, ?, ?, 'Opening stock at installation')")
-                        ->execute([$largeId, $full + $empty, $full, $empty]);
+                $bt = $pdo->prepare('INSERT INTO bottle_types (name, size_label, pack_size, default_price, bottle_price, returnable, sort_order) VALUES (?, ?, ?, ?, ?, 0, ?)');
+                $mv = $pdo->prepare("INSERT INTO bottle_movements (movement_date, type, bottle_type_id, qty, d_full, notes) VALUES (CURDATE(), 'opening', ?, ?, ?, 'Opening stock at installation')");
+                foreach ([['1.5 Litre', '1.5 L', 6, 'large_price', 'stock_large', 1], ['500 ml', '500 ml', 12, 'small_price', 'stock_small', 2]] as [$n, $sz, $pack, $pk, $sk, $sort]) {
+                    $pet = max(0, (float)$v[$pk]);
+                    $bt->execute([$n, $sz, $pack, $pet, round($pet / $pack, 2), $sort]);
+                    $bottles = max(0, (int)$v[$sk]) * $pack;
+                    if ($bottles) $mv->execute([(int)$pdo->lastInsertId(), $bottles, $bottles]);
                 }
             }
             $cat = $pdo->prepare('INSERT IGNORE INTO expense_categories (name, is_direct_cost) VALUES (?, ?)');
@@ -137,10 +136,10 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10
       <div class="grid"><div><label>Business address</label><input name="business_address" value="<?= $h($v['business_address']) ?>"></div>
       <div><label>Business email</label><input name="business_email" value="<?= $h($v['business_email']) ?>"></div></div>
       <div class="grid">
-        <div><label>Large bottle (19 L) price, Rs.</label><input name="large_price" inputmode="decimal" value="<?= $h($v['large_price']) ?>"></div>
-        <div><label>Small bottle (1.5 L) price, Rs.</label><input name="small_price" inputmode="decimal" value="<?= $h($v['small_price']) ?>"></div>
-        <div><label>Filled large bottles in stock now</label><input name="stock_full" inputmode="numeric" value="<?= $h($v['stock_full']) ?>"></div>
-        <div><label>Empty large bottles in stock now</label><input name="stock_empty" inputmode="numeric" value="<?= $h($v['stock_empty']) ?>"></div>
+        <div><label>1.5 L — price per pet (6 bottles), Rs.</label><input name="large_price" inputmode="decimal" value="<?= $h($v['large_price']) ?>"></div>
+        <div><label>500 ml — price per pet (12 bottles), Rs.</label><input name="small_price" inputmode="decimal" value="<?= $h($v['small_price']) ?>"></div>
+        <div><label>1.5 L pets in stock now</label><input name="stock_large" inputmode="numeric" value="<?= $h($v['stock_large']) ?>"></div>
+        <div><label>500 ml pets in stock now</label><input name="stock_small" inputmode="numeric" value="<?= $h($v['stock_small']) ?>"></div>
       </div>
       <p class="hint">You can change prices, sizes and stock later in Settings and Inventory.</p>
     </div>

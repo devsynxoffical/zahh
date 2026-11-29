@@ -29,7 +29,7 @@ function route_bottles(string $method, ?int $id, string $action): void {
         if (!empty($_GET['customer_id'])) { $w[] = 'm.customer_id = ?'; $p[] = (int)$_GET['customer_id']; }
         if (!empty($_GET['bottle_type_id'])) { $w[] = 'm.bottle_type_id = ?'; $p[] = (int)$_GET['bottle_type_id']; }
         if (($_GET['status'] ?? '') !== 'all') $w[] = "m.status = 'active'";
-        respond(all("SELECT m.*, bt.name bottle_name, c.name customer_name, c.code customer_code, st.name staff_name, i.invoice_no
+        respond(all("SELECT m.*, bt.name bottle_name, bt.pack_size, c.name customer_name, c.code customer_code, st.name staff_name, i.invoice_no
               FROM bottle_movements m JOIN bottle_types bt ON bt.id = m.bottle_type_id LEFT JOIN customers c ON c.id = m.customer_id
               LEFT JOIN staff st ON st.id = m.staff_id LEFT JOIN invoices i ON i.sale_id = m.sale_id
               WHERE " . implode(' AND ', $w) . ' ORDER BY m.movement_date DESC, m.id DESC LIMIT 3000', $p));
@@ -90,13 +90,14 @@ function route_bottles(string $method, ?int $id, string $action): void {
         $b = body();
         $type = enum_($b['type'] ?? '', ['opening', 'purchase', 'fill', 'damage', 'lost', 'adjust'], 'Movement type');
         $bt = id_($b['bottle_type_id'] ?? null);
-        if (!$bt || !one('SELECT id FROM bottle_types WHERE id = ?', [$bt])) throw new ApiError('Select a bottle size.', 422);
+        $pk = $bt ? (int)val('SELECT pack_size FROM bottle_types WHERE id = ?', [$bt]) : 0;
+        if (!$pk) throw new ApiError('Select a product.', 422);
         $date = date_($b['movement_date'] ?? today(), 'Date');
         $notes = s($b['notes'] ?? '', 255);
         $m = ['movement_date' => $date, 'type' => $type, 'bottle_type_id' => $bt, 'staff_id' => id_($b['staff_id'] ?? null), 'notes' => $notes];
         if ($type === 'opening' || $type === 'adjust') {
             $df = (int)($b['d_full'] ?? 0); $de = (int)($b['d_empty'] ?? 0);
-            if (!$df && !$de) throw new ApiError('Enter the number of full and/or empty bottles.', 422);
+            if (!$df && !$de) throw new ApiError('Enter the ready (filled) stock and/or empty bottles.', 422);
             if ($type === 'adjust' && !$notes) throw new ApiError('Write a note explaining the adjustment.', 422);
             if ($type === 'opening' && ($df < 0 || $de < 0)) throw new ApiError('Opening stock cannot be negative.', 422);
             $m += ['qty' => abs($df) + abs($de), 'd_full' => $df, 'd_empty' => $de];
@@ -113,14 +114,19 @@ function route_bottles(string $method, ?int $id, string $action): void {
                     $m['customer_id'] = $cid;
                 } else {
                     $lvl = stock_levels($bt);
-                    if ($qty > $lvl[$from]) throw new ApiError("Only {$lvl[$from]} $from bottles in stock.", 422);
+                    if ($qty > $lvl[$from]) throw new ApiError('Only ' . fmt_pack($lvl[$from], $from === 'full' ? $pk : 1) . ($from === 'full' ? ' ready' : ' empty') . ' in stock.', 422);
                 }
             }
             if ($type === 'fill') {
                 $lvl = stock_levels($bt);
                 if ($qty > $lvl['empty'] && setting('enforce_stock', '0') === '1') throw new ApiError("Only {$lvl['empty']} empty bottles in stock to fill.", 422);
+                if ($qty <= 0) throw new ApiError('Enter how many were filled.', 422);
             }
             $m += ['qty' => $qty] + movement_deltas($type, $qty, $from, enum_($b['stock_state'] ?? '', ['empty', 'full'], 'Stock state', 'empty'));
+            if ($type === 'fill') {
+                // filling uses up recorded empty bottles; if empties are not tracked, it never pushes them below zero
+                $m['d_empty'] = -max(0, min($qty, stock_levels($bt)['empty']));
+            }
         }
         $mid = add_movement($m);
         audit('create', 'bottle_movement', $mid, $m);
