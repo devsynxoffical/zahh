@@ -1,17 +1,18 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preview</title><style>body{margin:0}</style></head><body>
 <!-- =====================================================================
-  KARL JACOBI – FIND YOUR SUPERPOWER – ORDER PAGE (STEP 2 OF 2)
-  Funnel step path: /superpower-order
+  KARL JACOBI – FIND YOUR SUPERPOWER – BOOKING CONFIRMED PAGE
+  Funnel step path: /superpower-booked
   Paste this WHOLE file into ONE GoHighLevel "Custom JS/HTML" element.
   GHL setup: Section = Full Width, padding 0 · Row = Full Width, padding 0 · Column padding 0.
   >>> EDIT THE SETTINGS RIGHT BELOW. To change text: Ctrl+F and type over it. <<<
 ===================================================================== -->
 <script>
 window.KJ_PAGE = {
-  CHECKOUT_URL: "#",        // Kajabi checkout link for the $27 masterclass
-  PRICE: "$27",
-  SUPPORT_EMAIL: "",         // e.g. support@karljacobi.com
-  IMAGES: { bundle: "", shotTed: "", shotTrevor: "", shotYolanda: "" }
+  LOGIN_URL: "#",            // Kajabi login link
+  RESCHEDULE_URL: "#",       // GHL reschedule link (optional)
+  VIDEO_EMBED_URL: "",       // short "see you on the call" video
+  SUPPORT_EMAIL: "",
+  IMAGES: { karl: "" }
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -371,64 +372,66 @@ window.KJ_PAGE = {
 #kj .kj-help{text-align:center;font-size:15px}
 #kj .kj-help a{color:var(--kj-ink);font-weight:700;text-decoration:underline!important}
 @media (max-width:760px){#kj .kj-prog-in b{flex-basis:16px} #kj .kj-prog-in{font-size:12px;gap:8px}}
+
+#kj .kj-cal{border:1px solid var(--kj-line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 20px 44px rgba(14,21,37,.10)}
+#kj .kj-cal-h{background:var(--kj-ink);color:#fff;padding:16px 20px;font:800 16px var(--kj-head);display:flex;justify-content:space-between}
+#kj .kj-cal-b{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;padding:20px}
+#kj .kj-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+#kj .kj-days b{font-weight:700;color:var(--kj-muted);font-size:11px}
+#kj .kj-days span{padding:9px 0;border-radius:8px;color:#B5B1A8}
+#kj .kj-days span.av{color:var(--kj-ink);font-weight:700;background:var(--kj-soft)}
+#kj .kj-days span.sel{background:var(--kj-ink);color:var(--kj-accent)}
+#kj .kj-slots{display:grid;gap:8px} #kj .kj-slots span{border:1.5px solid var(--kj-ink);border-radius:8px;padding:10px;text-align:center;font:700 14px var(--kj-body);color:var(--kj-ink)}
+#kj .kj-cal iframe{width:100%;min-height:700px;border:0;display:block}
+#kj .kj-det{display:grid;gap:10px;border:2px solid var(--kj-ink);border-radius:14px;padding:20px 22px;margin:22px 0}
+#kj .kj-det div{display:flex;gap:14px;font-size:16px} #kj .kj-det div b{flex:0 0 110px;color:var(--kj-ink)}
+#kj .kj-two-btn{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+#kj .kj-ghost{display:inline-block;border:2px solid var(--kj-ink);border-radius:10px;padding:13px 18px;font:700 14px var(--kj-body);color:var(--kj-ink)}
+@media (max-width:760px){#kj .kj-cal-b{grid-template-columns:1fr}}
 </style>
 
 <div id="kj">
 
-<div class="kj-top"><b>STEP 2 OF 2:</b> Complete your order to get instant access to Find Your Superpower</div>
-<div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Your details</span><b></b><span class="now"><i>2</i>Checkout</span><b></b><span class=""><i>3</i>Special offer</span><b></b><span class=""><i>4</i>Access</span></div></div>
+<div class="kj-top"><b>YOU’RE BOOKED!</b> See you on the call</div>
+<div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Checkout</span><b></b><span class="done"><i>✓</i>Offer 1</span><b></b><span class="done"><i>✓</i>Offer 2</span><b></b><span class="done"><i>✓</i>Access</span><b></b><span class="done"><i>✓</i>Book your call</span></div></div>
 <div class="kj-wrap kj-chunk kj-first">
 <div class="kj-main">
-  <section>
-    <span class="kj-eyebrow">You’re almost done</span>
-    <h1 style="font-size:40px">Complete Your Order Below To Get <span class="kj-hl">Instant Access</span> To Find Your Superpower</h1>
-    <p class="kj-lead">Your details are saved. One last step: finish your order on the secure checkout page and you’ll get your login right away.</p>
-    <h3 style="margin:28px 0 14px">Your order summary</h3>
-    <div class="kj-sum">
-      <div><span>Find Your Superpower Masterclass (15 short lessons)</span><span>Included</span></div>
-      <div><span>Find Your Superpower Workbook (printable PDF)</span><span>Included</span></div>
-      <div><span>One-Line Offer + 5-Person Test Plan</span><span>Included</span></div>
-      <div><span>Total today · one payment</span><span data-val="PRICE">$27</span></div>
+  <section class="kj-hero">
+    <div class="kj-done"><i>✓</i><p><b>Your call is booked.</b> A confirmation with the date, time and link is on its way to your email.</p></div>
+    <h1 style="font-size:40px">You’re All Set. <span class="kj-hl">Here’s How To Get The Most</span> From Your Call</h1>
+    <div class="kj-det">
+      <div><b>Date</b><span>[from the booking]</span></div>
+      <div><b>Time</b><span>[from the booking] · your time zone</span></div>
+      <div><b>Where</b><span>Zoom link in your email [NEED FROM CLIENT: confirm]</span></div>
+      <div><b>With</b><span>[NEED FROM CLIENT: Karl or team member]</span></div>
     </div>
-    <p class="kj-small" style="margin-top:12px">At checkout you’ll also see an optional $17 add-on. It’s unticked, so you only get it if you choose it. [NEED FROM CLIENT: add-on name + one-line description]</p>
-    <div class="kj-cta-row"><a class="kj-btn" data-link="CHECKOUT_URL" href="#">Complete my order – <span data-val="PRICE">$27</span> →<small>Secure checkout · instant access</small></a></div>
+    <div class="kj-two-btn"><a class="kj-ghost" href="#">+ Add to Google Calendar</a><a class="kj-ghost" href="#">+ Add to Apple / Outlook</a><a class="kj-ghost" data-link="RESCHEDULE_URL" href="#">Reschedule</a></div>
+    <div class="kj-video" id="kj-video"><div class="kj-play"><span></span>Watch: see you on the call (1 min)</div></div>
   </section>
   <section>
-    <span class="kj-eyebrow">What happens next</span>
-    <h2>3 Simple Steps After You Order</h2>
+    <span class="kj-eyebrow">Before your call</span>
+    <h2>3 Things To Do Now</h2>
     <div class="kj-steps">
-      <div class="kj-step"><b>1</b><div><h4>Finish checkout</h4><p>Pay once on the secure checkout page.</p></div></div>
-      <div class="kj-step"><b>2</b><div><h4>Check your email</h4><p>Your login arrives right away. Watch on your computer or the Kajabi app.</p></div></div>
-      <div class="kj-step"><b>3</b><div><h4>Start lesson 1</h4><p>Most lessons are 2–3 minutes. Print the workbook page and fill it in as you go.</p></div></div>
+      <div class="kj-step"><b>1</b><div><h4>Watch the first lessons</h4><p>[NEED FROM CLIENT: which lessons.] Most are 2–3 minutes.</p></div></div>
+      <div class="kj-step"><b>2</b><div><h4>Fill in your workbook pages</h4><p>Your list, your 3 filters and your one line. Rough is fine.</p></div></div>
+      <div class="kj-step"><b>3</b><div><h4>Write down your questions</h4><p>Bring the one thing you’re most stuck on.</p></div></div>
     </div>
+    <div class="kj-cta-row"><a class="kj-btn" data-link="LOGIN_URL" href="#">Go to my lessons →<small>Use the email you ordered with</small></a></div>
   </section>
   <section>
-    <span class="kj-eyebrow">From my coaching clients</span>
-    <h2>What Happened When They Found Their One Thing</h2>
-    <div class="kj-big-quotes"><div class="kj-quote" data-quote="ted"></div><div class="kj-quote" data-quote="trevor"></div><div class="kj-quote" data-quote="yolanda"></div></div>
-    <p class="kj-small" style="margin-top:14px">Results vary and depend on the work you put in. These are individual experiences, not typical results.</p>
-  </section>
-  <section>
-    <h2>Quick Questions</h2>
-    <div class="kj-faq">
-      <details open><summary>How do I get access?</summary><p>Instantly after checkout, by email. Watch on your computer or in the Kajabi app.</p></details>
-      <details><summary>Is this a one-time payment?</summary><p>Yes. <span data-val="PRICE">$27</span>, one payment, no monthly fees.</p></details>
-      <details><summary>How long does it take?</summary><p>15 short videos, most 2–3 minutes and the longest about 5, each with one workbook page.</p></details>
-      <details><summary>Is there a guarantee?</summary><p>[NEED FROM CLIENT: guarantee terms, or remove this question.]</p></details>
-    </div>
+    <h2>Need To Change Something?</h2>
+    <p>Use the reschedule link in your confirmation email, or email <a data-mail href="#" style="font-weight:700;text-decoration:underline;color:var(--kj-ink)">[NEED FROM CLIENT: support email]</a>.</p>
+    <p class="kj-sign">Karl Jacobi</p>
   </section>
 </div>
-<aside class="kj-rail"><div class="kj-stick">
-  <div class="kj-card"><div data-bundle></div>
-    <div class="kj-card-label">Step 2: complete your order</div>
-    <ul class="kj-list"><li>15 short lessons (most 2–3 minutes)</li><li>Printable workbook (PDF)</li><li>One-line offer + 5-person test plan</li><li>Instant access · any device</li></ul>
-    <div class="kj-price">Only <span data-val="PRICE">$27</span> <small>today</small></div>
-    <div class="kj-once">One payment. Delivered instantly.</div>
-    <a class="kj-btn kj-block" data-link="CHECKOUT_URL" href="#">Complete my order →</a>
-    <div class="kj-secure">🔒 Secure checkout · Visa · Mastercard · Amex · PayPal</div>
-  </div>
-  <p class="kj-help" style="margin-top:16px">Questions? <a data-mail href="#">Email support</a></p>
-</div></aside>
+<aside class="kj-rail">
+  <div class="kj-stick"><div class="kj-card">
+    <div data-img="karl" data-label="Photo: Karl" style="height:200px"></div>
+    <h3>See you soon</h3><div class="kj-tbd">Check your email for the call link</div>
+    <ul class="kj-list"><li>Call booked</li><li>Confirmation email sent</li><li>Reminder before the call [NEED FROM CLIENT: confirm]</li></ul>
+    <a class="kj-btn kj-block" data-link="LOGIN_URL" href="#" style="margin-top:16px">Go to my lessons →</a>
+  </div></div>
+</aside>
 </div>
 <div class="kj-final" style="padding:40px 0 30px"><div class="kj-wrap"><div class="kj-foot" style="margin-top:0;border-top:0;padding-top:0">
   <p>This site is not part of the Facebook website or Meta Platforms, Inc. Not affiliated with Amazon or Walmart. Results vary and depend on the work you put in.</p>
@@ -451,6 +454,7 @@ window.KJ_PAGE = {
   root.querySelectorAll('[data-img]').forEach(function(el){el.innerHTML=ph(el.getAttribute('data-img'),el.getAttribute('data-label')||'');});
   root.querySelectorAll('[data-bundle]').forEach(function(el){el.innerHTML=bundle();});
   var v=document.getElementById('kj-video');if(v&&S.VIDEO_EMBED_URL)v.innerHTML='<iframe src="'+esc(S.VIDEO_EMBED_URL)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  var cal=root.querySelector('[data-cal]');if(cal&&S.CALENDAR_EMBED_URL)cal.innerHTML='<iframe src="'+esc(S.CALENDAR_EMBED_URL)+'" scrolling="no"></iframe>';
   root.querySelectorAll('[data-link]').forEach(function(a){var k=a.getAttribute('data-link');a.href=S[k]||'#';});
   root.querySelectorAll('[data-val]').forEach(function(el){var k=el.getAttribute('data-val');if(S[k])el.textContent=S[k];});
   root.querySelectorAll('[data-mail]').forEach(function(a){if(S.SUPPORT_EMAIL){a.href='mailto:'+S.SUPPORT_EMAIL;a.textContent=S.SUPPORT_EMAIL;}});

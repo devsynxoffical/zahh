@@ -10,6 +10,7 @@ window.KJ_PAGE = {
   LOGIN_URL: "#",            // Kajabi login link
   APP_URL: "#",              // Kajabi app download link (optional)
   WORKBOOK_URL: "#",         // OPTIONAL direct workbook PDF link
+  BOOKING_URL: "#",          // link to the booking page (/superpower-book)
   VIDEO_EMBED_URL: "",       // welcome video from Karl
   SUPPORT_EMAIL: "",
   IMAGES: { bundle: "", karl: "" }
@@ -372,29 +373,46 @@ window.KJ_PAGE = {
 #kj .kj-help{text-align:center;font-size:15px}
 #kj .kj-help a{color:var(--kj-ink);font-weight:700;text-decoration:underline!important}
 @media (max-width:760px){#kj .kj-prog-in b{flex-basis:16px} #kj .kj-prog-in{font-size:12px;gap:8px}}
+
+#kj .kj-cal{border:1px solid var(--kj-line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 20px 44px rgba(14,21,37,.10)}
+#kj .kj-cal-h{background:var(--kj-ink);color:#fff;padding:16px 20px;font:800 16px var(--kj-head);display:flex;justify-content:space-between}
+#kj .kj-cal-b{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;padding:20px}
+#kj .kj-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+#kj .kj-days b{font-weight:700;color:var(--kj-muted);font-size:11px}
+#kj .kj-days span{padding:9px 0;border-radius:8px;color:#B5B1A8}
+#kj .kj-days span.av{color:var(--kj-ink);font-weight:700;background:var(--kj-soft)}
+#kj .kj-days span.sel{background:var(--kj-ink);color:var(--kj-accent)}
+#kj .kj-slots{display:grid;gap:8px} #kj .kj-slots span{border:1.5px solid var(--kj-ink);border-radius:8px;padding:10px;text-align:center;font:700 14px var(--kj-body);color:var(--kj-ink)}
+#kj .kj-cal iframe{width:100%;min-height:700px;border:0;display:block}
+#kj .kj-det{display:grid;gap:10px;border:2px solid var(--kj-ink);border-radius:14px;padding:20px 22px;margin:22px 0}
+#kj .kj-det div{display:flex;gap:14px;font-size:16px} #kj .kj-det div b{flex:0 0 110px;color:var(--kj-ink)}
+#kj .kj-two-btn{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+#kj .kj-ghost{display:inline-block;border:2px solid var(--kj-ink);border-radius:10px;padding:13px 18px;font:700 14px var(--kj-body);color:var(--kj-ink)}
+@media (max-width:760px){#kj .kj-cal-b{grid-template-columns:1fr}}
 </style>
 
 <div id="kj">
 
 <div class="kj-top"><b>YOU’RE IN!</b> Welcome to Find Your Superpower</div>
-<div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Your details</span><b></b><span class="done"><i>✓</i>Checkout</span><b></b><span class="done"><i>✓</i>Special offer</span><b></b><span class="done"><i>✓</i>Access</span></div></div>
+<div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Checkout</span><b></b><span class="done"><i>✓</i>Offer 1</span><b></b><span class="done"><i>✓</i>Offer 2</span><b></b><span class="now"><i>4</i>Access</span><b></b><span class=""><i>5</i>Book your call</span></div></div>
 <div class="kj-wrap kj-chunk kj-first">
 <div class="kj-main">
   <section class="kj-hero">
     <div class="kj-done"><i>✓</i><p><b>Your order is complete.</b> Your login details are on their way to your email right now.</p></div>
     <h1 style="font-size:40px">Welcome! Here’s How To <span class="kj-hl">Start In The Next 5 Minutes</span></h1>
-    <p class="kj-lead">Watch this short welcome from Karl, then follow the 3 steps below.</p>
+    <p class="kj-lead">Watch this short welcome from Karl, then follow the steps below.</p>
     <div class="kj-video" id="kj-video"><div class="kj-play"><span></span>Watch: welcome from Karl</div></div>
   </section>
   <section>
     <span class="kj-eyebrow">Do these now</span>
-    <h2>Your 3 First Steps</h2>
+    <h2>Your First Steps</h2>
     <div class="kj-steps">
       <div class="kj-step"><b>1</b><div><h4>Check your email</h4><p>Look for your login email. [NEED FROM CLIENT: sender name + subject line]. Not there? Check spam or promotions.</p></div></div>
       <div class="kj-step"><b>2</b><div><h4>Log in (or get the Kajabi app)</h4><p>Watch on your computer, or download the Kajabi app and log in with the same email.</p></div></div>
       <div class="kj-step"><b>3</b><div><h4>Print the workbook and watch lesson 1</h4><p>Most lessons are 2–3 minutes. Fill in the workbook page after each one.</p></div></div>
+      <div class="kj-step"><b>4</b><div><h4>Book your call</h4><p>[NEED FROM CLIENT: what the call is, who it’s with and who gets one.]</p></div></div>
     </div>
-    <div class="kj-cta-row"><a class="kj-btn" data-link="LOGIN_URL" href="#">Log in to the masterclass →<small>Use the email you ordered with</small></a></div>
+    <div class="kj-cta-row kj-two-btn"><a class="kj-btn" data-link="LOGIN_URL" href="#">Log in to the masterclass →<small>Use the email you ordered with</small></a><a class="kj-btn" data-link="BOOKING_URL" href="#" style="background:#fff;box-shadow:0 6px 0 var(--kj-ink);border:2px solid var(--kj-ink)">Book your call →<small>Pick a time that suits you</small></a></div>
   </section>
   <section>
     <span class="kj-eyebrow">Your roadmap</span>
@@ -419,7 +437,8 @@ window.KJ_PAGE = {
     <div data-bundle></div>
     <h3>Start your first lesson</h3><div class="kj-tbd">Computer or Kajabi app</div>
     <a class="kj-btn kj-block" data-link="LOGIN_URL" href="#">Log in now →</a>
-    <a class="kj-nolink" data-link="APP_URL" href="#">Get the Kajabi app</a>
+    <a class="kj-nolink" data-link="BOOKING_URL" href="#">Book your call</a>
+    <a class="kj-nolink" data-link="APP_URL" href="#" style="margin-top:8px">Get the Kajabi app</a>
     <a class="kj-nolink" data-link="WORKBOOK_URL" href="#" style="margin-top:8px">Download the workbook (PDF)</a>
   </div></div>
 </aside>
@@ -445,6 +464,7 @@ window.KJ_PAGE = {
   root.querySelectorAll('[data-img]').forEach(function(el){el.innerHTML=ph(el.getAttribute('data-img'),el.getAttribute('data-label')||'');});
   root.querySelectorAll('[data-bundle]').forEach(function(el){el.innerHTML=bundle();});
   var v=document.getElementById('kj-video');if(v&&S.VIDEO_EMBED_URL)v.innerHTML='<iframe src="'+esc(S.VIDEO_EMBED_URL)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  var cal=root.querySelector('[data-cal]');if(cal&&S.CALENDAR_EMBED_URL)cal.innerHTML='<iframe src="'+esc(S.CALENDAR_EMBED_URL)+'" scrolling="no"></iframe>';
   root.querySelectorAll('[data-link]').forEach(function(a){var k=a.getAttribute('data-link');a.href=S[k]||'#';});
   root.querySelectorAll('[data-val]').forEach(function(el){var k=el.getAttribute('data-val');if(S[k])el.textContent=S[k];});
   root.querySelectorAll('[data-mail]').forEach(function(a){if(S.SUPPORT_EMAIL){a.href='mailto:'+S.SUPPORT_EMAIL;a.textContent=S.SUPPORT_EMAIL;}});

@@ -354,43 +354,63 @@ body{margin:0}
 #kj .kj-help{text-align:center;font-size:15px}
 #kj .kj-help a{color:var(--kj-ink);font-weight:700;text-decoration:underline!important}
 @media (max-width:760px){#kj .kj-prog-in b{flex-basis:16px} #kj .kj-prog-in{font-size:12px;gap:8px}}
-</style></head><body><div class="wf" data-name="Downsell (v1 style)"><div class="wf-lab">Downsell (v1 style)<span>Desktop 1440 · Karl Jacobi – Find Your Superpower</span></div><div id="kj">
 
-<div class="kj-alert">✓ Your order is complete. One more option, then you’re on your way.</div>
-<div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Your details</span><b></b><span class="done"><i>✓</i>Checkout</span><b></b><span class="now"><i>3</i>Special offer</span><b></b><span class=""><i>4</i>Access</span></div></div>
+#kj .kj-cal{border:1px solid var(--kj-line);border-radius:16px;overflow:hidden;background:#ffffff;box-shadow:0 20px 44px rgba(21,21,21,.10)}
+#kj .kj-cal-h{background:var(--kj-ink);color:#ffffff;padding:16px 20px;font:800 16px var(--kj-head);display:flex;justify-content:space-between}
+#kj .kj-cal-b{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;padding:20px}
+#kj .kj-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+#kj .kj-days b{font-weight:700;color:var(--kj-muted);font-size:11px}
+#kj .kj-days span{padding:9px 0;border-radius:8px;color:#b1b1b1}
+#kj .kj-days span.av{color:var(--kj-ink);font-weight:700;background:var(--kj-soft)}
+#kj .kj-days span.sel{background:var(--kj-ink);color:var(--kj-accent)}
+#kj .kj-slots{display:grid;gap:8px} #kj .kj-slots span{border:1.5px solid var(--kj-ink);border-radius:8px;padding:10px;text-align:center;font:700 14px var(--kj-body);color:var(--kj-ink)}
+#kj .kj-cal iframe{width:100%;min-height:700px;border:0;display:block}
+#kj .kj-det{display:grid;gap:10px;border:2px solid var(--kj-ink);border-radius:14px;padding:20px 22px;margin:22px 0}
+#kj .kj-det div{display:flex;gap:14px;font-size:16px} #kj .kj-det div b{flex:0 0 110px;color:var(--kj-ink)}
+#kj .kj-two-btn{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+#kj .kj-ghost{display:inline-block;border:2px solid var(--kj-ink);border-radius:10px;padding:13px 18px;font:700 14px var(--kj-body);color:var(--kj-ink)}
+@media (max-width:760px){#kj .kj-cal-b{grid-template-columns:1fr}}
+</style></head><body><div class="wf" data-name="3. OTO 2 (v1 style)"><div class="wf-lab">3. OTO 2 (v1 style)<span>Desktop 1440 · Karl Jacobi – Find Your Superpower</span></div><div id="kj">
+
+<div class="kj-alert">✓ Your order is complete. One last option, then you’re on your way.</div>
+<div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Checkout</span><b></b><span class="done"><i>✓</i>Offer 1</span><b></b><span class="now"><i>3</i>Offer 2</span><b></b><span class=""><i>4</i>Access</span><b></b><span class=""><i>5</i>Book your call</span></div></div>
 <div class="kj-wrap kj-chunk kj-first">
 <div class="kj-main">
   <section class="kj-hero">
-    <span class="kj-eyebrow">No problem</span>
-    <h1 style="font-size:40px">Not Ready For Weekly Calls? Here’s A <span class="kj-hl">Smaller Way</span> To Get Karl’s Help</h1>
-    <p class="kj-lead">[NEED FROM CLIENT: what the smaller offer is, e.g. a lighter version of the Accelerator, in one or two sentences.]</p>
+    <span class="kj-eyebrow">Offer 2 of 2</span>
+    <h1 style="font-size:40px">[NEED FROM CLIENT: Offer 2 Headline] <span class="kj-hl">Get There Faster</span></h1>
+    <p class="kj-lead">[NEED FROM CLIENT: what offer 2 is and the one problem it solves, in one or two sentences.]</p>
     <div class="kj-video" id="kj-video"><div class="kj-play"><span></span>Watch: a quick word from Karl (1 min)</div></div>
-    <div class="kj-cta-row"><a class="kj-btn" data-link="YES_URL" href="#">Yes, I’ll take this option →<small><span data-val="DOWNSELL_PRICE">[PRICE]</span> · [NEED FROM CLIENT: billing terms]</small></a></div>
+    <div class="kj-cta-row"><a class="kj-btn" data-link="YES_URL" href="#">Yes, add this to my order →<small><span data-val="OTO2_PRICE">[PRICE]</span> · [NEED FROM CLIENT: billing terms]</small></a></div>
     <a class="kj-nolink" data-link="NO_URL" href="#">No thanks, take me to my lessons</a>
   </section>
   <section>
-    <span class="kj-eyebrow">Side by side</span>
-    <h2>How It Compares</h2>
-    <div class="kj-vs">
-      <div><h4>Accelerator</h4><ul class="kj-list"><li>Weekly live calls with Karl</li><li>Every call recorded</li><li>[NEED FROM CLIENT]</li></ul></div>
-      <div class="kj-vs-new"><h4>This option</h4><ul class="kj-list"><li>[NEED FROM CLIENT: what’s included]</li><li>[NEED FROM CLIENT]</li><li>[NEED FROM CLIENT]</li></ul></div>
+    <span class="kj-eyebrow">What you get</span>
+    <h2>Here’s What’s Included</h2>
+    <div class="kj-get" style="grid-template-columns:1fr">
+      <div class="kj-get-item"><div class="kj-get-top"><span>1</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>[NEED FROM CLIENT: item 1]</h3><p>[NEED FROM CLIENT: short description]</p></div></div>
+      <div class="kj-get-item"><div class="kj-get-top"><span>2</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>[NEED FROM CLIENT: item 2]</h3><p>[NEED FROM CLIENT: short description]</p></div></div>
+      <div class="kj-get-item"><div class="kj-get-top"><span>3</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>[NEED FROM CLIENT: item 3]</h3><p>[NEED FROM CLIENT: short description]</p></div></div>
     </div>
   </section>
   <section>
-    <span class="kj-eyebrow">From my coaching clients</span>
-    <h2>What Coaching Clients Have Done</h2>
-    <div class="kj-big-quotes"><div class="kj-quote" data-quote="ted"><div class="kj-shot"><div class="kj-ph">Screenshot: DM / review / comment</div></div><p>“Made a sale in his third week. One social post turned into a booked call, and the call turned into a sale. That one sale paid back his whole investment in the program.”</p><div class="kj-who"><div>Ted <span>· coaching client</span></div><span class="kj-stars">★★★★★</span></div></div><div class="kj-quote" data-quote="trevor"><div class="kj-shot"><div class="kj-ph">Screenshot: DM / review / comment</div></div><p>“Built a new offer and sold it to a client he already had: $6,500 up front, plus a $1,000-a-month retainer for 6 months.”</p><div class="kj-who"><div>Trevor <span>· coaching client</span></div><span class="kj-stars">★★★★★</span></div></div><div class="kj-quote" data-quote="yolanda"><div class="kj-shot"><div class="kj-ph">Screenshot: DM / review / comment</div></div><p>“Didn’t think she had anything to offer. Then she saw it: she could coach women through life after divorce. First client at $1,000 a month for 6 months.”</p><div class="kj-who"><div>Yolanda <span>· coaching client</span></div><span class="kj-stars">★★★★★</span></div></div></div>
-    <p class="kj-small" style="margin-top:14px">Results vary and depend on the work you put in. These are individual experiences, not typical results.</p>
-    <div class="kj-cta-row kj-center"><a class="kj-btn" data-link="YES_URL" href="#">Yes, I’ll take this option →</a><a class="kj-nolink" data-link="NO_URL" href="#">No thanks</a></div>
+    <span class="kj-eyebrow">Side by side</span>
+    <h2>With And Without It</h2>
+    <div class="kj-vs">
+      <div><h4>Masterclass only</h4><ul class="kj-list"><li>15 short lessons + workbook</li><li>Find your one thing</li><li>Go at your own pace</li></ul></div>
+      <div class="kj-vs-new"><h4>Masterclass + offer 2</h4><ul class="kj-list"><li>Everything in the masterclass</li><li>[NEED FROM CLIENT]</li><li>[NEED FROM CLIENT]</li></ul></div>
+    </div>
   </section>
+  <section><span class="kj-eyebrow">From my coaching clients</span><h2>What Coaching Clients Have Done</h2><div class="kj-big-quotes"><div class="kj-quote" data-quote="ted"><div class="kj-shot"><div class="kj-ph">Screenshot: DM / review / comment</div></div><p>“Made a sale in his third week. One social post turned into a booked call, and the call turned into a sale. That one sale paid back his whole investment in the program.”</p><div class="kj-who"><div>Ted <span>· coaching client</span></div><span class="kj-stars">★★★★★</span></div></div><div class="kj-quote" data-quote="trevor"><div class="kj-shot"><div class="kj-ph">Screenshot: DM / review / comment</div></div><p>“Built a new offer and sold it to a client he already had: $6,500 up front, plus a $1,000-a-month retainer for 6 months.”</p><div class="kj-who"><div>Trevor <span>· coaching client</span></div><span class="kj-stars">★★★★★</span></div></div><div class="kj-quote" data-quote="yolanda"><div class="kj-shot"><div class="kj-ph">Screenshot: DM / review / comment</div></div><p>“Didn’t think she had anything to offer. Then she saw it: she could coach women through life after divorce. First client at $1,000 a month for 6 months.”</p><div class="kj-who"><div>Yolanda <span>· coaching client</span></div><span class="kj-stars">★★★★★</span></div></div></div><p class="kj-small" style="margin-top:14px">Results vary and depend on the work you put in. These are individual experiences, not typical results.</p>
+    <div class="kj-cta-row kj-center"><a class="kj-btn" data-link="YES_URL" href="#">Yes, add this to my order →</a><a class="kj-nolink" data-link="NO_URL" href="#">No thanks</a></div></section>
 </div>
 <aside class="kj-rail">
   <div class="kj-mini-box"><h4>Your masterclass is ready</h4><p class="kj-small" style="margin:0">Your login is on its way to your email. This page doesn’t change your order.</p></div>
   <div class="kj-stick"><div class="kj-card">
-    <div data-img="karl" data-label="Photo: Karl" style="height:150px"><div class="kj-ph">Photo: Karl</div></div>
-    <h3>[NEED FROM CLIENT: offer name]</h3><div class="kj-tbd">A smaller way to get Karl’s help</div>
-    <ul class="kj-list"><li>[NEED FROM CLIENT]</li><li>[NEED FROM CLIENT]</li></ul>
-    <div class="kj-price" style="font-size:32px"><span data-val="DOWNSELL_PRICE">[PRICE]</span></div>
+    <div data-img="oto2" data-label="Offer 2 mockup" style="height:160px"><div class="kj-ph">Offer 2 mockup</div></div>
+    <h3>[NEED FROM CLIENT: offer 2 name]</h3>
+    <ul class="kj-list"><li>[NEED FROM CLIENT]</li><li>[NEED FROM CLIENT]</li><li>[NEED FROM CLIENT]</li></ul>
+    <div class="kj-price" style="font-size:32px"><span data-val="OTO2_PRICE">[PRICE]</span></div>
     <div class="kj-once">[NEED FROM CLIENT: billing terms]</div>
     <a class="kj-btn kj-block" data-link="YES_URL" href="#">Yes, add it →</a>
     <a class="kj-nolink" data-link="NO_URL" href="#">No thanks</a>
