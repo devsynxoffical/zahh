@@ -19,6 +19,8 @@ window.KJ_SETTINGS = {
     daveQuitter: "",            // photo for "Quitter Dave" card
     daveScaler: "",             // photo for "Scaler Dave" card
     seal: "",                   // guarantee seal (leave "" to use the built-in seal)
+    benNewman: "",              // Ben Newman headshot
+    book: "",                   // The Reset Playbook cover
     shotTed: "", shotTrevor: "", shotYolanda: "", shot4: "", shot5: "", shot6: ""  // testimonial screenshots
   }
 };
@@ -256,7 +258,7 @@ window.KJ_SETTINGS = {
 #kj .kj-bar-l .kj-mini{width:58px;height:42px;border-radius:6px;background:var(--kj-ink);color:var(--kj-accent);font:900 7.5px/1.1 var(--kj-head);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;overflow:hidden}
 #kj .kj-bar-l .kj-mini img{width:100%;height:100%;object-fit:contain}
 #kj .kj-bar-l b{display:block;font:800 16px var(--kj-head);color:var(--kj-ink)}
-#kj .kj-bar-l span{font-size:13px;color:var(--kj-muted)}
+#kj .kj-bar-l .kj-bar-sub{font-size:13px;color:var(--kj-muted)}
 #kj .kj-bar .kj-btn{padding:14px 26px;font-size:16px;box-shadow:0 4px 0 var(--kj-accent-dark)}
 #kj .kj-bar .kj-short{display:none}
 
@@ -287,10 +289,75 @@ window.KJ_SETTINGS = {
   #kj .kj-bar-in{padding:10px 14px}
   #kj .kj-bar .kj-btn{display:inline-block;width:auto;padding:13px 18px;font-size:15px}
   #kj .kj-bar .kj-long{display:none}
-  #kj .kj-bar-l span{display:none}
+  #kj .kj-bar-l .kj-bar-sub{display:none}
   #kj .kj-card .kj-btn{font-size:15px;padding:16px 10px}
   #kj .kj-bar .kj-short{display:inline}
   #kj .kj-final{padding-bottom:100px}
+}
+
+/* ===== long-form two-side chunks ===== */
+#kj .kj-chunk{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:stretch;padding-top:64px;padding-bottom:64px;border-top:1px solid var(--kj-line)}
+#kj .kj-chunk.kj-first{border-top:0;padding-top:48px}
+#kj .kj-rail{display:flex;flex-direction:column;gap:20px}
+#kj .kj-stick{position:sticky;top:20px}
+#kj .kj-mini-box{background:var(--kj-soft);border-radius:14px;padding:22px}
+#kj .kj-mini-box h4{font:800 16px var(--kj-head);color:var(--kj-ink);margin-bottom:12px}
+#kj .kj-mini-box .kj-list{font-size:15px;gap:8px}
+#kj .kj-mini-box .kj-list li{padding-left:28px}
+#kj .kj-mini-box .kj-list li::before{width:18px;height:18px;top:3px;background-size:11px}
+#kj .kj-mini-steps{list-style:none;counter-reset:s;display:grid;gap:8px}
+#kj .kj-mini-steps li{counter-increment:s;display:flex;align-items:center;gap:12px;font:700 16px var(--kj-body);color:var(--kj-ink)}
+#kj .kj-mini-steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--kj-ink);color:var(--kj-accent);font:900 13px var(--kj-head);display:flex;align-items:center;justify-content:center}
+#kj .kj-book-box{display:flex;gap:16px;align-items:center}
+#kj .kj-book-box p{margin:0;font-size:14px}
+#kj .kj-book-cover{flex:0 0 70px;height:100px}
+#kj .kj-book-cover .kj-ph{min-height:100px;font-size:10px;padding:6px;border-radius:4px}
+#kj .kj-seal-sm{width:110px;height:110px;flex:none;margin:0 auto;font-size:12px}
+#kj .kj-proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#kj .kj-proof div{background:var(--kj-soft);border-radius:14px;padding:18px;text-align:center}
+#kj .kj-proof b{display:block;font:900 28px var(--kj-head);color:var(--kj-ink)}
+#kj .kj-proof span{font-size:13px;color:var(--kj-muted);line-height:1.35;display:block;margin-top:4px}
+#kj .kj-endorse{display:flex;gap:18px;align-items:center;margin-top:24px;border-left:4px solid var(--kj-accent);padding:6px 0 6px 20px}
+#kj .kj-endorse-img{flex:0 0 72px;height:72px}
+#kj .kj-endorse-img .kj-ph,#kj .kj-endorse-img img{min-height:72px;height:72px;border-radius:50%;font-size:9px;padding:4px}
+#kj .kj-endorse p{font:italic 600 19px/1.45 Georgia,serif;color:var(--kj-ink);margin:0 0 6px}
+#kj .kj-endorse b{font-size:14px;color:var(--kj-ink)} #kj .kj-endorse span{font-size:14px;color:var(--kj-muted)}
+#kj .kj-walk{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#kj .kj-walk > div{border:1px solid var(--kj-line);border-radius:14px;padding:22px}
+#kj .kj-walk b{font:900 14px var(--kj-head);color:var(--kj-accent-dark)}
+#kj .kj-walk h4{font:800 19px var(--kj-head);color:var(--kj-ink);margin:6px 0}
+#kj .kj-walk p{margin:0;font-size:15.5px;color:var(--kj-muted)}
+#kj .kj-big-quotes{display:grid;gap:18px}
+#kj .kj-big-quotes .kj-quote{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center}
+#kj .kj-big-quotes .kj-quote .kj-shot{margin:0} #kj .kj-big-quotes .kj-quote p{font-size:17px}
+#kj .kj-band-box{background:var(--kj-ink);border-radius:20px;padding:56px 40px;text-align:center;color:#C9D0DC}
+#kj .kj-band-box h2{color:#fff;text-transform:uppercase;font-size:30px;margin-bottom:12px}
+#kj .kj-band-box .kj-mock{margin:28px auto 26px} #kj .kj-band-box .kj-mock .kj-base{background:#5B6577}
+#kj .kj-main .kj-get{grid-template-columns:1fr;margin:8px 0 24px}
+#kj .kj-main .kj-get-item{display:grid;grid-template-columns:150px 1fr}
+#kj .kj-main .kj-get-item .kj-get-top{height:auto;min-height:130px}
+#kj .kj-main .kj-get-item .kj-inc{position:static;display:inline-block;margin-bottom:8px}
+#kj .kj-total{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:2px dashed var(--kj-ink);border-radius:14px;padding:18px 22px}
+#kj .kj-total span{font-weight:700;color:var(--kj-ink)} #kj .kj-total b{font:900 28px var(--kj-head);color:var(--kj-ink)} #kj .kj-total em{font-size:14px;color:var(--kj-muted)}
+#kj .kj-main .kj-fit{margin-top:8px}
+#kj .kj-main .kj-guar{max-width:none}
+#kj .kj-main .kj-wall{columns:2;margin:8px 0 16px}
+#kj .kj-main .kj-faq{grid-template-columns:1fr;margin-top:24px}
+#kj .kj-ps{font-size:18px}
+#kj .kj-ps p{margin-bottom:14px}
+@media (max-width:1024px){
+  #kj .kj-chunk{grid-template-columns:1fr;gap:28px;padding-top:44px;padding-bottom:44px}
+  #kj .kj-rail > :not(.kj-stick){display:none}
+  #kj .kj-stick{position:static;max-width:460px;margin:0 auto;width:100%}
+}
+@media (max-width:760px){
+  #kj .kj-proof{grid-template-columns:1fr 1fr}
+  #kj .kj-walk{grid-template-columns:1fr}
+  #kj .kj-big-quotes .kj-quote{grid-template-columns:1fr}
+  #kj .kj-main .kj-get-item{grid-template-columns:1fr}
+  #kj .kj-main .kj-wall{columns:1}
+  #kj .kj-band-box{padding:40px 20px} #kj .kj-band-box h2{font-size:23px}
+  #kj .kj-endorse{flex-direction:column;align-items:flex-start}
 }
 </style>
 
@@ -300,8 +367,16 @@ window.KJ_SETTINGS = {
 <div class="kj-top"><b>ATTENTION AMAZON FBA, WALMART &amp; MARKETPLACE SELLERS:</b> Get the Find Your Superpower Masterclass for only <span data-price>$27</span></div>
 
 <!-- ===== MAIN + STICKY SIDEBAR ===== -->
-<div class="kj-wrap kj-layout">
-<main class="kj-main">
+<!-- =====================================================================
+  LONG-FORM, TWO SIDES ALL THE WAY DOWN.
+  The page is split into 6 "chunks". Each chunk = LEFT content + RIGHT column.
+  The order card at the bottom of each right column stays on screen while
+  you scroll that chunk. On mobile the right column shows only the order card.
+===================================================================== -->
+
+<!-- ===================== CHUNK 1: HERO + PROOF ===================== -->
+<div class="kj-wrap kj-chunk kj-first">
+<div class="kj-main">
 
   <!-- ===== S1 HERO ===== -->
   <section class="kj-hero">
@@ -320,7 +395,6 @@ window.KJ_SETTINGS = {
       </ul>
     </div>
     <div class="kj-cta-row"><a class="kj-btn" data-cta href="#">Get instant access – <span data-price>$27</span> →<small>One payment · instant access</small></a></div>
-    <div class="kj-mobcard" data-card></div>
     <!-- S2 BENEFIT ICONS -->
     <div class="kj-benefits">
       <div class="kj-benefit"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></i>15 Short Lessons</div>
@@ -330,17 +404,40 @@ window.KJ_SETTINGS = {
     </div>
   </section>
 
+  <!-- ===== S2b PROOF STRIP + BEN NEWMAN ===== -->
+  <section>
+    <div class="kj-proof">
+      <div><b>1999</b><span>Building online businesses since</span></div>
+      <div><b>~$50M</b><span>In Amazon sales</span></div>
+      <div><b>1,000s</b><span>Of sellers coached</span></div>
+      <div><b>80,000</b><span>Member seller community helped lead</span></div>
+    </div>
+    <div class="kj-endorse">
+      <div class="kj-endorse-img" data-img="benNewman" data-label="Ben Newman photo"></div>
+      <div><p>“Get ready to be challenged and empowered to attack the next level of your success.”</p><b>Ben Newman</b> <span>· 2x Wall Street Journal bestselling author</span></div>
+    </div>
+  </section>
+
+</div>
+<aside class="kj-rail"><div class="kj-stick"><div data-card></div></div></aside>
+</div>
+
+<!-- ===================== CHUNK 2: PROBLEM ===================== -->
+<div class="kj-wrap kj-chunk">
+<div class="kj-main">
+
   <!-- ===== S3 INTRO / PROBLEM HOOK ===== -->
   <section>
+    <span class="kj-eyebrow">Read this first</span>
     <h2>Here’s How You Can Build A Business You Own, Using What You Already Know</h2>
     <p>If you sell on Amazon, Walmart or any marketplace, you know the feeling: one policy change, one suspension, and the business you built is gone overnight.</p>
-    <p>You didn’t do anything wrong. You did what you were told. But that road works until the day the owner changes the rules.</p>
+    <p>You didn’t do anything wrong. You did what you were told. You found a product, bought the inventory, built the listings and worked hard. But that road works until the day the owner changes the rules.</p>
     <p><strong>That’s why I made Find Your Superpower.</strong></p>
-    <div class="kj-quote kj-inline-quote" data-quote="ted"></div>
   </section>
 
   <!-- ===== S4 WHICH SELLER ARE YOU (TWO DAVES) ===== -->
   <section>
+    <span class="kj-eyebrow">Be honest</span>
     <h2>Which Seller Are You?</h2>
     <p class="kj-sub" style="margin-top:-8px">Both are capable people on the wrong road.</p>
     <div class="kj-daves">
@@ -349,7 +446,7 @@ window.KJ_SETTINGS = {
         <div class="kj-dave-body">
           <div class="kj-tag">Quitter Dave</div>
           <h3>“I walked away.”</h3>
-          <ul class="kj-list kj-x"><li>Ran out of cash, got tired or lost money</li><li>Afraid to lose money again</li><li>“Nothing inside me anyone would pay for”</li></ul>
+          <ul class="kj-list kj-x"><li>Ran out of cash, got tired or lost money</li><li>Feels like he failed</li><li>Afraid to lose money again</li><li>“Nothing inside me anyone would pay for”</li></ul>
           <div class="kj-msg">What you know is worth paying for. No inventory needed.</div>
         </div>
       </div>
@@ -358,7 +455,7 @@ window.KJ_SETTINGS = {
         <div class="kj-dave-body">
           <div class="kj-tag">Scaler Dave</div>
           <h3>“I made it work, but I don’t sleep.”</h3>
-          <ul class="kj-list kj-x"><li>Six or seven figures in sales</li><li>Checks his account every morning</li><li>One suspension could wipe it out</li></ul>
+          <ul class="kj-list kj-x"><li>Six or seven figures in sales</li><li>Checks his account every morning</li><li>One suspension could wipe it out</li><li>“It isn’t really my business”</li></ul>
           <div class="kj-msg">You rent your business. Build one you own.</div>
         </div>
       </div>
@@ -377,12 +474,27 @@ window.KJ_SETTINGS = {
       <div class="kj-pain">“I check my account every morning.”</div>
     </div>
     <p>None of this means you did something wrong. You did what you were told. That road works — until the day the owner changes the rules.</p>
+    <div class="kj-cta-row"><a class="kj-btn" data-cta href="#">I’m ready to own it – <span data-price>$27</span> →</a></div>
   </section>
+
+</div>
+<aside class="kj-rail">
+  <div class="kj-quote" data-quote="ted"></div>
+  <div class="kj-mini-box"><h4>This is for you if…</h4><ul class="kj-list"><li>You sell, or sold, on a marketplace</li><li>You want to own, not rent</li><li>You want to build on what you know</li></ul></div>
+  <div class="kj-stick"><div data-card></div></div>
+</aside>
+</div>
+
+<!-- ===================== CHUNK 3: RENT vs OWN + STORY ===================== -->
+<div class="kj-wrap kj-chunk">
+<div class="kj-main">
 
   <!-- ===== S6 OLD WAY vs NEW WAY ===== -->
   <section>
+    <span class="kj-eyebrow">The real problem</span>
     <h2>You Don’t Own Your Business. You Rent It.</h2>
     <p class="kj-sub" style="margin-top:-8px;margin-bottom:20px">And moving from Amazon to Walmart is still renting.</p>
+    <p>When the platform owns the customer, the listings and the rules, you’re a tenant. You can do everything right and still get a single email that ends it.</p>
     <div class="kj-vs">
       <div><h4>The old way · Renting</h4>
         <ul class="kj-list kj-x"><li>Buy inventory first</li><li>Can be shut down overnight</li><li>No one to call</li><li>Platform owns the customer</li><li>Check your account every morning</li></ul></div>
@@ -391,7 +503,6 @@ window.KJ_SETTINGS = {
     </div>
     <p class="kj-pull">“Your car runs fine. It’s just on a road someone else owns.”</p>
     <div class="kj-cta-row kj-center"><a class="kj-btn" data-cta href="#">Yes! I want to own my business – <span data-price>$27</span> →</a></div>
-    <div class="kj-quote kj-inline-quote" data-quote="trevor"></div>
   </section>
 
   <!-- ===== S7 KARL'S STORY ===== -->
@@ -399,82 +510,125 @@ window.KJ_SETTINGS = {
     <div class="kj-story">
       <div class="kj-story-img" data-img="karl" data-label="Karl headshot / lifestyle photo"></div>
       <div>
-        <span class="kj-eyebrow">My story</span>
+        <span class="kj-eyebrow">Meet your coach</span>
         <h2>I’ve Been In Both Seats.</h2>
-        <p>I quit Amazon once. Then I came back and built it to seven figures. Then I walked out for good.</p>
-        <p>Building online businesses since 1999 · nearly $50M in Amazon sales · built a SaaS tool and two 3PLs, then exited · coached thousands of sellers.</p>
+        <p class="kj-sub" style="margin:-8px 0 16px">I quit Amazon once. Then I came back and built it to seven figures. Then I walked out for good.</p>
+        <p>I’ve been building online businesses since 1999. I started my first one at my dining room table while I was still in uniform, and had my first exit in 2008.</p>
+        <p>When I got into Amazon, I lost money and quit. I came back, scaled to seven figures, and did nearly $50M in total Amazon sales. I built a SaaS tool for sellers and two 3PL companies, and I exited them along with my Amazon business.</p>
+        <p>I’ve coached thousands of sellers and helped lead an 80,000-member Amazon seller community. Almost every Amazon coach out there teaches you how to sell <em>more</em> on Amazon. I help sellers on the way <em>out</em>.</p>
+        <p>I know the fear of losing money. I know what it’s like to check your account every morning. I even thought being a “content creator” was cringe. So I won’t sell you a dream. What I will tell you is this: <strong>it’s simple, but it’s not easy.</strong></p>
         <ul class="kj-facts">
           <li>Husband and dad of four</li>
-          <li>U.S. Army combat vet, 8 years, Black Hawk crew chief</li>
+          <li>U.S. Army combat vet: 8 years, infantry to Black Hawk crew chief</li>
           <li>Six businesses built and sold</li>
           <li>Author of the Amazon bestseller The Reset Playbook</li>
           <li>Works 15 hours a week or less</li>
+          <li>Based in Sarasota, FL</li>
         </ul>
         <div class="kj-sign">– Karl</div>
       </div>
     </div>
   </section>
 
-  <!-- ===== S8 THE 5 STEPS ===== -->
-  <section>
-    <h2>Find Your Superpower In 5 Simple Steps</h2>
-    <p class="kj-sub" style="margin-top:-8px;margin-bottom:20px">15 short videos (most 2–3 minutes). Each ends with one workbook page.</p>
-    <div class="kj-steps">
-      <div class="kj-step"><b>1</b><div><h4>Look</h4><p>Your list of skills, results, gifts and story</p></div></div>
-      <div class="kj-step"><b>2</b><div><h4>Listen</h4><p>3 people tell you what they come to you for</p></div></div>
-      <div class="kj-step"><b>3</b><div><h4>Pick</h4><p>3 filters: people pay, fits 15 hrs/week, gives you energy</p></div></div>
-      <div class="kj-step"><b>4</b><div><h4>Name</h4><p>Who you help, in one line</p></div></div>
-      <div class="kj-step"><b>5</b><div><h4>Ask</h4><p>Talk to 5 people about the problem — before you spend a dollar</p></div></div>
-    </div>
-    <div class="kj-mobcard" data-card></div>
-  </section>
-
-  <!-- ===== S9 CLIENT RESULTS ===== -->
-  <section>
-    <h2>What My Coaching Clients Are Saying</h2>
-    <div class="kj-q2">
-      <div class="kj-quote" data-quote="yolanda"></div>
-      <div class="kj-quote" data-quote="ted"></div>
-    </div>
-    <p class="kj-small" style="margin-top:16px"><em>Results vary and depend on the work you put in.</em></p>
-  </section>
-
-</main>
-
-<!-- ===== STICKY SIDEBAR (desktop only) ===== -->
-<aside class="kj-aside">
-  <div data-card></div>
+</div>
+<aside class="kj-rail">
   <div class="kj-quote" data-quote="trevor"></div>
+  <div class="kj-mini-box kj-book-box"><div class="kj-book-cover" data-img="book" data-label="The Reset Playbook – book cover"></div><p><b>The Reset Playbook</b><br>Karl’s Amazon bestseller</p></div>
+  <div class="kj-stick"><div data-card></div></div>
 </aside>
 </div>
 
-<!-- ===== S10 DARK CTA BAND ===== -->
-<div class="kj-band">
-  <div class="kj-wrap">
-    <h2>This is the only training you need to find the one thing people will pay you for</h2>
-    <p>Self-paced · 15 short lessons · printable workbook · instant access</p>
-    <div data-bundle></div>
-    <a class="kj-btn" data-cta href="#">Get instant access for only <span data-price>$27</span> →</a>
-  </div>
+<!-- ===================== CHUNK 4: THE METHOD ===================== -->
+<div class="kj-wrap kj-chunk">
+<div class="kj-main">
+
+  <!-- ===== S8 THE 5 STEPS ===== -->
+  <section>
+    <span class="kj-eyebrow">How it works</span>
+    <h2>Find Your Superpower In 5 Simple Steps</h2>
+    <p class="kj-sub" style="margin-top:-8px;margin-bottom:20px">15 short videos, most 2–3 minutes and the longest about 5. Each one ends with one workbook page.</p>
+    <div class="kj-steps">
+      <div class="kj-step"><b>1</b><div><h4>Look</h4><p>You get a long list of what you bring: your work, your results, your gifts and your story. It’s on paper now, so you can’t talk yourself out of it.</p></div></div>
+      <div class="kj-step"><b>2</b><div><h4>Listen</h4><p>Three people who know you tell you what they always come to you for. When their answers match your list, that’s your superpower showing up.</p></div></div>
+      <div class="kj-step"><b>3</b><div><h4>Pick</h4><p>Your idea makes it through 3 filters: people already pay to fix that problem, it fits in 15 hours a week, and it gives you energy. The other ideas can wait.</p></div></div>
+      <div class="kj-step"><b>4</b><div><h4>Name</h4><p>You know who you help and what you help them do. It fits in one line, and it sounds like you.</p></div></div>
+      <div class="kj-step"><b>5</b><div><h4>Ask</h4><p>You ask 5 people about the problem you want to fix. Now you can stop guessing, because you’re hearing it in their own words.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== S8b WHAT YOU WALK AWAY WITH ===== -->
+  <section>
+    <h2>What You Walk Away With</h2>
+    <div class="kj-walk">
+      <div><b>01</b><h4>Your one thing</h4><p>The skill or result people already come to you for.</p></div>
+      <div><b>02</b><h4>Who it’s for</h4><p>The exact person you help.</p></div>
+      <div><b>03</b><h4>Your one line</h4><p>How to say it simply, in words that sound like you.</p></div>
+      <div><b>04</b><h4>A test plan</h4><p>5 real people to talk to — before you spend a dollar.</p></div>
+    </div>
+    <div class="kj-cta-row"><a class="kj-btn" data-cta href="#">Start the 5 steps – <span data-price>$27</span> →<small>One payment · instant access</small></a></div>
+  </section>
+
+</div>
+<aside class="kj-rail">
+  <div class="kj-mini-box"><h4>The 5 steps</h4><ol class="kj-mini-steps"><li>Look</li><li>Listen</li><li>Pick</li><li>Name</li><li>Ask</li></ol></div>
+  <div class="kj-quote" data-quote="yolanda"></div>
+  <div class="kj-stick"><div data-card></div></div>
+</aside>
 </div>
 
-<!-- ===== S11 EVERYTHING YOU'RE GETTING ===== -->
-<div class="kj-sec kj-center">
-  <div class="kj-wrap">
+<!-- ===================== CHUNK 5: RESULTS + OFFER ===================== -->
+<div class="kj-wrap kj-chunk">
+<div class="kj-main">
+
+  <!-- ===== S9 CLIENT RESULTS ===== -->
+  <section>
+    <span class="kj-eyebrow">From my coaching clients</span>
+    <h2>What My Coaching Clients Are Saying</h2>
+    <div class="kj-big-quotes">
+      <div class="kj-quote" data-quote="tedLong"></div>
+      <div class="kj-quote" data-quote="trevorLong"></div>
+      <div class="kj-quote" data-quote="yolandaLong"></div>
+    </div>
+    <p class="kj-small" style="margin-top:16px"><em>Results vary and depend on the work you put in. These are individual experiences, not typical results.</em></p>
+  </section>
+
+  <!-- ===== S10 DARK CTA BOX ===== -->
+  <section>
+    <div class="kj-band-box">
+      <h2>This is the only training you need to find the one thing people will pay you for</h2>
+      <p>Self-paced · 15 short lessons · printable workbook · instant access</p>
+      <div data-bundle></div>
+      <a class="kj-btn" data-cta href="#">Get instant access for only <span data-price>$27</span> →</a>
+    </div>
+  </section>
+
+  <!-- ===== S11 EVERYTHING YOU'RE GETTING ===== -->
+  <section>
     <span class="kj-eyebrow">What’s inside</span>
     <h2>Here’s Everything You’re Getting For Only <span data-price>$27</span></h2>
     <div class="kj-get">
-      <div class="kj-get-item"><div class="kj-get-top"><span>15</span><em class="kj-inc">INCLUDED</em></div><div class="kj-get-body"><h3>Find Your Superpower Masterclass</h3><p>5 steps, 15 short video lessons. Watch on your computer or the Kajabi app.</p></div></div>
-      <div class="kj-get-item"><div class="kj-get-top"><span>PDF</span><em class="kj-inc">INCLUDED</em></div><div class="kj-get-body"><h3>Find Your Superpower Workbook</h3><p>Printable PDF. One page after each lesson, so you finish with your answer on paper.</p></div></div>
-      <div class="kj-get-item"><div class="kj-get-top"><span>1+5</span><em class="kj-inc">INCLUDED</em></div><div class="kj-get-body"><h3>Your One-Line Offer + 5-Person Test Plan</h3><p>You walk away with your one thing, who it’s for, how to say it, and a plan to test it.</p></div></div>
+      <div class="kj-get-item"><div class="kj-get-top"><span>15</span></div><div class="kj-get-body"><em class="kj-inc">INCLUDED</em><h3>Find Your Superpower Masterclass</h3><p>5 steps, 15 short self-paced video lessons in Kajabi. Watch on your computer or the Kajabi app.</p></div></div>
+      <div class="kj-get-item"><div class="kj-get-top"><span>PDF</span></div><div class="kj-get-body"><em class="kj-inc">INCLUDED</em><h3>Find Your Superpower Workbook</h3><p>Printable PDF. One page after each lesson, so you finish with your answer on paper, not just ideas in your head.</p></div></div>
+      <div class="kj-get-item"><div class="kj-get-top"><span>1+5</span></div><div class="kj-get-body"><em class="kj-inc">INCLUDED</em><h3>Your One-Line Offer + 5-Person Test Plan</h3><p>You walk away with your one thing, who it’s for, how to say it, and a plan to test it with real people.</p></div></div>
     </div>
-    <a class="kj-btn" data-cta href="#">Download Find Your Superpower now – <span data-price>$27</span> →<small>One payment · delivered instantly</small></a>
-  </div>
+    <div class="kj-total"><span>Total today</span><b>Only <span data-price>$27</span></b><em>One payment. Instant access.</em></div>
+    <div class="kj-cta-row kj-center"><a class="kj-btn" data-cta href="#">Download Find Your Superpower now – <span data-price>$27</span> →<small>One payment · delivered instantly</small></a></div>
+  </section>
+
+</div>
+<aside class="kj-rail">
+  <div class="kj-mini-box kj-center"><div class="kj-stars" style="font-size:22px">★★★★★</div><p style="margin:6px 0 0;font-weight:600;color:var(--kj-ink)">Trusted by thousands of sellers Karl has coached</p></div>
+  <div class="kj-quote" data-quote="ted"></div>
+  <div class="kj-stick"><div data-card></div></div>
+</aside>
 </div>
 
-<!-- ===== S12 IS THIS FOR YOU ===== -->
-<div class="kj-sec kj-soft kj-center">
-  <div class="kj-wrap">
+<!-- ===================== CHUNK 6: FIT + GUARANTEE + PROOF + FAQ ===================== -->
+<div class="kj-wrap kj-chunk">
+<div class="kj-main">
+
+  <!-- ===== S12 IS THIS FOR YOU ===== -->
+  <section>
     <h2>Is This For You?</h2>
     <div class="kj-fit">
       <div class="kj-yes"><h3>This is for you if…</h3>
@@ -482,12 +636,10 @@ window.KJ_SETTINGS = {
       <div class="kj-no"><h3>It’s not for you if…</h3>
         <ul class="kj-list kj-x"><li>You want passive income</li><li>You want a new product on a new platform</li><li>You want to get rich quick</li><li>You won’t talk to real people</li></ul></div>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- ===== S13 GUARANTEE ===== -->
-<div class="kj-sec">
-  <div class="kj-wrap">
+  <!-- ===== S13 GUARANTEE ===== -->
+  <section>
     <div class="kj-guar">
       <div class="kj-seal" data-seal>KARL’S<br>GUARANTEE</div>
       <div>
@@ -495,12 +647,10 @@ window.KJ_SETTINGS = {
         <p style="margin:0">[NEED FROM CLIENT: confirm refund / guarantee terms before this goes live.]</p>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- ===== S14 TESTIMONIAL WALL ===== -->
-<div class="kj-sec kj-soft kj-center">
-  <div class="kj-wrap">
+  <!-- ===== S14 TESTIMONIAL WALL ===== -->
+  <section>
     <h2>What Are Others Saying?</h2>
     <div class="kj-wall">
       <div class="kj-quote" data-quote="ted"></div>
@@ -511,30 +661,38 @@ window.KJ_SETTINGS = {
       <div class="kj-quote" data-quote="t6"></div>
     </div>
     <p class="kj-small"><em>Results vary and depend on the work you put in.</em></p>
-  </div>
+  </section>
+
+  <!-- ===== S15 FAQ ===== -->
+  <section>
+    <h2>Frequently Asked Questions</h2>
+    <p class="kj-sub" style="margin-top:-8px">Need help? Email [support email – NEED FROM CLIENT]</p>
+    <div class="kj-faq">
+      <details open><summary>I already lost money on inventory. Why would I spend more?</summary><p>This costs $27, one payment, and you don’t need inventory. The whole idea is building on what you already know, not on stock you have to buy first.</p></details>
+      <details><summary>I don’t think I have anything anyone would pay for.</summary><p>That’s the most common thing I hear. The masterclass walks you through looking at the skills, story and experience you already have, and picking one thing. Then you test it with real people.</p></details>
+      <details><summary>I have too many ideas. Will this help me pick?</summary><p>Yes. Step 3 is literally “Pick”. You leave with one thing, who it’s for, and how to say it in one line.</p></details>
+      <details><summary>I’m still selling on Amazon. Do I have to quit?</summary><p>[NEED FROM CLIENT: Karl’s preferred answer.]</p></details>
+      <details><summary>Do I have to be on camera or become a “content creator”?</summary><p>[NEED FROM CLIENT: Karl’s answer.]</p></details>
+      <details><summary>Am I too old, or too late, to start over?</summary><p>[NEED FROM CLIENT: Karl’s answer.]</p></details>
+      <details><summary>How long does it take?</summary><p>15 short videos, most 2–3 minutes and the longest about 5, each with one workbook page. Go at your own pace.</p></details>
+      <details><summary>How do I watch it?</summary><p>Instantly after checkout, on your computer or in the Kajabi app.</p></details>
+    </div>
+  </section>
+
+  <!-- ===== S15b P.S. ===== -->
+  <section class="kj-ps">
+    <p><strong>P.S.</strong> If you skimmed down here: Find Your Superpower is 15 short lessons and a printable workbook that help you find the one thing you already know that people will pay for. It’s <span data-price>$27</span>, one payment.</p>
+    <p><strong>P.P.S.</strong> The workbook is printable. You’ll finish with your answer on paper, not just ideas in your head.</p>
+  </section>
+
+</div>
+<aside class="kj-rail">
+  <div class="kj-mini-box kj-center"><div class="kj-seal kj-seal-sm">KARL’S<br>GUARANTEE</div><p style="margin:10px 0 0;font-size:14px">[NEED FROM CLIENT: guarantee terms]</p></div>
+  <div class="kj-quote" data-quote="yolanda"></div>
+  <div class="kj-stick"><div data-card></div></div>
+</aside>
 </div>
 
-<!-- ===== S15 FAQ ===== -->
-<div class="kj-sec kj-center">
-  <div class="kj-wrap">
-    <h2>Frequently Asked Questions</h2>
-    <p class="kj-sub">Need help? Email [support email – NEED FROM CLIENT]</p>
-    <div class="kj-faq">
-      <div style="display:grid;gap:14px">
-        <details open><summary>I already lost money on inventory. Why would I spend more?</summary><p>This costs $27, one payment, and you don’t need inventory. The whole idea is building on what you already know, not on stock you have to buy first.</p></details>
-        <details><summary>I don’t think I have anything anyone would pay for.</summary><p>That’s the most common thing I hear. The masterclass walks you through looking at the skills, story and experience you already have, and picking one thing. Then you test it with real people.</p></details>
-        <details><summary>I have too many ideas. Will this help me pick?</summary><p>Yes. Step 3 is literally “Pick”. You leave with one thing, who it’s for, and how to say it in one line.</p></details>
-        <details><summary>I’m still selling on Amazon. Do I have to quit?</summary><p>[NEED FROM CLIENT: Karl’s preferred answer.]</p></details>
-      </div>
-      <div style="display:grid;gap:14px">
-        <details><summary>Do I have to be on camera or become a “content creator”?</summary><p>[NEED FROM CLIENT: Karl’s answer.]</p></details>
-        <details><summary>Am I too old, or too late, to start over?</summary><p>[NEED FROM CLIENT: Karl’s answer.]</p></details>
-        <details><summary>How long does it take?</summary><p>15 short videos, most 2–3 minutes and the longest about 5, each with one workbook page. Go at your own pace.</p></details>
-        <details><summary>How do I watch it?</summary><p>Instantly after checkout, on your computer or in the Kajabi app.</p></details>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- ===== S16 FINAL CTA + FOOTER ===== -->
 <div class="kj-final">
@@ -553,7 +711,7 @@ window.KJ_SETTINGS = {
 <!-- ===== S17 STICKY BOTTOM BAR ===== -->
 <div class="kj-bar" id="kj-bar">
   <div class="kj-bar-in">
-    <div class="kj-bar-l"><div class="kj-mini" data-mini>FIND YOUR<br>SUPERPOWER</div><div><b>Only <span data-price>$27</span> Today</b><span>One payment. Delivered instantly.</span></div></div>
+    <div class="kj-bar-l"><div class="kj-mini" data-mini>FIND YOUR<br>SUPERPOWER</div><div><b>Only <span data-price>$27</span> Today</b><span class="kj-bar-sub">One payment. Delivered instantly.</span></div></div>
     <a class="kj-btn" data-cta href="#"><span class="kj-long">Download Find Your Superpower now →</span><span class="kj-short">Get access →</span></a>
   </div>
 </div>
@@ -590,6 +748,9 @@ window.KJ_SETTINGS = {
     ted:     {q:"Made a sale in his third week. That one sale paid back his whole investment.", n:"Ted", r:"coaching client", img:"shotTed"},
     trevor:  {q:"Sold a new offer to a client he already had: $6,500 up front plus $1,000 a month for 6 months.", n:"Trevor", r:"coaching client", img:"shotTrevor"},
     yolanda: {q:"Coaches women through life after divorce. First client at $1,000 a month for 6 months.", n:"Yolanda", r:"coaching client", img:"shotYolanda"},
+    tedLong:     {q:"Made a sale in his third week. One social post turned into a booked call, and the call turned into a sale. That one sale paid back his whole investment in the program.", n:"Ted", r:"coaching client", img:"shotTed"},
+    trevorLong:  {q:"Built a new offer and sold it to a client he already had: $6,500 up front, plus a $1,000-a-month retainer for 6 months.", n:"Trevor", r:"coaching client", img:"shotTrevor"},
+    yolandaLong: {q:"Didn’t think she had anything to offer. Then she saw it: she could coach women through life after divorce. First client at $1,000 a month for 6 months.", n:"Yolanda", r:"coaching client", img:"shotYolanda"},
     t4: {q:"[NEED FROM CLIENT: testimonial]", n:"Name", r:"result", img:"shot4"},
     t5: {q:"[NEED FROM CLIENT: testimonial]", n:"Name", r:"result", img:"shot5"},
     t6: {q:"[NEED FROM CLIENT: testimonial]", n:"Name", r:"result", img:"shot6"}
