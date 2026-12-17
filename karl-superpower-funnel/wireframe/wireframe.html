@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Your Superpower – Low-fi Wireframe</title>
+<style>
+  :root{--ink:#222;--mid:#777;--line:#bdbdbd;--fill:#e9e9e9;--fill2:#d6d6d6;--cta:#3a3a3a;--note:#c2410c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f6f6;line-height:1.35}
+  .page{max-width:1200px;margin:0 auto;background:#fff;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  section{position:relative;padding:56px 64px;border-bottom:2px dashed var(--line)}
+  .tag{position:absolute;top:10px;left:10px;font:700 11px/1 Arial;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:5px 8px;border-radius:3px}
+  .note{position:absolute;top:10px;right:10px;max-width:300px;font:italic 11px/1.3 Arial;color:var(--note);text-align:right}
+  .eyebrow{font:700 12px Arial;letter-spacing:.12em;color:var(--mid);text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:40px;line-height:1.12;margin-bottom:14px}
+  h2{font-size:30px;line-height:1.15;margin-bottom:10px}
+  h3{font-size:18px;margin-bottom:8px}
+  p.sub{font-size:17px;color:#444;margin-bottom:18px;max-width:760px}
+  .center{text-align:center}.center p.sub{margin-left:auto;margin-right:auto}
+  .box{background:var(--fill);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;color:#555;font-size:13px;position:relative}
+  .box.x{background:linear-gradient(to top right,transparent calc(50% - 1px),var(--line),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),var(--line),transparent calc(50% + 1px)),var(--fill)}
+  .box span{background:var(--fill);padding:4px 8px;position:relative;z-index:1}
+  .video{aspect-ratio:16/9;width:100%;max-width:820px;margin:0 auto 18px;background:var(--fill2);border:2px solid #999}
+  .play{width:64px;height:64px;border-radius:50%;border:3px solid #777;display:flex;align-items:center;justify-content:center;font-size:22px;color:#777;margin-bottom:8px}
+  .btn{display:inline-block;background:var(--cta);color:#fff;font-weight:700;font-size:17px;padding:16px 34px;border-radius:8px;margin:6px 0}
+  .btn.sm{font-size:13px;padding:9px 16px}
+  .micro{font-size:12px;color:var(--mid);margin-top:6px}
+  .lines div{height:10px;background:var(--fill2);margin:9px 0;border-radius:2px}
+  .grid{display:grid;gap:24px}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+  .card{border:1px solid var(--line);border-radius:8px;padding:20px;background:#fff}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:12px 14px;text-align:center;font-size:13px;background:#fafafa}
+  ul.chk{list-style:none}ul.chk li{padding:6px 0 6px 26px;position:relative;font-size:15px}
+  ul.chk li:before{content:"☐";position:absolute;left:0;color:#555}
+  ul.yes li:before{content:"✔"}ul.no li:before{content:"✖"}
+  table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:10px;text-align:left}th{background:var(--fill)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 64px;border-bottom:2px dashed var(--line);position:relative}
+  .logo{width:150px;height:34px}
+  .quote{font-size:18px;font-style:italic;color:#444}
+  .faq div{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:8px;display:flex;justify-content:space-between;font-size:15px}
+  footer{padding:36px 64px;background:#efefef;font-size:12px;color:#555;position:relative}
+  .sticky{display:none}
+  .avatar{width:56px;height:56px;border-radius:50%}
+  .mobile-only{display:none}
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width:600px){
+    section{padding:44px 18px 32px}
+    .topbar{padding:12px 18px}.topbar .btn{display:none}
+    h1{font-size:27px}h2{font-size:23px}p.sub{font-size:15px}
+    .g2,.g3,.g4,.g5{grid-template-columns:1fr}
+    .g4.proof{grid-template-columns:1fr 1fr}
+    .btn{display:block;text-align:center;padding:16px 10px}
+    .note{position:static;display:block;max-width:none;text-align:left;margin:0 0 10px}
+    .video{border-radius:0}
+    table{font-size:12px}th,td{padding:7px}
+    .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:2px solid var(--ink);padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+    .sticky b{font-size:13px}.sticky .btn{display:inline-block;margin:0;padding:12px 16px;font-size:14px}
+    .sticky .stag{position:absolute;top:-22px;left:8px;font:700 10px Arial;background:var(--note);color:#fff;padding:3px 6px;border-radius:3px}
+    footer{padding:28px 18px 90px}
+    .mobile-only{display:block}.desk-only{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 0 TOP BAR -->
+  <div class="topbar">
+    <div class="box logo"><span>LOGO – Karl Jacobi</span></div>
+    <a class="btn sm">Count me in</a>
+  </div>
+
+  <!-- 1 HERO -->
+  <section class="center">
+    <div class="tag">1 · Hero + VSL</div>
+    <div class="note desk-only">Above the fold: eyebrow, headline, VSL, button</div>
+    <div class="eyebrow">For Amazon FBA, Walmart and marketplace sellers</div>
+    <h1>Stop renting your business.<br>Build one no platform can turn off.</h1>
+    <p class="sub">Find the one thing you already know that people will pay for, and turn it into a coaching, consulting or done-for-you business you own. No inventory. No listings to protect.</p>
+    <div class="box video"><div><div class="play" style="margin:0 auto 8px">▶</div>VSL – muted autoplay · "Tap for sound" overlay · poster image<br><small>(new 45s seller intro + existing VSL body)</small></div></div>
+    <div style="font-size:20px;font-weight:700;margin-bottom:4px">$27 · one payment · instant access</div>
+    <a class="btn">Count me in – $27</a>
+    <div class="micro">15 short lessons + printable workbook. Self-paced.</div>
+  </section>
+
+  <!-- 2 PROOF -->
+  <section>
+    <div class="tag">2 · Proof strip</div>
+    <div class="grid g4 proof" style="margin:10px 0 28px">
+      <div class="pill">Building online businesses since 1999</div>
+      <div class="pill">Nearly $50M in Amazon sales</div>
+      <div class="pill">Coached thousands of sellers</div>
+      <div class="pill">Helped lead an 80,000-member seller community</div>
+    </div>
+    <div style="display:flex;gap:18px;align-items:center;max-width:820px;margin:0 auto">
+      <div class="box x avatar" style="flex:none"></div>
+      <div><p class="quote">"Ben Newman quote – kept from current page"</p><div class="micro"><b>Ben Newman</b>, 2x WSJ bestselling author</div></div>
+    </div>
+  </section>
+
+  <!-- 3 TWO DAVES -->
+  <section>
+    <div class="tag">3 · Is this you? (Two Daves)</div>
+    <div class="center"><h2>Which seller are you?</h2><p class="sub">Both are capable people on the wrong road.</p></div>
+    <div class="grid g2">
+      <div class="card"><div class="box x" style="height:150px;margin-bottom:14px"><span>Photo – man 40–50 at kitchen table</span></div>
+        <h3>"I walked away." <small style="color:#777">(Quitter Dave)</small></h3>
+        <ul class="chk"><li>Ran out of cash / tired / lost money</li><li>Feels like he failed</li><li>Afraid to lose money again</li><li>"Nothing inside me anyone would pay for"</li></ul>
+        <p class="micro"><b>Message:</b> What you know is worth paying for. No inventory needed.</p></div>
+      <div class="card"><div class="box x" style="height:150px;margin-bottom:14px"><span>Photo – man checking phone early morning</span></div>
+        <h3>"I made it work, but I don't sleep." <small style="color:#777">(Scaler Dave)</small></h3>
+        <ul class="chk"><li>Six or seven figures in sales</li><li>Checks his account every morning</li><li>One suspension could wipe it out</li><li>"It isn't really my business"</li></ul>
+        <p class="micro"><b>Message:</b> You rent your business. Build one you own.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 PAIN -->
+  <section>
+    <div class="tag">4 · Problem &amp; pain</div>
+    <div class="center"><h2>Sound familiar?</h2></div>
+    <div style="max-width:760px;margin:16px auto 0" class="faq">
+      <div>"My account can get shut down overnight and I lose everything."</div>
+      <div>"I don't have anything inside me anyone would pay for."</div>
+      <div>"I sunk money into inventory and can't keep doing that."</div>
+      <div>"I built it, but it isn't really my business."</div>
+      <div>"I have too many ideas and can't pick one."</div>
+      <div class="lines" style="display:block;border:none;padding:0"><div></div><div style="width:80%"></div></div>
+    </div>
+  </section>
+
+  <!-- 5 RENT VS OWN -->
+  <section>
+    <div class="tag">5 · Agitation – renting vs owning</div>
+    <div class="center"><h2>You don't own your business. You rent it.</h2><p class="sub">And moving from Amazon to Walmart is still renting.</p></div>
+    <table style="max-width:860px;margin:0 auto 20px">
+      <tr><th>Renting a platform</th><th>Owning your business</th></tr>
+      <tr><td>Buy inventory first</td><td>Sell what you already know</td></tr>
+      <tr><td>Shut down overnight</td><td>No platform can turn you off</td></tr>
+      <tr><td>No one to call</td><td>You know your clients</td></tr>
+      <tr><td>Check your account every morning</td><td>Get your mornings back</td></tr>
+      <tr><td>Platform owns the customer</td><td>You own the relationship</td></tr>
+    </table>
+    <div class="lines" style="max-width:760px;margin:0 auto"><div></div><div></div><div style="width:70%"></div></div>
+    <p class="micro center">"Your car runs fine. It's just on a road someone else owns." – pull quote</p>
+  </section>
+
+  <!-- 6 KARL -->
+  <section>
+    <div class="tag">6 · Karl's story</div>
+    <div class="grid g2" style="align-items:center">
+      <div class="box x" style="height:380px"><span>Karl headshot (keep) + lifestyle photo</span></div>
+      <div>
+        <h2>I've been in both seats.</h2>
+        <p class="sub">I quit Amazon once. Then I came back and built it to seven figures. Then I walked out for good.</p>
+        <div class="lines"><div></div><div></div><div style="width:85%"></div><div></div><div style="width:60%"></div></div>
+        <ul class="chk" style="margin:10px 0"><li>Army combat vet, 8 yrs, Black Hawk crew chief</li><li>Six businesses built and sold</li><li>Author of <i>The Reset Playbook</i></li><li>Works 15 hrs/week or less</li></ul>
+        <div style="display:flex;gap:12px;align-items:center"><div class="box x" style="width:70px;height:96px;flex:none"><span style="font-size:10px">Book</span></div><a class="btn">Count me in – $27</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 INSIDE -->
+  <section>
+    <div class="tag">7 · What's inside</div>
+    <div class="center"><h2>Find Your Superpower in 5 simple steps</h2><p class="sub">15 short videos (most 2–3 min) · each ends with one workbook page</p></div>
+    <div class="grid g5" style="margin-bottom:28px">
+      <div class="card center"><b>1 · Look</b><div class="lines"><div></div><div></div></div></div>
+      <div class="card center"><b>2 · Listen</b><div class="lines"><div></div><div></div></div></div>
+      <div class="card center"><b>3 · Pick</b><div class="lines"><div></div><div></div></div></div>
+      <div class="card center"><b>4 · Name</b><div class="lines"><div></div><div></div></div></div>
+      <div class="card center"><b>5 · Ask</b><div class="lines"><div></div><div></div></div></div>
+    </div>
+    <div class="grid g2">
+      <div class="box x" style="height:260px"><span>Course screenshot (keep)</span></div>
+      <div class="box x" style="height:260px"><span>Workbook mockup (keep)</span></div>
+    </div>
+    <h3 style="margin-top:22px">You walk away with:</h3>
+    <ul class="chk yes"><li>Your one thing</li><li>Who it's for</li><li>How to say it in one line</li><li>A plan to test it with real people</li></ul>
+  </section>
+
+  <!-- 8 TESTIMONIALS -->
+  <section>
+    <div class="tag">8 · Results &amp; testimonials</div>
+    <div class="center"><h2>What people are saying</h2></div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><div class="box x" style="height:150px;margin-bottom:10px"><span>Ted – photo / video</span></div><div class="lines"><div></div><div></div><div style="width:60%"></div></div><b>Ted</b></div>
+      <div class="card"><div class="box x" style="height:150px;margin-bottom:10px"><span>Trevor – photo / video</span></div><div class="lines"><div></div><div></div><div style="width:60%"></div></div><b>Trevor</b></div>
+      <div class="card"><div class="box x" style="height:150px;margin-bottom:10px"><span>Yolanda – photo / video</span></div><div class="lines"><div></div><div></div><div style="width:60%"></div></div><b>Yolanda</b></div>
+    </div>
+    <p class="micro center" style="margin-top:14px"><b>Disclaimer:</b> Results vary and depend on the work you put in.</p>
+    <div class="center"><a class="btn">Count me in – $27</a></div>
+  </section>
+
+  <!-- 9 OFFER -->
+  <section class="center">
+    <div class="tag">9 · Offer stack + price</div>
+    <div class="note desk-only">No crossed-out price, no timer (client: no discounts)</div>
+    <h2>Here's everything you get today</h2>
+    <div class="card" style="max-width:620px;margin:16px auto;text-align:left">
+      <div class="box x" style="height:190px;margin-bottom:14px"><span>Bundle mockup: course + workbook</span></div>
+      <ul class="chk yes"><li>Find Your Superpower Masterclass – 5 steps, 15 lessons</li><li>Find Your Superpower Workbook – printable PDF</li><li>Self-paced · computer or Kajabi app</li><li>Instant access</li></ul>
+      <div class="center" style="font-size:34px;font-weight:700;margin:12px 0 4px">$27</div>
+      <div class="center micro">one payment</div>
+      <a class="btn" style="display:block;text-align:center">Count me in – $27</a>
+      <div class="center micro">Secure checkout · instant access</div>
+    </div>
+  </section>
+
+  <!-- 10 FOR / NOT FOR -->
+  <section>
+    <div class="tag">10 · Who it's for / not for</div>
+    <div class="center"><h2>Is this for you?</h2></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>✔ This is for you if…</h3><ul class="chk yes"><li>You sell, or sold, on a marketplace</li><li>You want to own, not rent</li><li>You've invested real money before</li><li>You're ready for simple, not easy</li><li>You want to build on what you know</li></ul></div>
+      <div class="card"><h3>✖ Not for you if…</h3><ul class="chk no"><li>You want passive income</li><li>You want a new product on a new platform</li><li>You want to get rich quick</li><li>You won't talk to real people</li></ul></div>
+    </div>
+    <div class="center" style="margin-top:18px"><a class="btn">Count me in – $27</a></div>
+  </section>
+
+  <!-- 11 FAQ -->
+  <section>
+    <div class="tag">11 · FAQ (accordion)</div>
+    <div class="center"><h2>Questions</h2></div>
+    <div class="faq" style="max-width:760px;margin:14px auto 0">
+      <div>I already lost money on inventory. Why spend more? <b>+</b></div>
+      <div>I don't think I have anything anyone would pay for. <b>+</b></div>
+      <div>I have too many ideas. Will this help me pick? <b>+</b></div>
+      <div>I'm still selling on Amazon. Do I have to quit? <b>+</b></div>
+      <div>Do I have to be on camera? <b>+</b></div>
+      <div>Am I too old, or too late? <b>+</b></div>
+      <div>How long does it take? / How do I watch it? <b>+</b></div>
+      <div>+ 8 existing FAQs (kept) <b>+</b></div>
+    </div>
+  </section>
+
+  <!-- 12 FINAL CTA -->
+  <section class="center">
+    <div class="tag">12 · Final CTA</div>
+    <div class="box x avatar" style="margin:0 auto 14px;width:84px;height:84px"></div>
+    <h2>Get your mornings back.</h2>
+    <p class="sub">Find the one thing you already know that people will pay for, and build a business you own, not rent.</p>
+    <a class="btn">Count me in – $27</a>
+    <div class="micro">One payment. Instant access. – Karl</div>
+  </section>
+
+  <!-- 13 FOOTER -->
+  <footer>
+    <div class="tag" style="position:static;display:inline-block;margin-bottom:10px">13 · Footer + disclaimer</div>
+    <div>© 2026 Karl Jacobi · Privacy Policy · Terms · Earnings Disclaimer · Contact</div>
+    <p style="margin-top:8px">Results vary and depend on the work you put in. Not affiliated with Facebook/Meta, Amazon or Walmart. Marketplace names used for description only.</p>
+  </footer>
+
+  <!-- STICKY MOBILE CTA -->
+  <div class="sticky">
+    <span class="stag">STICKY CTA – appears after hero scrolls away</span>
+    <b>Find Your Superpower · $27</b><a class="btn">Count me in</a>
+  </div>
+</div>
+</body>
+</html>
