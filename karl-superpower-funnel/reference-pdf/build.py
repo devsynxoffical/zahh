@@ -65,25 +65,18 @@ FUNNELS = [
 def esc(s): return html.escape(s)
 
 def funnel_page(i, f):
-    li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
     return f"""
-<section class="page funnel">
-  <div class="kicker">Reference {i} · {esc(f['pick'])}</div>
-  <h2>{esc(f['n'])} <span class="muted">– {esc(f['who'])}</span></h2>
+<div class="funnel">
+  <h3>{i}. {esc(f['n'])} – {esc(f['who'])}</h3>
   <table class="facts">
     <tr><th>Live funnel</th><td><a href="{f['url']}">{esc(f['url'])}</a></td></tr>
-    <tr><th>Meta Ad Library</th><td><a href="{esc(f['ads'])}">View active ads</a> · running since {f['since']} · {f['count']} active ads</td></tr>
-    <tr><th>Offer and price</th><td><b>{f['price']}</b> · {esc(f['offer'])}</td></tr>
+    <tr><th>Meta Ad Library</th><td><a href="{esc(f['ads'])}">View active ads</a></td></tr>
+    <tr><th>Ads running since</th><td>{f['since']}</td></tr>
+    <tr><th>Active ads (approx.)</th><td>{f['count']}</td></tr>
+    <tr><th>Price</th><td>{f['price']}</td></tr>
+    <tr><th>Offer</th><td>{esc(f['offer'])}</td></tr>
   </table>
-  <div class="shots">
-    <figure class="d"><img src="img/{f['k']}_d.jpg"><figcaption>Desktop, first screen</figcaption></figure>
-    <figure class="m"><img src="img/{f['k']}_m.jpg"><figcaption>Mobile (iPhone 12 Pro)</figcaption></figure>
-  </div>
-  <div class="cols">
-    <div class="good"><h3>✔ What we'll borrow</h3><ul>{li(f['borrow'])}</ul></div>
-    <div class="bad"><h3>✖ What we'll avoid</h3><ul>{li(f['avoid'])}</ul></div>
-  </div>
-</section>"""
+</div>"""
 
 # split content draft: body vs. master "need from client" list
 body, needs = DRAFT.split("## Master list: what we need from the client")
@@ -97,122 +90,68 @@ def fixlists(t):
         out.append(line)
     return "\n".join(out)
 md = lambda t: markdown.markdown(fixlists(t), extensions=["tables"])
-body_html = md(body).replace("[NEED FROM CLIENT", '<mark>[NEED FROM CLIENT').replace("[KEEP", '<mark class="keep">[KEEP')
+body_html = md(body).replace("[NEED FROM CLIENT", '<mark>[NEED FROM CLIENT').replace("[KEEP", '<mark>[KEEP')
 body_html = re.sub(r"(<mark[^>]*>\[[^\]]*\])", r"\1</mark>", body_html)
 needs_html = md(needs)
 
 rows = "".join(
-    f"<tr><td>{i}</td><td><b>{esc(f['n'])}</b><br><span class=muted>{esc(f['who'])}</span></td><td>{f['price']}</td>"
-    f"<td>{f['since']}</td><td>{f['count']}</td><td><a href=\"{f['url']}\">Open funnel</a><br><a href=\"{esc(f['ads'])}\">Ad Library</a></td></tr>"
+    f"<tr><td>{i}</td><td><b>{esc(f['n'])}</b><br>{esc(f['who'])}</td><td>{f['price']}</td>"
+    f"<td>{f['since']}</td><td>{f['count']}</td><td><a href=\"{f['url']}\">Funnel</a><br><a href=\"{esc(f['ads'])}\">Ad Library</a></td></tr>"
     for i, f in enumerate(FUNNELS, 1))
 
-wf_d = "".join(f'<section class="page wf"><div class="kicker">Wireframe · Desktop ({n+1}/5)</div><img src="img/wf_d_{n}.jpg"></section>' for n in range(5))
+wf_d = "".join(f'<section class="page wf">{"<h1>3. Wireframe – Desktop</h1>" if n == 0 else ""}<img src="img/wf_d_{n}.jpg"></section>' for n in range(5))
 wf_m = "".join(f'<img src="img/wf_m_{n}.jpg">' for n in range(7))
 
 HTML = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Find Your Superpower Funnel – Phase 1</title>
 <style>
-@page {{ size: A4; margin: 14mm 13mm; }}
-* {{ box-sizing:border-box }}
-body {{ font-family: 'Helvetica Neue', Arial, sans-serif; color:#1d2430; font-size:10.5pt; line-height:1.45; margin:0 }}
-a {{ color:#0b6e69 }}
+@page {{ size: A4; margin: 16mm 15mm; }}
+* {{ box-sizing:border-box; color:#000 !important; background:#fff }}
+body {{ font-family: "Times New Roman", "Liberation Serif", Times, serif; font-size:11.5pt; line-height:1.4; margin:0 }}
+a {{ text-decoration:underline }}
+h1 {{ font-size:20pt; font-weight:bold; margin:0 0 6px }}
+h2 {{ font-size:15pt; font-weight:bold; margin:20px 0 8px; page-break-after:avoid }}
+h3 {{ font-size:12.5pt; font-weight:bold; margin:16px 0 6px; page-break-after:avoid }}
+h4,strong,b,th {{ font-weight:bold }}
 .page {{ page-break-after: always; }}
-h1 {{ font-size:30pt; line-height:1.1; margin:0 0 10px }} h2 {{ font-size:17pt; margin:4px 0 10px }} h3 {{ font-size:11.5pt; margin:8px 0 6px }}
-.muted {{ color:#6b7280; font-weight:400 }}
-.kicker {{ font-size:8.5pt; letter-spacing:.12em; text-transform:uppercase; color:#0b6e69; font-weight:700 }}
-.cover {{ height:265mm; display:flex; flex-direction:column; justify-content:center; padding:0 6mm; background:linear-gradient(160deg,#0f2b2a,#14403d); color:#fff; margin:-14mm -13mm; padding:30mm 22mm }}
-.cover .kicker {{ color:#7fd8cf }} .cover p {{ font-size:12pt; color:#d5ece9; max-width:150mm }}
-.toc {{ margin-top:26px; font-size:11.5pt }} .toc div {{ padding:7px 0; border-bottom:1px solid rgba(255,255,255,.2) }}
-table {{ border-collapse:collapse; width:100% }} th,td {{ border:1px solid #d9dee5; padding:6px 8px; text-align:left; vertical-align:top; font-size:9.5pt }}
-th {{ background:#f1f5f4 }}
-.facts th {{ width:32mm }}
-.shots {{ display:flex; gap:10px; margin:12px 0; align-items:flex-start }}
-.shots figure {{ margin:0 }} .shots .d {{ flex:3 }} .shots .m {{ flex:1 }}
-.shots img {{ width:100%; border:1px solid #d9dee5; border-radius:4px; display:block }}
-.shots .m img {{ max-height:118mm; object-fit:cover; object-position:top }}
-figcaption {{ font-size:8pt; color:#6b7280; margin-top:3px }}
-.cols {{ display:flex; gap:12px }} .cols > div {{ flex:1; border-radius:6px; padding:8px 12px }}
-.good {{ background:#eef8f4; border:1px solid #bfe3d4 }} .bad {{ background:#fdf1f0; border:1px solid #f1c9c4 }}
-ul {{ margin:4px 0; padding-left:18px }} li {{ margin:3px 0 }}
-.callout {{ background:#f1f5f4; border-left:4px solid #0b6e69; padding:10px 14px; margin:12px 0 }}
-.content h2 {{ font-size:14pt; margin-top:22px; padding-top:8px; border-top:2px solid #e5e7eb; page-break-after:avoid }}
-.content h3 {{ page-break-after:avoid }} .content table {{ margin:8px 0 }}
-.content blockquote {{ margin:8px 0; padding:6px 12px; border-left:3px solid #cbd5e1; color:#374151 }}
-mark {{ background:#fff1c2; padding:0 2px }} mark.keep {{ background:#dff3ee }}
-.wf img {{ width:100%; border:1px solid #d9dee5; margin-top:6px }}
-.mob {{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:8px }} .mob img {{ width:100%; border:1px solid #d9dee5 }}
-.picks {{ display:flex; gap:12px }} .picks > div {{ flex:1; border:2px solid #0b6e69; border-radius:8px; padding:10px 14px }}
+table {{ border-collapse:collapse; width:100%; margin:6px 0 }}
+th,td {{ border:1px solid #000; padding:5px 7px; text-align:left; vertical-align:top; font-size:10.5pt }}
+.facts th {{ width:42mm }}
+.funnel {{ page-break-inside:avoid }}
+ul,ol {{ margin:4px 0; padding-left:20px }} li {{ margin:2px 0 }}
+blockquote {{ margin:8px 0; padding:4px 12px; border-left:2px solid #000; font-style:italic }}
+hr {{ border:none; border-top:1px solid #000 }}
+mark {{ background:none; font-weight:bold }}
+.content h2 {{ border-top:1px solid #000; padding-top:10px }}
+.wf img {{ width:100%; border:1px solid #000; margin-top:6px }}
+.mob {{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:8px }} .mob img {{ width:100%; border:1px solid #000 }}
+.note {{ font-size:10pt }}
 </style></head><body>
 
-<section class="page cover">
-  <div class="kicker">Phase 1 · Design direction, content and wireframe</div>
-  <h1>Find Your Superpower Masterclass<br>Sales Funnel</h1>
-  <p>Karl Jacobi · successwithkarl.com · Prepared 17 December 2026</p>
-  <div class="toc">
-    <div>1 · Market research: 5 live funnels that are performing right now</div>
-    <div>2 · Recommended design direction</div>
-    <div>3 · Full page content, section by section</div>
-    <div>4 · Wireframe: desktop and mobile</div>
-    <div>5 · What we need from you</div>
-  </div>
-</section>
-
 <section class="page">
-  <div class="kicker">1 · Market research</div>
-  <h2>5 low-ticket funnels running Meta ads right now</h2>
-  <p>We searched the Meta Ad Library (United States, active ads only) using 10 keywords, including "$27 masterclass", "$27 workshop", "coaching business workshop", "turn your expertise into", "leave Amazon" and "Amazon sellers coaching". We kept only long-form paid funnels ($5–$27) that sell "turn your expertise into a business" and are actively advertising. Free webinars, high-ticket events and unrelated niches were removed.</p>
+  <h1>1. Live Funnel References and Meta Ads Details</h1>
+  <p>Karl Jacobi – Find Your Superpower Masterclass ($27). Research date: 17 December 2026.</p>
+  <p><b>Method:</b> Meta Ad Library, United States, active ads only. Keywords searched: "$27 masterclass", "$27 workshop", "$7 workshop", "$47 workshop", "coaching business workshop", "turn your expertise into", "consulting business masterclass", "leave Amazon", "Amazon sellers coaching", "FBA sellers business". Only long-form, low-ticket funnels ($5–$27) selling "turn your expertise into a business" with active ads were kept.</p>
+  <h2>Summary</h2>
   <table><tr><th>#</th><th>Funnel</th><th>Price</th><th>Ads running since</th><th>Active ads*</th><th>Links</th></tr>{rows}</table>
-  <p class="muted" style="font-size:8.5pt">*Approximate counts from the Meta Ad Library, including every version of an ad. Funnels that keep ads running for months, in many versions, are almost always profitable, because advertisers stop paying for ads that lose money.</p>
-  <div class="callout"><b>Key finding:</b> none of the 10 searches returned a live funnel aimed at Amazon or marketplace sellers. The "leave the platform, build on what you know" message is <b>uncontested on Meta right now</b>. That's the opening for Karl's funnel.</div>
-  <h3>Your current page, for comparison</h3>
-  <div class="shots"><figure class="d"><img src="img/karl_d.jpg"><figcaption>go.successwithkarl.com/superpower: desktop</figcaption></figure><figure class="m"><img src="img/karl_m.jpg"><figcaption>Mobile</figcaption></figure></div>
-</section>
-
-{''.join(funnel_page(i, f) for i, f in enumerate(FUNNELS, 1))}
-
-<section class="page">
-  <div class="kicker">2 · Recommended design direction</div>
-  <h2>Our top picks, and how we'll combine them</h2>
-  <div class="picks">
-    <div><h3>1 · JoyBrand: structure and audience</h3>Sells one consulting offer to experienced people aged 40 and up who already have expertise. We'll follow its section flow, numbered "what you get" grid, practical templates framing and clear earnings disclaimer. We'll leave out its sale banner and inflated value stack.</div>
-    <div><h3>2 · Luisa Zhou: tone</h3>Calm, specific and honest: no crossed-out price, no timer, no income claims, and the price shown in the button. This is the right voice for a capable seller who has been sold hype before.</div>
-  </div>
-  <h3 style="margin-top:16px">The combined direction for Karl's page</h3>
-  <ul>
-    <li><b>Hero:</b> a seller-specific headline + Karl's VSL + "$27 · one payment" + one clear button (a buy card next to the video on desktop, like Rapid Ascension)</li>
-    <li><b>Voice:</b> Luisa Zhou's calm tone. Lead with peace, then the risk of renting a platform, then freedom.</li>
-    <li><b>Structure:</b> JoyBrand's flow, with a numbered grid for the 5 steps and the workbook</li>
-    <li><b>Trust:</b> a "No hype" list (Dirty Alchemy), testimonials with the "Results vary" disclaimer directly under them, and a guarantee under the button <i>if you decide to offer one</i> (4-Hour Book)</li>
-    <li><b>Mobile:</b> a sticky "Count me in – $27" bar, because cold Meta traffic is mostly mobile</li>
-    <li><b>Visual style:</b> clean, warm and grown-up (white and off-white, one deep accent colour, real photos of Karl). No neon "tech" look, countdowns or purchase pop-ups.</li>
-  </ul>
-  <h3>Where the current page can improve</h3>
-  <ul>
-    <li>It speaks to 9-to-5 workers, retirees and business owners. The words "Amazon", "account suspension" and "own it, don't rent it" never appear.</li>
-    <li>The crossed-out "$197" conflicts with your "no discounts" direction. Luisa Zhou's page shows a plain $27 selling well.</li>
-    <li>Three of the five winners show a money-back guarantee near the button. The current page shows none. Whether to add one is your call.</li>
-    <li>There's no sticky button on mobile.</li>
-  </ul>
+  <p class="note">*Approximate counts from the Meta Ad Library, including every version of an ad.</p>
+  <p><b>Key finding:</b> none of the 10 searches returned a live funnel aimed at Amazon or marketplace sellers.</p>
+  <h2>Funnel Details</h2>
+  {''.join(funnel_page(i, f) for i, f in enumerate(FUNNELS, 1))}
 </section>
 
 <section class="page content">
-  <div class="kicker">3 · Full page content</div>
-  <h2 style="border:none;margin-top:4px">Section-by-section copy</h2>
-  <p class="muted">Highlighted <mark>[NEED FROM CLIENT]</mark> items are what we need from you. <mark class="keep">[KEEP]</mark> marks existing assets we're reusing. Every fact comes from your onboarding form and current page. Nothing is invented.</p>
+  <h1>2. Website Content</h1>
+  <p class="note"><b>[NEED FROM CLIENT]</b> marks items we need from you. <b>[KEEP]</b> marks existing assets we're reusing.</p>
   {body_html}
+  <h2>What We Need From the Client</h2>
+  {needs_html}
 </section>
 
 {wf_d}
-<section class="page">
-  <div class="kicker">4 · Wireframe · Mobile</div>
-  <p class="muted">Same section order as the content. Read left to right, top to bottom.</p>
-  <div class="mob">{wf_m}<div><img src="img/wf_sticky.jpg"><p style="font-size:8.5pt"><b>Sticky CTA:</b> appears after the hero scrolls away, fixed to the bottom of the screen.</p></div></div>
-</section>
-
-<section class="content">
-  <div class="kicker">5 · What we need from you</div>
-  <h2 style="border:none;margin-top:4px">To finish the build</h2>
-  {needs_html}
-  <div class="callout">Once these are in, we move to Phase 2: the high-fidelity design in this direction, then the GoHighLevel build, with all buttons going to your Kajabi checkout.</div>
+<section class="wf">
+  <h1>3. Wireframe – Mobile</h1>
+  <p class="note">Same section order as the website content. Read left to right, top to bottom.</p>
+  <div class="mob">{wf_m}<div><img src="img/wf_sticky.jpg"><p class="note"><b>Sticky CTA:</b> appears after the hero scrolls away, fixed to the bottom of the screen.</p></div></div>
 </section>
 </body></html>"""
 
