@@ -80,7 +80,7 @@ FOR AMAZON FBA, WALMART AND MARKETPLACE SELLERS
 - Helped lead an 80,000-member Amazon seller community
 
 **Then the Ben Newman quote [KEEP]:**
-> "[NEED FROM CLIENT: paste the exact Ben Newman quote from the current page]"
+> "Get ready to be challenged and empowered to attack the next level of your success."
 > **Ben Newman**, 2x Wall Street Journal bestselling author
 
 **Images:** Ben Newman headshot **[KEEP / NEED FROM CLIENT if not on file]**
@@ -166,7 +166,7 @@ The goal Karl helps people work toward is a business they own, run with a small 
 **Sub:** I quit Amazon once. Then I came back and built it to seven figures. Then I walked out for good.
 
 **Body:**
-I've been building online businesses since 1999 and had my first exit in 2008.
+I've been building online businesses since 1999. I started my first one at my dining room table while I was still in uniform, and had my first exit in 2008.
 
 When I got into Amazon, I lost money and quit. I came back, scaled to seven figures, and did nearly $50M in total Amazon sales. I built a SaaS tool for sellers and two 3PL companies, and I exited them along with my Amazon business.
 
@@ -175,9 +175,10 @@ I've coached thousands of sellers and helped lead an 80,000-member Amazon seller
 I know the fear of losing money. I know what it's like to check your account every morning. I even thought being a "content creator" was cringe. So I won't sell you a dream. What I will tell you is this: it's simple, but it's not easy.
 
 **More about Karl (short list):**
-- U.S. Army combat veteran: 8 years, Black Hawk crew chief
+- Husband and dad of four
+- U.S. Army combat veteran: 8 years, from the infantry to crew chief on Black Hawks
 - Six businesses built and sold
-- Author of *The Reset Playbook*
+- Author of the Amazon bestseller *The Reset Playbook*
 - Works 15 hours a week or less
 - Based in Sarasota, FL
 
@@ -199,13 +200,13 @@ I know the fear of losing money. I know what it's like to check your account eve
 **Sub:** 15 short videos, most 2–3 minutes and the longest about 5. Each one ends with one workbook page.
 
 **The 5 steps:**
-1. **Look:** Look at the skills, story and experience you already have.
-2. **Listen:** Listen for what people already come to you for.
-3. **Pick:** Pick your one thing, instead of juggling too many ideas.
-4. **Name:** Name who it's for and say it in one line.
-5. **Ask:** Test it with real people.
+1. **Look:** You get a long list of what you bring: your work, your results, your gifts and your story. It's on paper now, so you can't talk yourself out of it.
+2. **Listen:** Three people who know you tell you what they always come to you for. When their answers match your list, that's your superpower showing up.
+3. **Pick:** Your idea makes it through 3 filters: people already pay to fix that problem, it fits in 15 hours a week, and it gives you energy. The other ideas can wait.
+4. **Name:** You know who you help and what you help them do. It fits in one line, and it sounds like you.
+5. **Ask:** You ask 5 people about the problem you want to fix. Now you can stop guessing, because you're hearing it in their own words.
 
-**[NEED FROM CLIENT: confirm or correct the one-line description of each step. The brief gives only the step names.]**
+*(Step copy kept from the current page.)*
 
 **What you walk away with:**
 - Your one thing
@@ -233,9 +234,11 @@ I know the fear of losing money. I know what it's like to check your account eve
 **Headline:** **What people are saying**
 
 **Testimonials [KEEP]:**
-- **Ted:** [NEED FROM CLIENT: paste Ted's exact quote and result from the current page]
-- **Trevor:** [NEED FROM CLIENT: paste Trevor's exact quote and result]
-- **Yolanda:** [NEED FROM CLIENT: paste Yolanda's exact quote and result]
+- **Ted:** Made a sale in his third week. One social post turned into a booked call, and the call turned into a sale. That one sale paid back his whole investment in the program.
+- **Trevor:** Built a new offer and sold it to a client he already had: $6,500 up front, plus a $1,000-a-month retainer for 6 months.
+- **Yolanda:** Didn't think she had anything to offer. Then she saw it: she could coach women through life after divorce. First client at $1,000 a month for 6 months.
+
+*(Kept word for word from the current page, labelled there "From my coaching clients". These are coaching-client results, so the disclaimer below must sit directly under them.)*
 
 **Disclaimer (directly under the testimonials):**
 *Results vary and depend on the work you put in. These are individual experiences, not typical results.*
@@ -296,7 +299,7 @@ I know the fear of losing money. I know what it's like to check your account eve
 ## Section 11: FAQ
 **Job:** Remove the last objections, using the client's words.
 
-**Keep the 8 existing FAQ answers [KEEP]:** [NEED FROM CLIENT: paste the current 8 questions and answers]
+**Keep the 8 existing FAQs [KEEP]:** I don't know what to sell yet. Is this still for me? · What if I have nothing to offer? · Who am I to help anybody? · How much time will this take? · Do I need a website, or to be good with tech? · What if I fall behind? · Is this MLM? · When do I start? **[NEED FROM CLIENT: the answer text, which is collapsed on the live page]**
 
 **Add these seller-specific questions.** Answers are drafted from the brief. **[NEED FROM CLIENT: approve wording]**
 
@@ -325,7 +328,7 @@ A: 15 short videos, most 2–3 minutes and the longest about 5, each with one wo
 A: Instantly after checkout, on your computer or in the Kajabi app.
 
 **Q: What happens after I buy?**
-A: You get instant access. [NEED FROM CLIENT: describe the add-ons, upsells and the Accelerator (weekly live calls with Karl, all recorded) and whether to mention them here.]
+A: You get instant access. At checkout there's an optional $17 AI guide add-on (paste it into ChatGPT, Claude or Gemini and it walks you through every step of the course). Keep it **unticked** by default. [NEED FROM CLIENT: whether to mention the other upsells and the Accelerator (weekly live calls with Karl, all recorded) here.]
 
 **Q: Is there a refund or guarantee?**
 A: [NEED FROM CLIENT: the brief mentions no guarantee. Use the existing answer if one exists, or leave this question out.]
@@ -367,12 +370,13 @@ Fifteen short lessons. One workbook. One clear offer at the end. It's simple, bu
 
 ## Master list: what we need from the client
 1. Confirmation to remove the "$197 crossed out" anchor
+1b. **Which number to use:** the brief says "nearly $50M in total Amazon sales", but the current page says "an eight-figure Amazon brand… nearly $50 million in career revenue". Please confirm the exact wording
 2. A re-recorded 30–60 second seller-specific VSL intro (script in Section 1), or approval to use the VSL as is
-3. The exact Ben Newman quote and headshot
-4. The exact Ted, Trevor and Yolanda quotes, results and photos, plus any video versions
-5. The current 8 FAQ questions and answers
+3. Ben Newman headshot (quote taken from the current page)
+4. Ted, Trevor and Yolanda photos and any video versions (quotes taken from the current page)
+5. The answer text for the current 8 FAQs
 6. Karl's answers to the new seller FAQs (still selling, on camera, too old, refund)
-7. One-line descriptions of the 5 steps (Look, Listen, Pick, Name, Ask)
+7. Refund policy decision: the winning funnels show a guarantee near the button. Offer one or not?
 8. Karl lifestyle photos, *The Reset Playbook* cover, and an optional Army photo
 9. The add-ons, upsells and Accelerator details, and whether they go on this page
 10. Footer URLs (privacy, terms, earnings disclaimer, contact) and legal approval of the disclaimer
