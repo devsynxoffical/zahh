@@ -1,0 +1,196 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<title>Karl Jacobi – Find Your Superpower – AC Funnel Wireframe</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tinos',serif;color:#000;background:#fff;font-size:18px;line-height:1.4}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.band{padding:64px 0;border-bottom:1px dashed #bbb}
+.light{background:#f2f2f2}.dark{background:#1f1f1f;color:#fff}.black{background:#000;color:#fff}
+.tag{display:inline-block;background:#000;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 8px;margin-bottom:14px;text-transform:uppercase}
+.dark .tag{background:#fff;color:#000}
+h1{font-size:46px;line-height:1.1;text-align:center;margin:8px 0 14px}
+h2{font-size:32px;line-height:1.15;margin-bottom:12px}
+.c{text-align:center}.mid{color:#555}.sm{font-size:14px}.xs{font-size:12px}
+.pre{font-size:14px;font-weight:700;letter-spacing:.05em;color:#555;text-align:center}
+.img{background:#e3e3e3;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#333;padding:10px;position:relative}
+.img:before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#aaa,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#aaa,transparent calc(50% + 1px))}
+.img span{position:relative;background:#e3e3e3;padding:4px 8px}
+.btn{display:block;background:#000;color:#fff;font-weight:700;text-align:center;padding:16px 22px;border-radius:6px;font-size:18px;margin:14px auto 0;max-width:520px}
+.btn small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.dark .btn{background:#fff;color:#000}
+.cols{display:flex;gap:60px;align-items:flex-start}
+.main{flex:0 0 700px}.side{flex:0 0 380px;display:flex;flex-direction:column;gap:24px}
+ul.ck{list-style:none;margin:10px 0}ul.ck li{padding:5px 0 5px 28px;position:relative}
+ul.ck li:before{content:"✔";position:absolute;left:0;font-weight:700}
+ul.x li:before{content:"✖"}ul.b li:before{content:"☐"}ul.dot li:before{content:"•"}
+.card{border:2px solid #000;border-radius:10px;padding:22px;background:#fff}
+.order .price{font-size:32px;font-weight:700;text-align:center;margin-top:8px}
+.order hr{border:0;border-top:1px solid #ccc;margin:12px 0}
+.order ul li{font-size:15px}
+.t{border:1px solid #ccc;border-radius:12px;padding:18px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.t .q{font-size:46px;font-weight:700;line-height:.8}.t .stars{font-size:18px;letter-spacing:2px}
+.t i{display:block;margin:8px 0 4px;font-size:15px}.t b{font-size:14px}
+.benefits{display:flex;justify-content:space-between;gap:16px}
+.benefit{flex:1;text-align:center;font-weight:700}
+.benefit .ic{width:56px;height:56px;border-radius:50%;background:#ddd;border:1.5px solid #000;margin:0 auto 10px}
+.blk{margin-bottom:64px}.blk p{margin:10px 0}
+.row2{display:flex;gap:20px}.row2>*{flex:1}
+.row3{display:flex;gap:24px}.row3>*{flex:1}
+.ow{border:1px solid #000}.ow .hd{padding:12px;font-weight:700;text-align:center;background:#d9d9d9}.ow.new .hd{background:#000;color:#fff}.ow ul{padding:6px 16px}
+.step{display:flex;gap:16px;align-items:center;margin:14px 0}
+.num{flex:0 0 48px;height:48px;border-radius:50%;background:#000;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.seal{width:120px;height:120px;border-radius:50%;border:2px solid #000;background:#ddd;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:24px}
+.faq b{display:block;font-size:19px}
+.note{border:1.5px dashed #000;padding:10px 14px;font-size:13px;margin:14px 0;background:#fff;color:#000}
+.sticky{display:flex;align-items:center;justify-content:space-between;gap:30px;background:#f2f2f2;border-top:3px solid #000;padding:14px 150px}
+.sticky .btn{margin:0;flex:0 0 auto}
+.annot{background:#000;color:#fff;text-align:center;font-size:12px;font-weight:700;padding:6px;letter-spacing:.05em}
+/* mobile */
+@media (max-width:600px){
+ body{font-size:16px}.band{padding:36px 0}h1{font-size:28px}h2{font-size:23px}
+ .cols,.row2,.row3{flex-direction:column;gap:18px}.main,.side{flex:1 1 auto;width:100%}
+ .benefits{flex-wrap:wrap}.benefit{flex:0 0 46%}
+ .faq{grid-template-columns:1fr}.sticky{padding:10px 12px;gap:10px}.sticky .thumb,.sticky .sub{display:none}
+ .sticky .btn{font-size:15px;padding:12px 14px}.desk{display:none}
+}
+@media (min-width:601px){.mob{display:none}}
+.main>.mob{margin-bottom:48px}
+</style></head><body>
+
+<div class="black" style="padding:12px 0"><div class="wrap c" style="font-weight:700;font-size:15px">ATTENTION AMAZON FBA, WALMART &amp; MARKETPLACE SELLERS: Get the Find Your Superpower Masterclass for only $27</div></div>
+
+<section class="band light"><div class="wrap">
+ <div class="c"><span class="tag">1 · Hero – headline + VSL + order card</span></div>
+ <div class="pre">FROM KARL JACOBI · BUILDING ONLINE BUSINESSES SINCE 1999</div>
+ <h1>“Find Your Superpower” Shows Marketplace Sellers How To Stop Renting Their Business And Build One No Platform Can Turn Off</h1>
+ <p class="c mid" style="max-width:860px;margin:0 auto 30px">Find the one thing you already know that people will pay for, and turn it into a coaching, consulting or done-for-you business you own. No inventory. No listings to protect.</p>
+ <div class="cols">
+  <div class="main">
+   <div class="img" style="height:394px"><span>▶ VSL – click to play (sound on) · Karl on camera</span></div>
+   <p style="font-weight:700;margin-top:18px;font-size:20px">Here’s what you’ll discover:</p>
+   <ul class="ck"><li>Why being on someone else’s platform is renting, not owning, and why moving to Walmart is still renting</li><li>The 5 simple steps to find the one thing you already know that people will pay for</li><li>The 3 filters to pick an idea that pays, fits in 15 hours a week and gives you energy</li><li>How to say who you help in one line</li><li>How to test it by talking to 5 real people, before you spend a dollar</li></ul>
+   <a class="btn desk">GET INSTANT ACCESS – $27 →<small>One payment · instant access</small></a>
+  </div>
+  <div class="side"><span class="tag">Order card · sidebar</span><div class="card order"><div class="img" style="height:170px"><span>Bundle mockup: course on laptop + workbook + phone</span></div>
+<p style="font-weight:700;font-size:14px;margin-top:14px">HERE’S EVERYTHING INCLUDED:</p><ul class="ck"><li>Find Your Superpower Masterclass (15 short lessons)</li><li>Printable Find Your Superpower Workbook (PDF)</li><li>5 simple steps: Look · Listen · Pick · Name · Ask</li><li>Self-paced · computer or Kajabi app</li><li>Instant access</li></ul><hr>
+<div class="price">Only $27 Today</div><p class="c mid sm">One payment. Delivered instantly.</p><a class="btn" style="font-size:16px">GET INSTANT ACCESS – $27 →</a>
+<p class="c mid xs" style="margin-top:10px">🔒 Secure checkout · Visa · Mastercard · Amex · PayPal</p><p class="c xs">★★★★★ Trusted by thousands of sellers Karl has coached</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding:36px 0"><div class="wrap"><div class="benefits">
+ <div class="benefit"><div class="ic"></div>15 Short Lessons</div><div class="benefit"><div class="ic"></div>Printable Workbook</div><div class="benefit"><div class="ic"></div>Self-Paced · Any Device</div><div class="benefit"><div class="ic"></div>Instant Access</div>
+</div></div></section>
+
+<section class="band"><div class="wrap"><div class="cols">
+<div class="main">
+ <div class="blk"><span class="tag">2 · Intro / problem hook</span>
+  <h2>Here’s How You Can Build A Business You Own, Using What You Already Know</h2>
+  <p>If you sell on Amazon, Walmart or any marketplace, you know the feeling: one policy change, one suspension, and the business you built is gone overnight.</p>
+  <p>You didn’t do anything wrong. You did what you were told. But that road works until the day the owner changes the rules.</p>
+  <p><b>That’s why I made Find Your Superpower.</b></p></div>
+ <div class="mob"><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>Made a sale in his third week. That one sale paid back his whole investment.</i><b>Ted – coaching client</b><div class="stars">★★★★★</div></div></div>
+ <div class="blk"><span class="tag">3 · Is this you? (Two Daves)</span>
+  <h2>Which Seller Are You?</h2><p class="mid">Both are capable people on the wrong road.</p>
+  <div class="row2">
+   <div class="card" style="border-width:1px"><div class="img" style="height:120px"><span>Photo</span></div><p><b>“I walked away.” – Quitter Dave</b></p><ul class="ck b"><li>Ran out of cash, got tired or lost money</li><li>Afraid to lose money again</li><li>“Nothing inside me anyone would pay for”</li></ul></div>
+   <div class="card" style="border-width:1px"><div class="img" style="height:120px"><span>Photo</span></div><p><b>“I made it work, but I don’t sleep.” – Scaler Dave</b></p><ul class="ck b"><li>Six or seven figures in sales</li><li>Checks his account every morning</li><li>One suspension could wipe it out</li></ul></div>
+  </div></div>
+ <div class="blk"><span class="tag">4 · Sound familiar?</span><h2>Sound Familiar?</h2>
+  <ul class="ck x"><li>“My account can get shut down overnight and I lose everything.”</li><li>“I don’t have anything inside me anyone would pay for.”</li><li>“I sunk money into inventory and can’t keep doing that.”</li><li>“I built it, but it isn’t really my business.”</li><li>“I have too many ideas and can’t pick one.”</li></ul></div>
+ <div class="mob"><div class="card order"><div class="img" style="height:170px"><span>Bundle mockup: course on laptop + workbook + phone</span></div>
+<p style="font-weight:700;font-size:14px;margin-top:14px">HERE’S EVERYTHING INCLUDED:</p><ul class="ck"><li>Find Your Superpower Masterclass (15 short lessons)</li><li>Printable Find Your Superpower Workbook (PDF)</li><li>5 simple steps: Look · Listen · Pick · Name · Ask</li><li>Self-paced · computer or Kajabi app</li><li>Instant access</li></ul><hr>
+<div class="price">Only $27 Today</div><p class="c mid sm">One payment. Delivered instantly.</p><a class="btn" style="font-size:16px">GET INSTANT ACCESS – $27 →</a>
+<p class="c mid xs" style="margin-top:10px">🔒 Secure checkout · Visa · Mastercard · Amex · PayPal</p><p class="c xs">★★★★★ Trusted by thousands of sellers Karl has coached</p></div></div>
+ <div class="blk"><span class="tag">5 · The old way vs the new way</span>
+  <h2>You Don’t Own Your Business. You Rent It.</h2><p class="mid">And moving from Amazon to Walmart is still renting.</p>
+  <div class="row2" style="gap:0">
+   <div class="ow"><div class="hd">THE OLD WAY · RENTING</div><ul class="ck x"><li>Buy inventory first</li><li>Can be shut down overnight</li><li>No one to call</li><li>Platform owns the customer</li><li>Check your account every morning</li></ul></div>
+   <div class="ow new"><div class="hd">THE NEW WAY · OWNING</div><ul class="ck"><li>Sell what you already know</li><li>No platform can turn you off</li><li>You know your clients</li><li>You own the relationship</li><li>Get your mornings back</li></ul></div>
+  </div>
+  <p class="c" style="font-style:italic;font-size:22px;margin-top:20px">“Your car runs fine. It’s just on a road someone else owns.”</p>
+  <a class="btn">YES! I WANT TO OWN MY BUSINESS – $27 →</a></div>
+ <div class="mob"><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>Sold a new offer to a client he already had: $6,500 up front plus $1,000 a month for 6 months.</i><b>Trevor – coaching client</b><div class="stars">★★★★★</div></div></div>
+ <div class="blk"><span class="tag">6 · Karl’s story</span>
+  <div class="img" style="height:340px"><span>Karl headshot (keep) + lifestyle photo</span></div>
+  <h2 style="margin-top:20px">I’ve Been In Both Seats.</h2>
+  <p>I quit Amazon once. Then I came back and built it to seven figures. Then I walked out for good.</p>
+  <p>Building online businesses since 1999 · nearly $50M in Amazon sales · built a SaaS tool and two 3PLs, then exited · coached thousands of sellers.</p>
+  <ul class="ck dot"><li>Husband and dad of four</li><li>U.S. Army combat vet, 8 years, Black Hawk crew chief</li><li>Six businesses built and sold</li><li>Author of the Amazon bestseller <i>The Reset Playbook</i></li><li>Works 15 hours a week or less</li></ul>
+  <p style="font-style:italic;font-size:24px">– Karl</p></div>
+ <div class="blk"><span class="tag">7 · How it works – 5 steps</span>
+  <h2>Find Your Superpower In 5 Simple Steps</h2><p class="mid">15 short videos (most 2–3 minutes). Each ends with one workbook page.</p>
+  <div class="step"><div class="num">1</div><div><b>Step 1: Look</b><br><span class="mid sm">Your list of skills, results, gifts and story</span></div></div>
+  <div class="step"><div class="num">2</div><div><b>Step 2: Listen</b><br><span class="mid sm">3 people tell you what they come to you for</span></div></div>
+  <div class="step"><div class="num">3</div><div><b>Step 3: Pick</b><br><span class="mid sm">3 filters: people pay, fits 15 hrs/week, gives you energy</span></div></div>
+  <div class="step"><div class="num">4</div><div><b>Step 4: Name</b><br><span class="mid sm">Who you help, in one line</span></div></div>
+  <div class="step"><div class="num">5</div><div><b>Step 5: Ask</b><br><span class="mid sm">Talk to 5 people about the problem</span></div></div></div>
+ <div class="blk" style="margin-bottom:0"><span class="tag">8 · Results</span><h2>What My Coaching Clients Are Saying</h2>
+  <div class="row2"><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>Coaches women through life after divorce. First client at $1,000 a month for 6 months.</i><b>Yolanda – coaching client</b><div class="stars">★★★★★</div></div><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>Made a sale in his third week. That one sale paid back his whole investment.</i><b>Ted – coaching client</b><div class="stars">★★★★★</div></div></div>
+  <p class="mid sm" style="font-style:italic;margin-top:12px">Results vary and depend on the work you put in.</p></div>
+</div>
+<div class="side desk"><span class="tag">Sidebar · sticky on scroll</span><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>Made a sale in his third week. That one sale paid back his whole investment.</i><b>Ted – coaching client</b><div class="stars">★★★★★</div></div><div class="card order"><div class="img" style="height:170px"><span>Bundle mockup: course on laptop + workbook + phone</span></div>
+<p style="font-weight:700;font-size:14px;margin-top:14px">HERE’S EVERYTHING INCLUDED:</p><ul class="ck"><li>Find Your Superpower Masterclass (15 short lessons)</li><li>Printable Find Your Superpower Workbook (PDF)</li><li>5 simple steps: Look · Listen · Pick · Name · Ask</li><li>Self-paced · computer or Kajabi app</li><li>Instant access</li></ul><hr>
+<div class="price">Only $27 Today</div><p class="c mid sm">One payment. Delivered instantly.</p><a class="btn" style="font-size:16px">GET INSTANT ACCESS – $27 →</a>
+<p class="c mid xs" style="margin-top:10px">🔒 Secure checkout · Visa · Mastercard · Amex · PayPal</p><p class="c xs">★★★★★ Trusted by thousands of sellers Karl has coached</p></div><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>Sold a new offer to a client he already had: $6,500 up front plus $1,000 a month for 6 months.</i><b>Trevor – coaching client</b><div class="stars">★★★★★</div></div>
+ <div class="card" style="border-width:1px"><b class="sm">THIS IS FOR YOU IF…</b><ul class="ck"><li class="sm">You sell, or sold, on a marketplace</li><li class="sm">You want to own, not rent</li><li class="sm">You want to build on what you know</li></ul></div><div class="card order"><div class="img" style="height:170px"><span>Bundle mockup: course on laptop + workbook + phone</span></div>
+<p style="font-weight:700;font-size:14px;margin-top:14px">HERE’S EVERYTHING INCLUDED:</p><ul class="ck"><li>Find Your Superpower Masterclass (15 short lessons)</li><li>Printable Find Your Superpower Workbook (PDF)</li><li>5 simple steps: Look · Listen · Pick · Name · Ask</li><li>Self-paced · computer or Kajabi app</li><li>Instant access</li></ul><hr>
+<div class="price">Only $27 Today</div><p class="c mid sm">One payment. Delivered instantly.</p><a class="btn" style="font-size:16px">GET INSTANT ACCESS – $27 →</a>
+<p class="c mid xs" style="margin-top:10px">🔒 Secure checkout · Visa · Mastercard · Amex · PayPal</p><p class="c xs">★★★★★ Trusted by thousands of sellers Karl has coached</p></div></div>
+</div></div></section>
+
+<section class="band dark c"><div class="wrap"><span class="tag">9 · CTA band</span>
+ <h2>THIS IS THE ONLY TRAINING YOU NEED TO FIND THE ONE THING PEOPLE WILL PAY YOU FOR</h2>
+ <p style="color:#ccc">Self-paced · 15 short lessons · printable workbook · instant access</p>
+ <div class="img" style="height:280px;max-width:560px;margin:20px auto 0;color:#333"><span>Bundle mockup: laptop + workbook + phone</span></div>
+ <a class="btn">GET INSTANT ACCESS FOR ONLY $27 →</a></div></section>
+
+<section class="band c"><div class="wrap"><span class="tag">10 · Everything you’re getting</span>
+ <h2>Here’s Everything You’re Getting For Only $27</h2>
+ <div class="row3" style="text-align:left;margin-top:20px">
+  <div class="card" style="border-width:1px"><div class="img" style="height:150px"><span>Mockup</span></div><p><b>Find Your Superpower Masterclass</b></p><p class="mid sm">5 steps, 15 short video lessons. Watch on computer or the Kajabi app.</p><b class="sm">INCLUDED</b></div>
+  <div class="card" style="border-width:1px"><div class="img" style="height:150px"><span>Mockup</span></div><p><b>Find Your Superpower Workbook</b></p><p class="mid sm">Printable PDF. One page after each lesson, so you finish with your answer on paper.</p><b class="sm">INCLUDED</b></div>
+  <div class="card" style="border-width:1px"><div class="img" style="height:150px"><span>Mockup</span></div><p><b>Your One-Line Offer + 5-Person Test Plan</b></p><p class="mid sm">You walk away with your one thing, who it’s for, how to say it, and a plan to test it.</p><b class="sm">INCLUDED</b></div>
+ </div>
+ <div class="note" style="max-width:700px;margin:20px auto 0">Note: no “$ value” per item and no crossed-out price, per the client’s messaging rules. Add only if the client approves.</div>
+ <a class="btn">DOWNLOAD FIND YOUR SUPERPOWER NOW – $27 →<small>One payment · delivered instantly</small></a></div></section>
+
+<section class="band light"><div class="wrap"><div class="c"><span class="tag">11 · Who it’s for / not for</span><h2>Is This For You?</h2></div>
+ <div class="row2" style="margin-top:16px">
+  <div class="card" style="border-width:1px"><b>This is for you if…</b><ul class="ck"><li>You sell, or sold, on a marketplace</li><li>You want to own, not rent</li><li>You’ve invested real money before</li><li>You’re ready for simple, not easy</li><li>You want to build on what you know</li></ul></div>
+  <div class="card" style="border-width:1px"><b>Not for you if…</b><ul class="ck x"><li>You want passive income</li><li>You want a new product on a new platform</li><li>You want to get rich quick</li><li>You won’t talk to real people</li></ul></div>
+ </div></div></section>
+
+<section class="band c"><div class="wrap"><span class="tag">12 · Guarantee</span><div class="seal">GUARANTEE<br>SEAL</div>
+ <h2>Your Purchase Is Backed By Karl’s Guarantee</h2>
+ <p class="mid" style="font-style:italic">[NEED FROM CLIENT: confirm refund / guarantee terms before this goes live.]</p></div></section>
+
+<section class="band light c"><div class="wrap"><span class="tag">13 · Testimonial wall (screenshots)</span><h2>What Are Others Saying?</h2>
+ <div class="row3" style="text-align:left;margin-top:20px"><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>Made a sale in his third week. That one sale paid back his whole investment.</i><b>Ted – coaching client</b><div class="stars">★★★★★</div></div><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>Sold a new offer to a client he already had: $6,500 up front plus $1,000 a month for 6 months.</i><b>Trevor – coaching client</b><div class="stars">★★★★★</div></div><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>Coaches women through life after divorce. First client at $1,000 a month for 6 months.</i><b>Yolanda – coaching client</b><div class="stars">★★★★★</div></div></div>
+ <div class="row3" style="text-align:left;margin-top:24px"><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>[NEED FROM CLIENT: screenshot]</i><b>Name – result</b><div class="stars">★★★★★</div></div><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>[NEED FROM CLIENT: screenshot]</i><b>Name – result</b><div class="stars">★★★★★</div></div><div class="t"><div class="q">“</div><div class="img" style="height:110px"><span class="xs">Screenshot: DM / review / comment</span></div><i>[NEED FROM CLIENT: screenshot]</i><b>Name – result</b><div class="stars">★★★★★</div></div></div></div></section>
+
+<section class="band"><div class="wrap"><div class="c"><span class="tag">14 · FAQ (2 columns)</span><h2>Frequently Asked Questions</h2><p class="mid">Need help? [support email – NEED FROM CLIENT]</p></div>
+ <div class="faq">
+  <div><b>Q: I already lost money on inventory. Why spend more?</b><span class="mid sm">Answer from the content draft (Section 11).</span></div>
+  <div><b>Q: Do I have to be on camera?</b><span class="mid sm">Answer from the content draft (Section 11).</span></div>
+  <div><b>Q: I don’t think I have anything anyone would pay for.</b><span class="mid sm">Answer from the content draft (Section 11).</span></div>
+  <div><b>Q: Am I too old, or too late?</b><span class="mid sm">Answer from the content draft (Section 11).</span></div>
+  <div><b>Q: I have too many ideas. Will this help me pick?</b><span class="mid sm">Answer from the content draft (Section 11).</span></div>
+  <div><b>Q: How long does it take?</b><span class="mid sm">Answer from the content draft (Section 11).</span></div>
+  <div><b>Q: I’m still selling on Amazon. Do I have to quit?</b><span class="mid sm">Answer from the content draft (Section 11).</span></div>
+  <div><b>Q: How do I watch it?</b><span class="mid sm">Answer from the content draft (Section 11).</span></div>
+ </div></div></section>
+
+<section class="band dark c"><div class="wrap"><span class="tag">15 · Footer</span>
+ <p class="xs" style="color:#ccc">This site is not part of the Facebook website or Meta Platforms, Inc. Not affiliated with Amazon or Walmart. Results vary and depend on the work you put in.</p>
+ <div class="img" style="height:200px;max-width:420px;margin:20px auto 0;color:#333"><span>Bundle mockup</span></div>
+ <a class="btn">DOWNLOAD FIND YOUR SUPERPOWER NOW – $27 →</a>
+ <p class="xs" style="color:#ccc;margin-top:18px">© 2026 Karl Jacobi · Privacy Policy · Terms · Earnings Disclaimer · Contact</p></div></section>
+
+<div class="annot">▼ STICKY BOTTOM BAR – fixed to the bottom of the screen while scrolling ▼</div>
+<div class="sticky"><div class="img thumb" style="width:110px;height:64px;flex:0 0 110px"><span class="xs">Bundle</span></div>
+ <a class="btn"><span class="desk">DOWNLOAD FIND YOUR SUPERPOWER NOW →</span><span class="mob">GET ACCESS →</span></a>
+ <div><div style="font-size:28px;font-weight:700" class="desk">Only $27 Today</div><div style="font-size:20px;font-weight:700" class="mob">$27 Today</div><div class="sm mid sub">One payment. Delivered instantly.</div></div></div>
+</body></html>
