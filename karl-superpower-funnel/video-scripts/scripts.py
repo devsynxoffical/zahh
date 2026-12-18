@@ -116,47 +116,39 @@ def mins(n):
 def para(t):
     out=[]
     for line in t.split("\n"):
-        if line.startswith("[ON SCREEN:"): out.append(f'<p class="os">{html.escape(line[1:-1])}</p>')
+        if line.startswith("[ON SCREEN:"): out.append(f'<p class="os">{html.escape(line)}</p>')
         else: out.append(f"<p>{html.escape(line)}</p>")
     return "".join(out)
 
 def build_html():
     css = """
-@page{size:Letter;margin:0.7in 0.75in}
-body{font-family:Inter,Arial,sans-serif;color:#334155;font-size:11.5pt;line-height:1.55;margin:0}
-h1,h2,h3{font-family:Montserrat,Arial,sans-serif;color:#0A1020;margin:0}
-.cover{height:9.4in;display:flex;flex-direction:column;justify-content:center;page-break-after:always}
-.cover img{height:44px;width:auto;margin-bottom:40px;align-self:flex-start}
-.cover h1{font-size:34pt;line-height:1.1}
-.cover .k{color:#1E8E8E;font:800 11pt Montserrat,Arial;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
-.cover p{font-size:13pt;max-width:5.6in}
-.toc{margin-top:28px;border-top:3px solid #2AA7A7;padding-top:16px}
-.toc div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E5E7EB;font-size:11pt}
+@page{size:Letter}
+*{color:#000!important;background:none!important}
+body{font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.5;margin:0}
+h1,h2,h3{font-family:'Times New Roman',Times,serif;font-weight:bold;margin:0}
+h1{font-size:18pt;margin-bottom:4px}
 .vid{page-break-before:always}
-.vid-h{background:#0A1020;color:#fff;border-radius:10px;padding:22px 26px;margin-bottom:18px}
-.vid-h .k{color:#2AA7A7;font:800 10pt Montserrat,Arial;letter-spacing:.12em;text-transform:uppercase}
-.vid-h h2{color:#fff;font-size:22pt;margin:6px 0 4px}
-.vid-h p{color:#CBD5E1;margin:4px 0;font-size:10.5pt}
-.ver{margin-top:22px;page-break-inside:auto}
-.ver-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #2AA7A7;padding-bottom:6px;margin-bottom:6px}
-.ver-h h3{font-size:15pt}
-.ver-h span{font:700 9.5pt Inter,Arial;color:#1E8E8E;white-space:nowrap}
-.angle{font-style:italic;color:#64748B;margin:4px 0 12px;font-size:10.5pt}
-.blk{display:grid;grid-template-columns:1.25in 1fr;gap:14px;padding:9px 0;border-bottom:1px solid #EEF0F3;page-break-inside:avoid}
-.blk b{font:800 8.5pt Montserrat,Arial;letter-spacing:.08em;color:#1E8E8E;padding-top:3px}
+.vid:first-of-type{page-break-before:auto}
+.vid-h{border-bottom:1px solid #000;padding-bottom:8px;margin-bottom:14px}
+.vid-h .k{font-size:11pt;text-transform:uppercase}
+.vid-h h2{font-size:18pt;margin:2px 0 6px}
+.vid-h p{margin:2px 0}
+.ver{margin-top:22px}
+.ver-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #000;padding-bottom:3px;margin-bottom:4px}
+.ver-h h3{font-size:14pt}
+.ver-h span{font-size:11pt}
+.angle{font-style:italic;margin:4px 0 10px}
+.blk{margin:0 0 10px;page-break-inside:avoid}
+.blk b{display:block;font-size:11pt;text-transform:uppercase}
 .blk p{margin:0 0 6px}
-.os{background:#F6F1E6;border-left:3px solid #2AA7A7;padding:4px 10px;font-size:9.5pt;color:#334155;font-style:italic}
+.os{font-style:italic}
 .page-break{page-break-before:always}
-.tips li{margin-bottom:8px}
-.note{background:#F5F5F5;border-radius:8px;padding:12px 16px;font-size:10pt;margin-top:18px}
+.tips li{margin-bottom:6px}
+.note{margin-top:16px}
 """
-    logo = os.path.join(HERE, "..", "assets", "logo-horizontal-blue.png")
-    toc = "".join(f'<div><span><b>{v["id"]}</b> · {html.escape(v["title"])}</span><span>3 versions</span></div>' for v in VIDEOS)
     h = [f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Video Scripts – Find Your Superpower</title><style>{css}</style></head><body>']
-    h.append(f'''<div class="cover"><img src="file://{os.path.abspath(logo)}" alt="">
-<div class="k">Find Your Superpower Funnel</div><h1>Video Scripts</h1>
-<p>Three videos for Karl to record: OTO 1, OTO 2 and the booking page. Each video has three versions to choose from: a story version, a direct version, and a short version.</p>
-<div class="toc">{toc}<div><span><b>Recording tips</b></span><span>last page</span></div></div></div>''')
+
+    h.append('<h1>Video Scripts: Find Your Superpower</h1>')
     for v in VIDEOS:
         h.append(f'<div class="vid"><div class="vid-h"><div class="k">{v["id"]} video</div><h2>{html.escape(v["title"])}</h2><p><b>Offer:</b> {html.escape(v["price"])}</p><p><b>Where it plays:</b> {html.escape(v["where"])}</p><p><b>Goal:</b> {html.escape(v["goal"])}</p></div>')
         for i, ver in enumerate(v["versions"]):
