@@ -13,7 +13,8 @@ window.KJ_PAGE = {
   OTO2_PRICE: "$397",
   VIDEO_EMBED_URL: "",       // Karl's OTO 2 video
   SUPPORT_EMAIL: "",
-  IMAGES: { workshop: "", shotTed: "", shotTrevor: "", shotYolanda: "" }
+  // IMAGES: upload each picture to GHL Media, then paste its URL. Files are in the "assets" folder.
+  IMAGES: { logo: "../assets/logo-horizontal-blue.png", workshop: "../assets/karl-speaking-room.jpg", shotTed: "../assets/shot-ted-week3.png", shotTrevor: "../assets/shot-trevor.png", shotYolanda: "../assets/shot-yolanda.png" }
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,15 +23,15 @@ window.KJ_PAGE = {
 <style>
 #kj{
   /* ---- COLOURS & FONTS (edit here) ---- */
-  --kj-accent:#FFC83D;      /* buttons, highlights */
-  --kj-accent-dark:#F2B01E; /* button hover */
-  --kj-ink:#0E1525;         /* headings, dark sections */
-  --kj-text:#283244;        /* body text */
-  --kj-muted:#667085;       /* small text */
-  --kj-soft:#F7F5F0;        /* light section background */
+  --kj-accent:#2AA7A7;      /* buttons, highlights */
+  --kj-accent-dark:#1E8E8E; /* button hover */
+  --kj-ink:#0A1020;         /* headings, dark sections */
+  --kj-text:#334155;        /* body text */
+  --kj-muted:#64748B;       /* small text */
+  --kj-soft:#F6F1E6;        /* light section background */
   --kj-line:#E6E3DC;        /* borders */
-  --kj-check:#12A150;       /* check marks */
-  --kj-cross:#D64545;       /* x marks */
+  --kj-check:#1E8E8E;       /* check marks */
+  --kj-cross:#64748B;       /* x marks */
   --kj-head:'Montserrat',Arial,sans-serif;
   --kj-body:'Inter',Arial,sans-serif;
   font-family:var(--kj-body);color:var(--kj-text);font-size:18px;line-height:1.6;background:#fff;
@@ -55,7 +56,7 @@ window.KJ_PAGE = {
 #kj .kj-lead{font-size:20px;color:var(--kj-muted)}
 #kj .kj-sub{font-size:19px;color:var(--kj-muted);margin-top:12px}
 #kj .kj-small{font-size:14px;color:var(--kj-muted)}
-#kj .kj-hl{background:linear-gradient(transparent 58%,rgba(255,200,61,.55) 58%)}
+#kj .kj-hl{background:linear-gradient(transparent 58%,rgba(42,167,167,.55) 58%)}
 
 /* buttons */
 #kj .kj-btn{display:inline-block;background:var(--kj-accent);color:#111;
@@ -82,7 +83,7 @@ window.KJ_PAGE = {
 
 /* bundle mockup (used when no bundle image is set) */
 #kj .kj-mock{position:relative;height:200px;margin:0 auto;max-width:330px}
-#kj .kj-mock .kj-lap{position:absolute;left:4%;top:8px;width:74%;height:132px;background:var(--kj-ink);border-radius:8px 8px 0 0;border:6px solid #1F2A3F;
+#kj .kj-mock .kj-lap{position:absolute;left:4%;top:8px;width:74%;height:132px;background:var(--kj-ink);border-radius:8px 8px 0 0;border:6px solid #07090F;
   display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
 #kj .kj-mock .kj-lap b{font:900 15px/1.1 var(--kj-head);letter-spacing:.02em}
 #kj .kj-mock .kj-lap i{font:normal 600 9px/1 var(--kj-body);color:var(--kj-accent);letter-spacing:.2em;margin-top:6px}
@@ -110,7 +111,7 @@ window.KJ_PAGE = {
 #kj .kj-video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--kj-ink);margin:28px 0;box-shadow:0 18px 40px rgba(14,21,37,.18)}
 #kj .kj-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #kj .kj-video .kj-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font-weight:600}
-#kj .kj-video .kj-play span{width:84px;height:84px;border-radius:50%;background:var(--kj-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,200,61,.25)}
+#kj .kj-video .kj-play span{width:84px;height:84px;border-radius:50%;background:var(--kj-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(42,167,167,.25)}
 #kj .kj-video .kj-play span::after{content:"";border-left:24px solid #111;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
 #kj .kj-discover{background:var(--kj-soft);border-radius:14px;padding:28px}
 #kj .kj-discover h3{margin-bottom:16px;font-size:20px}
@@ -127,7 +128,7 @@ window.KJ_PAGE = {
 #kj .kj-card .kj-btn{font-size:17px;padding:18px 16px}
 #kj .kj-card .kj-secure{text-align:center;font-size:12.5px;color:var(--kj-muted);margin-top:14px;line-height:1.5}
 #kj .kj-card .kj-trust{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--kj-text);margin-top:10px;font-weight:600}
-#kj .kj-stars{color:#F5A524;letter-spacing:2px;font-size:15px}
+#kj .kj-stars{color:#1E8E8E;letter-spacing:2px;font-size:15px}
 #kj .kj-mobcard{display:none;margin:32px 0 0}
 
 /* benefit icons */
@@ -143,7 +144,7 @@ window.KJ_PAGE = {
 #kj .kj-quote p{font-size:16px;font-style:italic;color:var(--kj-text);margin-bottom:12px}
 #kj .kj-quote .kj-who{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--kj-ink)}
 #kj .kj-quote .kj-who span{font-weight:500;color:var(--kj-muted)}
-#kj .kj-quote .kj-who .kj-stars{color:#F5A524;font-weight:400}
+#kj .kj-quote .kj-who .kj-stars{color:#1E8E8E;font-weight:400}
 #kj .kj-inline-quote{margin-top:28px}
 #kj .kj-q3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 #kj .kj-q2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -179,7 +180,7 @@ window.KJ_PAGE = {
 #kj .kj-story .kj-story-img .kj-ph,#kj .kj-story .kj-story-img img{height:100%}
 #kj .kj-facts{list-style:none;display:grid;gap:10px;margin:18px 0}
 #kj .kj-facts li{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600;color:var(--kj-ink)}
-#kj .kj-facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kj-accent);box-shadow:0 0 0 4px rgba(255,200,61,.3);flex:0 0 8px}
+#kj .kj-facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kj-accent);box-shadow:0 0 0 4px rgba(42,167,167,.3);flex:0 0 8px}
 #kj .kj-sign{font:italic 600 30px Georgia,serif;color:var(--kj-ink);margin-top:8px}
 
 /* steps */
@@ -365,7 +366,7 @@ window.KJ_PAGE = {
 #kj .kj-sum span:last-child{font-weight:700;color:var(--kj-ink);white-space:nowrap}
 #kj .kj-nolink{display:block;text-align:center;margin-top:16px;font-size:14px;color:var(--kj-muted);text-decoration:underline!important}
 #kj .kj-alert{background:var(--kj-accent);color:var(--kj-ink);text-align:center;padding:14px 20px;font:800 16px var(--kj-head);letter-spacing:.02em}
-#kj .kj-done{display:flex;gap:16px;align-items:center;background:#EAF7EF;border:1px solid #B6E3C6;border-radius:14px;padding:18px 20px;margin-bottom:28px}
+#kj .kj-done{display:flex;gap:16px;align-items:center;background:#F6F1E6;border:1px solid #2AA7A7;border-radius:14px;padding:18px 20px;margin-bottom:28px}
 #kj .kj-done i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--kj-check);color:#fff;font-style:normal;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
 #kj .kj-done p{margin:0;font-size:16px;color:var(--kj-ink)}
 #kj .kj-card h3{font-size:20px;text-align:center;margin:14px 0 6px}
@@ -389,37 +390,59 @@ window.KJ_PAGE = {
 #kj .kj-two-btn{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 #kj .kj-ghost{display:inline-block;border:2px solid var(--kj-ink);border-radius:10px;padding:13px 18px;font:700 14px var(--kj-body);color:var(--kj-ink)}
 @media (max-width:760px){#kj .kj-cal-b{grid-template-columns:1fr}}
+
+#kj .kj-group{font:800 13px var(--kj-head);letter-spacing:.08em;text-transform:uppercase;color:var(--kj-ink);margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--kj-accent)}
+#kj .kj-get.kj-g2{grid-template-columns:1fr 1fr}
+#kj .kj-get-body p+p{margin-top:10px}
+#kj .kj-sched{background:var(--kj-soft);border-radius:14px;padding:22px 24px}
+#kj .kj-sched div{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--kj-line);font-size:16px}
+#kj .kj-sched div:last-child{border-bottom:0}
+#kj .kj-sched b{flex:0 0 150px;color:var(--kj-ink)}
+#kj .kj-calhelp{text-align:center;margin-top:12px;font-size:15px} #kj .kj-calhelp a{color:var(--kj-ink);font-weight:700;text-decoration:underline!important}
+@media (max-width:760px){#kj .kj-get.kj-g2{grid-template-columns:1fr} #kj .kj-sched div{flex-direction:column;gap:2px} #kj .kj-sched b{flex:none}}
+
+#kj .kj-brand{background:#fff;text-align:center;padding:16px 20px;border-bottom:1px solid var(--kj-line)}
+#kj .kj-brand .kj-ph{display:none} #kj .kj-brand img{height:34px;width:auto;margin:0 auto;display:block}
+#kj .kj-shot img{width:100%;height:auto;object-fit:contain;background:#fff}
+#kj .kj-big-quotes .kj-quote{grid-template-columns:1fr;gap:14px;align-items:start}
+#kj .kj-big-quotes .kj-quote .kj-shot{max-width:620px;border:1px solid var(--kj-line);border-radius:10px;overflow:hidden}
 </style>
 
 <div id="kj">
 
+<div class="kj-brand" data-img="logo" data-label="Karl Jacobi logo"></div>
 <div class="kj-alert">✓ Your order is complete. One more offer, then you’re on your way.</div>
 <div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Checkout</span><b></b><span class="done"><i>✓</i>Offer 1</span><b></b><span class="now"><i>3</i>Offer 2</span><b></b><span class=""><i>4</i>Access</span><b></b><span class=""><i>5</i>Book your call</span></div></div>
 <div class="kj-wrap kj-chunk kj-first">
 <div class="kj-main">
   <section class="kj-hero">
     <span class="kj-eyebrow">Offer 2 of 2 · Built and Wired: Live Workshop</span>
-    <h1 style="font-size:40px">Get Your Offer <span class="kj-hl">Built And Wired</span>, Live, With Karl</h1>
-    <p class="kj-lead">Built and Wired is a live workshop with Karl. [NEED FROM CLIENT: from the funnel doc]</p>
+    <h1 style="font-size:40px">Learn How You’re <span class="kj-hl">Built And Wired</span>, And Build A Business That Runs On Your Strengths</h1>
+    <p class="kj-lead">Most people build a business that fights how they’re made. It’s like swimming upstream all day. You work hard, you get tired, and you barely move. This workshop shows you which way your current runs, so you can build with it instead of against it.</p>
     <div class="kj-video" id="kj-video"><div class="kj-play"><span></span>Watch: Karl explains Built and Wired</div></div>
-    <div class="kj-cta-row"><a class="kj-btn" data-link="YES_URL" href="#">Yes, save my seat in Built and Wired →<small><span data-val="OTO2_PRICE">$397</span> · [NEED FROM CLIENT: one payment? workshop date &amp; time]</small></a></div>
+    <div class="kj-cta-row"><a class="kj-btn" data-link="YES_URL" href="#">Yes, save my seat in Built and Wired →<small><span data-val="OTO2_PRICE">$397</span> · One payment</small></a></div>
     <a class="kj-nolink" data-link="NO_URL" href="#">No thanks</a>
   </section>
-  <section><span class="kj-eyebrow">What you get</span><h2>Here’s What’s Inside</h2><div class="kj-get" style="grid-template-columns:1fr"><div class="kj-get-item"><div class="kj-get-top"><span>1</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Live workshop with Karl</h3><p>[NEED FROM CLIENT: date, time, length, where it happens]</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>2</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>[What gets built]</h3><p>[NEED FROM CLIENT: from the funnel doc]</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>3</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>[What gets wired]</h3><p>[NEED FROM CLIENT: from the funnel doc]</p></div></div></div></section>
+  <section><span class="kj-eyebrow">What you get</span><h2>Here’s What’s Inside</h2><div class="kj-get" style="grid-template-columns:1fr"><div class="kj-get-item"><div class="kj-get-top"><span>1</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Your DISC report</h3><p>This shows how you work with people: how you talk, decide, sell, and handle pressure. It explains why some tasks feel natural and others drain you.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>2</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Your Enneagram report</h3><p>This shows what drives you under the surface: what you want most, what you fear, and how you act under stress. It explains why you stall in the same spots.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>3</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>The Built and Wired AI Guide</h3><p>Reports are long, and most people read them once and forget them. This guide reads yours with you. Paste in both reports, and it walks you through them one question at a time, the way Karl does with his private clients. You come away knowing what your results mean for your business, not just what they say.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>4</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>The live workshop with Karl (up to 90 minutes)</h3><p>The first time Karl read his own results, it felt like meeting himself on paper. Things he’d always sensed about himself were right there in black and white. That confirmation changed how he made decisions. He could finally see which businesses fit him, which roles to own, which opportunities to chase, and what to stay away from.</p><p>That’s what this session is built to give you. Karl walks the room through what each style is built for: the kind of business that fits, the work to keep, the work to hand off, and the traps to avoid. Then he pulls up some buyers’ real results and coaches them live, so you can see it applied to real people. Every session is recorded, so you get the replay either way.</p></div></div></div><div class="kj-group">Bonus: The Builder’s Playbook · the tools Karl uses himself and teaches his private clients</div><div class="kj-get kj-g2" style=""><div class="kj-get-item"><div class="kj-get-top"><span>5</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>The Prime Your Day System</h3><p>The tool Karl has used for years to lock in on his day before the day gets a vote. Morning prime, evening review, and weekly, monthly and 90-day resets.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>6</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>The Inner Corner</h3><p>The six people every builder needs in their corner, with a map to find yours and spot the gaps.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>7</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>Build Your Corner and Your Network</h3><p>2 live recorded coaching calls. Karl teaching inside his paid coaching program: the six roles, the Rule of 33, and a simple system to stay in touch with the people who matter.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>8</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>The 2027 Business Game Plan with AI</h3><p>Worksheets and an AI guide that turn your strengths into a plan for the year.</p></div></div></div></section>
+  <section><span class="kj-eyebrow">How it works</span><h2>When And How It Happens</h2>
+  <div class="kj-sched"><div><b>Live sessions</b><span>One live session a week, alternating Tuesday 11 AM ET and Thursday 4 PM ET.</span></div>
+  <div><b>Length</b><span>Up to 90 minutes.</span></div>
+  <div><b>Replays</b><span>Every session is recorded, and you get the replays.</span></div>
+  <div><b>Before your session</b><span>Take both assessments and email your two reports to Karl.</span></div></div></section>
   <section><span class="kj-eyebrow">Is it for you?</span><h2>This Is A Fit If…</h2>
-    <div class="kj-fit" style="margin-top:8px"><div class="kj-yes"><h3>It’s for you if</h3><ul class="kj-list"><li>You want your offer set up, not just planned</li><li>You learn best working live, step by step</li><li>You can make the live session [NEED FROM CLIENT: or a recording?]</li></ul></div><div class="kj-no"><h3>It’s not for you if</h3><ul class="kj-list kj-x"><li>You want passive income</li><li>You won’t talk to real people</li><li>You’d rather go at it alone (that’s fine, your masterclass is ready)</li></ul></div></div></section>
-  <section><span class="kj-eyebrow">From my coaching clients</span><h2>What Coaching Clients Have Done</h2><div class="kj-big-quotes"><div class="kj-quote" data-quote="ted"></div><div class="kj-quote" data-quote="trevor"></div><div class="kj-quote" data-quote="yolanda"></div></div><p class="kj-small" style="margin-top:14px">Results vary and depend on the work you put in. These are individual experiences, not typical results.</p></section>
-  <section><div class="kj-band-box"><h2>Get It Built And Wired, Live</h2><p><span data-val="OTO2_PRICE">$397</span> · [NEED FROM CLIENT: one payment? workshop date &amp; time]</p>
+    <div class="kj-fit" style="margin-top:8px"><div class="kj-yes"><h3>It’s for you if</h3><ul class="kj-list"><li>You keep stalling in the same spots and want to know why</li><li>You want to know which work to keep and which to hand off</li><li>You want a business that fits how you’re made</li></ul></div><div class="kj-no"><h3>It’s not for you if</h3><ul class="kj-list kj-x"><li>You won’t take the two assessments</li><li>You want someone else to build your business for you</li><li>You’d rather go at it alone (that’s fine, your masterclass is ready)</li></ul></div></div></section>
+  <section><span class="kj-eyebrow">From Karl’s coaching clients</span><h2>What Coaching Clients Have Done</h2><div class="kj-big-quotes"><div class="kj-quote" data-quote="ted"></div><div class="kj-quote" data-quote="trevor"></div><div class="kj-quote" data-quote="yolanda"></div></div><p class="kj-small" style="margin-top:14px">Results vary and depend on the work you put in. These are individual experiences, not typical results.</p></section>
+  <section><div class="kj-band-box"><h2>Build With Your Current, Not Against It</h2><p>Your investment: <span data-val="OTO2_PRICE">$397</span> · One payment</p>
       <a class="kj-btn" data-link="YES_URL" href="#" style="margin-top:20px">Yes, save my seat in Built and Wired →</a><a class="kj-nolink" data-link="NO_URL" href="#" style="color:#C9D0DC">No thanks</a></div></section>
 </div>
 <aside class="kj-rail">
   <div class="kj-mini-box"><h4>Your masterclass is ready</h4><p class="kj-small" style="margin:0">Your login is on its way to your email. This page doesn’t change your order.</p></div>
   <div class="kj-stick"><div class="kj-card">
-    <div data-img="workshop" data-label="Built and Wired workshop image" style="height:170px"></div>
+    <div data-img="workshop" data-label="Karl teaching a live workshop" style="height:170px"></div>
     <h3>Built and Wired</h3><div class="kj-tbd">Live workshop with Karl</div>
-    <ul class="kj-list"><li>Live workshop with Karl</li><li>[NEED FROM CLIENT]</li><li>[NEED FROM CLIENT]</li></ul>
+    <ul class="kj-list"><li>Your DISC report</li><li>Your Enneagram report</li><li>The Built and Wired AI Guide</li><li>Live workshop with Karl (up to 90 min)</li><li>Bonus: The Builder’s Playbook</li></ul>
     <div class="kj-price" style="font-size:36px"><span data-val="OTO2_PRICE">$397</span></div>
-    <div class="kj-once">[NEED FROM CLIENT: one payment? workshop date &amp; time]</div>
+    <div class="kj-once">One payment</div>
     <a class="kj-btn kj-block" data-link="YES_URL" href="#">Yes, add it →</a>
     <a class="kj-nolink" data-link="NO_URL" href="#">No thanks</a>
   </div></div>
@@ -434,9 +457,9 @@ window.KJ_PAGE = {
 (function(){
   var S=window.KJ_PAGE||{},IMG=S.IMAGES||{},root=document.getElementById('kj');if(!root)return;
   var QUOTES={
-    ted:{q:"Made a sale in his third week. One social post turned into a booked call, and the call turned into a sale. That one sale paid back his whole investment in the program.",n:"Ted",r:"coaching client",img:"shotTed"},
-    trevor:{q:"Built a new offer and sold it to a client he already had: $6,500 up front, plus a $1,000-a-month retainer for 6 months.",n:"Trevor",r:"coaching client",img:"shotTrevor"},
-    yolanda:{q:"Didn’t think she had anything to offer. Then she saw it: she could coach women through life after divorce. First client at $1,000 a month for 6 months.",n:"Yolanda",r:"coaching client",img:"shotYolanda"}};
+    ted:{q:"Week 3 for me. I got a sale, it came from a social media post, then booked a call.",n:"Ted Harton",r:"weekly check-in",img:"shotTed"},
+    trevor:{q:"I just signed my existing client to an AI visibility program for his law business. It was a nice startup fee and his retainer went up 200%.",n:"Trevor",r:"Wins & Receipts post",img:"shotTrevor"},
+    yolanda:{q:"Long story short, I landed my first client! $1,000 a month for my post divorce coaching. All I can say is wow, and thank you!!",n:"Yolanda",r:"text to Karl",img:"shotYolanda"}};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function ph(k,l){return IMG[k]?'<img class="kj-img" src="'+esc(IMG[k])+'" alt="'+esc(l)+'">':'<div class="kj-ph">'+esc(l)+'</div>';}
   function bundle(){return IMG.bundle?'<img src="'+esc(IMG.bundle)+'" alt="" style="margin:0 auto;max-height:240px">':'<div class="kj-mock"><div class="kj-lap"><b>FIND YOUR<br>SUPERPOWER</b><i>MASTERCLASS</i></div><div class="kj-base"></div><div class="kj-book"><div><b>FIND YOUR SUPERPOWER</b><span></span></div><em>WORKBOOK</em></div></div>';}

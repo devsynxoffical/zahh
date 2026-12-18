@@ -12,7 +12,8 @@ window.KJ_PAGE = {
   OTO1_PRICE: "$197",
   VIDEO_EMBED_URL: "",       // Karl's OTO 1 video
   SUPPORT_EMAIL: "",
-  IMAGES: { kit: "", shotTed: "", shotTrevor: "", shotYolanda: "" }
+  // IMAGES: upload each picture to GHL Media, then paste its URL. Files are in the "assets" folder.
+  IMAGES: { logo: "", kit: "", shotTed: "", shotTrevor: "", shotYolanda: "" }
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,15 +22,15 @@ window.KJ_PAGE = {
 <style>
 #kj{
   /* ---- COLOURS & FONTS (edit here) ---- */
-  --kj-accent:#FFC83D;      /* buttons, highlights */
-  --kj-accent-dark:#F2B01E; /* button hover */
-  --kj-ink:#0E1525;         /* headings, dark sections */
-  --kj-text:#283244;        /* body text */
-  --kj-muted:#667085;       /* small text */
-  --kj-soft:#F7F5F0;        /* light section background */
+  --kj-accent:#2AA7A7;      /* buttons, highlights */
+  --kj-accent-dark:#1E8E8E; /* button hover */
+  --kj-ink:#0A1020;         /* headings, dark sections */
+  --kj-text:#334155;        /* body text */
+  --kj-muted:#64748B;       /* small text */
+  --kj-soft:#F6F1E6;        /* light section background */
   --kj-line:#E6E3DC;        /* borders */
-  --kj-check:#12A150;       /* check marks */
-  --kj-cross:#D64545;       /* x marks */
+  --kj-check:#1E8E8E;       /* check marks */
+  --kj-cross:#64748B;       /* x marks */
   --kj-head:'Montserrat',Arial,sans-serif;
   --kj-body:'Inter',Arial,sans-serif;
   font-family:var(--kj-body);color:var(--kj-text);font-size:18px;line-height:1.6;background:#fff;
@@ -54,7 +55,7 @@ window.KJ_PAGE = {
 #kj .kj-lead{font-size:20px;color:var(--kj-muted)}
 #kj .kj-sub{font-size:19px;color:var(--kj-muted);margin-top:12px}
 #kj .kj-small{font-size:14px;color:var(--kj-muted)}
-#kj .kj-hl{background:linear-gradient(transparent 58%,rgba(255,200,61,.55) 58%)}
+#kj .kj-hl{background:linear-gradient(transparent 58%,rgba(42,167,167,.55) 58%)}
 
 /* buttons */
 #kj .kj-btn{display:inline-block;background:var(--kj-accent);color:#111;
@@ -81,7 +82,7 @@ window.KJ_PAGE = {
 
 /* bundle mockup (used when no bundle image is set) */
 #kj .kj-mock{position:relative;height:200px;margin:0 auto;max-width:330px}
-#kj .kj-mock .kj-lap{position:absolute;left:4%;top:8px;width:74%;height:132px;background:var(--kj-ink);border-radius:8px 8px 0 0;border:6px solid #1F2A3F;
+#kj .kj-mock .kj-lap{position:absolute;left:4%;top:8px;width:74%;height:132px;background:var(--kj-ink);border-radius:8px 8px 0 0;border:6px solid #07090F;
   display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
 #kj .kj-mock .kj-lap b{font:900 15px/1.1 var(--kj-head);letter-spacing:.02em}
 #kj .kj-mock .kj-lap i{font:normal 600 9px/1 var(--kj-body);color:var(--kj-accent);letter-spacing:.2em;margin-top:6px}
@@ -109,7 +110,7 @@ window.KJ_PAGE = {
 #kj .kj-video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--kj-ink);margin:28px 0;box-shadow:0 18px 40px rgba(14,21,37,.18)}
 #kj .kj-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #kj .kj-video .kj-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font-weight:600}
-#kj .kj-video .kj-play span{width:84px;height:84px;border-radius:50%;background:var(--kj-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,200,61,.25)}
+#kj .kj-video .kj-play span{width:84px;height:84px;border-radius:50%;background:var(--kj-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(42,167,167,.25)}
 #kj .kj-video .kj-play span::after{content:"";border-left:24px solid #111;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
 #kj .kj-discover{background:var(--kj-soft);border-radius:14px;padding:28px}
 #kj .kj-discover h3{margin-bottom:16px;font-size:20px}
@@ -126,7 +127,7 @@ window.KJ_PAGE = {
 #kj .kj-card .kj-btn{font-size:17px;padding:18px 16px}
 #kj .kj-card .kj-secure{text-align:center;font-size:12.5px;color:var(--kj-muted);margin-top:14px;line-height:1.5}
 #kj .kj-card .kj-trust{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--kj-text);margin-top:10px;font-weight:600}
-#kj .kj-stars{color:#F5A524;letter-spacing:2px;font-size:15px}
+#kj .kj-stars{color:#1E8E8E;letter-spacing:2px;font-size:15px}
 #kj .kj-mobcard{display:none;margin:32px 0 0}
 
 /* benefit icons */
@@ -142,7 +143,7 @@ window.KJ_PAGE = {
 #kj .kj-quote p{font-size:16px;font-style:italic;color:var(--kj-text);margin-bottom:12px}
 #kj .kj-quote .kj-who{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--kj-ink)}
 #kj .kj-quote .kj-who span{font-weight:500;color:var(--kj-muted)}
-#kj .kj-quote .kj-who .kj-stars{color:#F5A524;font-weight:400}
+#kj .kj-quote .kj-who .kj-stars{color:#1E8E8E;font-weight:400}
 #kj .kj-inline-quote{margin-top:28px}
 #kj .kj-q3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 #kj .kj-q2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -178,7 +179,7 @@ window.KJ_PAGE = {
 #kj .kj-story .kj-story-img .kj-ph,#kj .kj-story .kj-story-img img{height:100%}
 #kj .kj-facts{list-style:none;display:grid;gap:10px;margin:18px 0}
 #kj .kj-facts li{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600;color:var(--kj-ink)}
-#kj .kj-facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kj-accent);box-shadow:0 0 0 4px rgba(255,200,61,.3);flex:0 0 8px}
+#kj .kj-facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kj-accent);box-shadow:0 0 0 4px rgba(42,167,167,.3);flex:0 0 8px}
 #kj .kj-sign{font:italic 600 30px Georgia,serif;color:var(--kj-ink);margin-top:8px}
 
 /* steps */
@@ -364,7 +365,7 @@ window.KJ_PAGE = {
 #kj .kj-sum span:last-child{font-weight:700;color:var(--kj-ink);white-space:nowrap}
 #kj .kj-nolink{display:block;text-align:center;margin-top:16px;font-size:14px;color:var(--kj-muted);text-decoration:underline!important}
 #kj .kj-alert{background:var(--kj-accent);color:var(--kj-ink);text-align:center;padding:14px 20px;font:800 16px var(--kj-head);letter-spacing:.02em}
-#kj .kj-done{display:flex;gap:16px;align-items:center;background:#EAF7EF;border:1px solid #B6E3C6;border-radius:14px;padding:18px 20px;margin-bottom:28px}
+#kj .kj-done{display:flex;gap:16px;align-items:center;background:#F6F1E6;border:1px solid #2AA7A7;border-radius:14px;padding:18px 20px;margin-bottom:28px}
 #kj .kj-done i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--kj-check);color:#fff;font-style:normal;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
 #kj .kj-done p{margin:0;font-size:16px;color:var(--kj-ink)}
 #kj .kj-card h3{font-size:20px;text-align:center;margin:14px 0 6px}
@@ -388,10 +389,27 @@ window.KJ_PAGE = {
 #kj .kj-two-btn{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 #kj .kj-ghost{display:inline-block;border:2px solid var(--kj-ink);border-radius:10px;padding:13px 18px;font:700 14px var(--kj-body);color:var(--kj-ink)}
 @media (max-width:760px){#kj .kj-cal-b{grid-template-columns:1fr}}
+
+#kj .kj-group{font:800 13px var(--kj-head);letter-spacing:.08em;text-transform:uppercase;color:var(--kj-ink);margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--kj-accent)}
+#kj .kj-get.kj-g2{grid-template-columns:1fr 1fr}
+#kj .kj-get-body p+p{margin-top:10px}
+#kj .kj-sched{background:var(--kj-soft);border-radius:14px;padding:22px 24px}
+#kj .kj-sched div{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--kj-line);font-size:16px}
+#kj .kj-sched div:last-child{border-bottom:0}
+#kj .kj-sched b{flex:0 0 150px;color:var(--kj-ink)}
+#kj .kj-calhelp{text-align:center;margin-top:12px;font-size:15px} #kj .kj-calhelp a{color:var(--kj-ink);font-weight:700;text-decoration:underline!important}
+@media (max-width:760px){#kj .kj-get.kj-g2{grid-template-columns:1fr} #kj .kj-sched div{flex-direction:column;gap:2px} #kj .kj-sched b{flex:none}}
+
+#kj .kj-brand{background:#fff;text-align:center;padding:16px 20px;border-bottom:1px solid var(--kj-line)}
+#kj .kj-brand .kj-ph{display:none} #kj .kj-brand img{height:34px;width:auto;margin:0 auto;display:block}
+#kj .kj-shot img{width:100%;height:auto;object-fit:contain;background:#fff}
+#kj .kj-big-quotes .kj-quote{grid-template-columns:1fr;gap:14px;align-items:start}
+#kj .kj-big-quotes .kj-quote .kj-shot{max-width:620px;border:1px solid var(--kj-line);border-radius:10px;overflow:hidden}
 </style>
 
 <div id="kj">
 
+<div class="kj-brand" data-img="logo" data-label="Karl Jacobi logo"></div>
 <div class="kj-alert">✓ Your order is complete. Before you go to your lessons, read this one page.</div>
 <div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Checkout</span><b></b><span class="now"><i>2</i>Offer 1</span><b></b><span class=""><i>3</i>Offer 2</span><b></b><span class=""><i>4</i>Access</span><b></b><span class=""><i>5</i>Book your call</span></div></div>
 <div class="kj-wrap kj-chunk kj-first">
@@ -399,26 +417,27 @@ window.KJ_PAGE = {
   <section class="kj-hero">
     <span class="kj-eyebrow">Offer 1 of 2 · First Offer &amp; Launch Kit</span>
     <h1 style="font-size:40px">You’re About To Find Your Superpower. <span class="kj-hl">Now Turn It Into Your First Offer</span> And Launch It.</h1>
-    <p class="kj-lead">The masterclass helps you find your one thing. The First Offer &amp; Launch Kit helps you turn it into an offer people can say yes to, and get it out into the world. [NEED FROM CLIENT: from the funnel doc]</p>
+    <p class="kj-lead">Take the idea you find in the masterclass and turn it into one offer. Then launch it to the people who already know and trust you. This kit shows you what to sell, what to charge, and who to ask.</p>
     <div class="kj-video" id="kj-video"><div class="kj-play"><span></span>Watch: Karl explains the First Offer &amp; Launch Kit</div></div>
-    <div class="kj-cta-row"><a class="kj-btn" data-link="YES_URL" href="#">Yes, add the First Offer &amp; Launch Kit →<small><span data-val="OTO1_PRICE">$197</span> · One payment · [NEED FROM CLIENT: confirm]</small></a></div>
+    <div class="kj-cta-row"><a class="kj-btn" data-link="YES_URL" href="#">Yes, add the First Offer &amp; Launch Kit →<small><span data-val="OTO1_PRICE">$197</span> · One payment</small></a></div>
     <a class="kj-nolink" data-link="NO_URL" href="#">No thanks, I’ll build my offer on my own</a>
   </section>
-  <section><span class="kj-eyebrow">What you get</span><h2>Here’s What’s Inside</h2><div class="kj-get" style="grid-template-columns:1fr"><div class="kj-get-item"><div class="kj-get-top"><span>1</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>[Kit item 1]</h3><p>[NEED FROM CLIENT: from the funnel doc]</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>2</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>[Kit item 2]</h3><p>[NEED FROM CLIENT: from the funnel doc]</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>3</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>[Kit item 3]</h3><p>[NEED FROM CLIENT: from the funnel doc]</p></div></div></div></section>
+  <section><span class="kj-eyebrow">What you get</span><h2>Here’s What’s Inside</h2><div class="kj-group">Part 1: Build your offer</div><div class="kj-get kj-g2" style=""><div class="kj-get-item"><div class="kj-get-top"><span>1</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>4 short videos</h3><p>5 to 10 minutes each: who it’s for, the promise, the price and the name.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>2</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Package One Offer workbook</h3><p>Fill-in pages for each piece of your offer.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>3</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Irresistible Offer Builder</h3><p>An AI guide that walks you through your offer.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>4</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Irresistible Offer Quick Guide</h3><p>One page: the pizza example and the value equation.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>5</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Pricing cheat sheet</h3><p>What to charge for a first offer, and why not too low.</p></div></div></div><div class="kj-group">Part 2: Launch it</div><div class="kj-get kj-g2" style=""><div class="kj-get-item"><div class="kj-get-top"><span>6</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Your List of 50</h3><p>The people who already know and trust you.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>7</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Opener messages</h3><p>Word for word. No pitch.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>8</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Reply-to-call scripts</h3><p>How to move a reply to a short call.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>9</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>The Offer Conversation guide</h3><p>A simple call flow: ask, listen, offer.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>10</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Objection answers</h3><p>For “too expensive,” “let me think” and “I need to ask my spouse.”</p></div></div></div><div class="kj-group">Part 3: Stay on track</div><div class="kj-get kj-g2" style=""><div class="kj-get-item"><div class="kj-get-top"><span>11</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>14-Day First Offer Plan</h3><p>One small task a day, from idea to offer made.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>12</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Daily Metrics tracker</h3><p>Track your talks, offers and yeses.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>13</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Post grid plus 3 post templates</h3><p>Tell people what you do now.</p></div></div></div><div class="kj-group">Bonuses</div><div class="kj-get kj-g2" style=""><div class="kj-get-item"><div class="kj-get-top"><span>14</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>AI prompt pack</h3><p>15 to 20 prompts for your offer, your messages and your posts.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>15</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>Short video from Karl</h3><p>“Your first offer won’t be your last.”</p></div></div></div></section>
+  
   <section><span class="kj-eyebrow">Is it for you?</span><h2>This Is A Fit If…</h2>
-    <div class="kj-fit" style="margin-top:8px"><div class="kj-yes"><h3>It’s for you if</h3><ul class="kj-list"><li>You want to go from your one line to a real offer</li><li>You want a clear plan to launch it</li><li>You’ll do the work and talk to real people</li></ul></div><div class="kj-no"><h3>It’s not for you if</h3><ul class="kj-list kj-x"><li>You want passive income</li><li>You won’t talk to real people</li><li>You’d rather go at it alone (that’s fine, your masterclass is ready)</li></ul></div></div></section>
-  <section><span class="kj-eyebrow">From my coaching clients</span><h2>What Coaching Clients Have Done</h2><div class="kj-big-quotes"><div class="kj-quote" data-quote="ted"></div><div class="kj-quote" data-quote="trevor"></div><div class="kj-quote" data-quote="yolanda"></div></div><p class="kj-small" style="margin-top:14px">Results vary and depend on the work you put in. These are individual experiences, not typical results.</p></section>
-  <section><div class="kj-band-box"><h2>Turn Your Superpower Into Your First Offer</h2><p><span data-val="OTO1_PRICE">$197</span> · One payment · [NEED FROM CLIENT: confirm]</p>
+    <div class="kj-fit" style="margin-top:8px"><div class="kj-yes"><h3>It’s for you if</h3><ul class="kj-list"><li>You just found your superpower and want to know what to sell</li><li>You want to know what to charge for it</li><li>You want to know who to ask, and what to say</li></ul></div><div class="kj-no"><h3>It’s not for you if</h3><ul class="kj-list kj-x"><li>You want passive income</li><li>You won’t talk to real people</li><li>You’d rather go at it alone (that’s fine, your masterclass is ready)</li></ul></div></div></section>
+  <section><span class="kj-eyebrow">From Karl’s coaching clients</span><h2>What Coaching Clients Have Done</h2><div class="kj-big-quotes"><div class="kj-quote" data-quote="ted"></div><div class="kj-quote" data-quote="trevor"></div><div class="kj-quote" data-quote="yolanda"></div></div><p class="kj-small" style="margin-top:14px">Results vary and depend on the work you put in. These are individual experiences, not typical results.</p></section>
+  <section><div class="kj-band-box"><h2>Turn Your Superpower Into Your First Offer</h2><p>Build it, launch it, and stay on track for 14 days. <span data-val="OTO1_PRICE">$197</span> · One payment</p>
       <a class="kj-btn" data-link="YES_URL" href="#" style="margin-top:20px">Yes, add the First Offer &amp; Launch Kit →</a><a class="kj-nolink" data-link="NO_URL" href="#" style="color:#C9D0DC">No thanks, I’ll build my offer on my own</a></div></section>
 </div>
 <aside class="kj-rail">
   <div class="kj-mini-box"><h4>Your masterclass is ready</h4><p class="kj-small" style="margin:0">Your login is on its way to your email. This page doesn’t change your order.</p></div>
   <div class="kj-stick"><div class="kj-card">
-    <div data-img="kit" data-label="First Offer &amp; Launch Kit mockup" style="height:170px"></div>
-    <h3>First Offer &amp; Launch Kit</h3><div class="kj-tbd">From your one thing to your first offer</div>
-    <ul class="kj-list"><li>[Kit item 1]</li><li>[Kit item 2]</li><li>[Kit item 3]</li></ul>
+    <div data-img="kit" data-label="First Offer &amp; Launch Kit" style="height:170px"></div>
+    <h3>First Offer &amp; Launch Kit</h3><div class="kj-tbd">Build it · Launch it · Stay on track</div>
+    <ul class="kj-list"><li>Part 1: Build your offer</li><li>Part 2: Launch it</li><li>Part 3: Stay on track</li><li>Bonus: AI prompt pack</li><li>Bonus: short video from Karl</li></ul>
     <div class="kj-price" style="font-size:36px"><span data-val="OTO1_PRICE">$197</span></div>
-    <div class="kj-once">One payment · [NEED FROM CLIENT: confirm]</div>
+    <div class="kj-once">One payment</div>
     <a class="kj-btn kj-block" data-link="YES_URL" href="#">Yes, add it →</a>
     <a class="kj-nolink" data-link="NO_URL" href="#">No thanks</a>
   </div></div>
@@ -433,9 +452,9 @@ window.KJ_PAGE = {
 (function(){
   var S=window.KJ_PAGE||{},IMG=S.IMAGES||{},root=document.getElementById('kj');if(!root)return;
   var QUOTES={
-    ted:{q:"Made a sale in his third week. One social post turned into a booked call, and the call turned into a sale. That one sale paid back his whole investment in the program.",n:"Ted",r:"coaching client",img:"shotTed"},
-    trevor:{q:"Built a new offer and sold it to a client he already had: $6,500 up front, plus a $1,000-a-month retainer for 6 months.",n:"Trevor",r:"coaching client",img:"shotTrevor"},
-    yolanda:{q:"Didn’t think she had anything to offer. Then she saw it: she could coach women through life after divorce. First client at $1,000 a month for 6 months.",n:"Yolanda",r:"coaching client",img:"shotYolanda"}};
+    ted:{q:"Week 3 for me. I got a sale, it came from a social media post, then booked a call.",n:"Ted Harton",r:"weekly check-in",img:"shotTed"},
+    trevor:{q:"I just signed my existing client to an AI visibility program for his law business. It was a nice startup fee and his retainer went up 200%.",n:"Trevor",r:"Wins & Receipts post",img:"shotTrevor"},
+    yolanda:{q:"Long story short, I landed my first client! $1,000 a month for my post divorce coaching. All I can say is wow, and thank you!!",n:"Yolanda",r:"text to Karl",img:"shotYolanda"}};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function ph(k,l){return IMG[k]?'<img class="kj-img" src="'+esc(IMG[k])+'" alt="'+esc(l)+'">':'<div class="kj-ph">'+esc(l)+'</div>';}
   function bundle(){return IMG.bundle?'<img src="'+esc(IMG.bundle)+'" alt="" style="margin:0 auto;max-height:240px">':'<div class="kj-mock"><div class="kj-lap"><b>FIND YOUR<br>SUPERPOWER</b><i>MASTERCLASS</i></div><div class="kj-base"></div><div class="kj-book"><div><b>FIND YOUR SUPERPOWER</b><span></span></div><em>WORKBOOK</em></div></div>';}

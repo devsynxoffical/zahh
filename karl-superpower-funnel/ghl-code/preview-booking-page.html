@@ -9,10 +9,12 @@
 <script>
 window.KJ_PAGE = {
   VIDEO_EMBED_URL: "",       // Karl's booking-page video
+  BOOKING_LINK: "https://successwithkarl.net/book-now", // Karl's booking link (backup button under the calendar)
   CALENDAR_EMBED_URL: "",    // GHL calendar link (Calendars > Share > embed / permanent link). "" = placeholder
   CALL_LENGTH: "[30] minutes", // NEED FROM CLIENT
-  SUPPORT_EMAIL: "",
-  IMAGES: { karl: "", shotTed: "", shotTrevor: "", shotYolanda: "" }
+  SUPPORT_EMAIL: "karl@successwithkarl.com", // CONFIRM with Karl which email buyers should write to,
+  // IMAGES: upload each picture to GHL Media, then paste its URL. Files are in the "assets" folder.
+  IMAGES: { logo: "../assets/logo-horizontal-blue.png", karl: "../assets/karl-headshot.jpg", shotTed: "../assets/shot-ted-week3.png", shotTrevor: "../assets/shot-trevor.png", shotYolanda: "../assets/shot-yolanda.png" }
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,15 +23,15 @@ window.KJ_PAGE = {
 <style>
 #kj{
   /* ---- COLOURS & FONTS (edit here) ---- */
-  --kj-accent:#FFC83D;      /* buttons, highlights */
-  --kj-accent-dark:#F2B01E; /* button hover */
-  --kj-ink:#0E1525;         /* headings, dark sections */
-  --kj-text:#283244;        /* body text */
-  --kj-muted:#667085;       /* small text */
-  --kj-soft:#F7F5F0;        /* light section background */
+  --kj-accent:#2AA7A7;      /* buttons, highlights */
+  --kj-accent-dark:#1E8E8E; /* button hover */
+  --kj-ink:#0A1020;         /* headings, dark sections */
+  --kj-text:#334155;        /* body text */
+  --kj-muted:#64748B;       /* small text */
+  --kj-soft:#F6F1E6;        /* light section background */
   --kj-line:#E6E3DC;        /* borders */
-  --kj-check:#12A150;       /* check marks */
-  --kj-cross:#D64545;       /* x marks */
+  --kj-check:#1E8E8E;       /* check marks */
+  --kj-cross:#64748B;       /* x marks */
   --kj-head:'Montserrat',Arial,sans-serif;
   --kj-body:'Inter',Arial,sans-serif;
   font-family:var(--kj-body);color:var(--kj-text);font-size:18px;line-height:1.6;background:#fff;
@@ -54,7 +56,7 @@ window.KJ_PAGE = {
 #kj .kj-lead{font-size:20px;color:var(--kj-muted)}
 #kj .kj-sub{font-size:19px;color:var(--kj-muted);margin-top:12px}
 #kj .kj-small{font-size:14px;color:var(--kj-muted)}
-#kj .kj-hl{background:linear-gradient(transparent 58%,rgba(255,200,61,.55) 58%)}
+#kj .kj-hl{background:linear-gradient(transparent 58%,rgba(42,167,167,.55) 58%)}
 
 /* buttons */
 #kj .kj-btn{display:inline-block;background:var(--kj-accent);color:#111;
@@ -81,7 +83,7 @@ window.KJ_PAGE = {
 
 /* bundle mockup (used when no bundle image is set) */
 #kj .kj-mock{position:relative;height:200px;margin:0 auto;max-width:330px}
-#kj .kj-mock .kj-lap{position:absolute;left:4%;top:8px;width:74%;height:132px;background:var(--kj-ink);border-radius:8px 8px 0 0;border:6px solid #1F2A3F;
+#kj .kj-mock .kj-lap{position:absolute;left:4%;top:8px;width:74%;height:132px;background:var(--kj-ink);border-radius:8px 8px 0 0;border:6px solid #07090F;
   display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
 #kj .kj-mock .kj-lap b{font:900 15px/1.1 var(--kj-head);letter-spacing:.02em}
 #kj .kj-mock .kj-lap i{font:normal 600 9px/1 var(--kj-body);color:var(--kj-accent);letter-spacing:.2em;margin-top:6px}
@@ -109,7 +111,7 @@ window.KJ_PAGE = {
 #kj .kj-video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--kj-ink);margin:28px 0;box-shadow:0 18px 40px rgba(14,21,37,.18)}
 #kj .kj-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #kj .kj-video .kj-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font-weight:600}
-#kj .kj-video .kj-play span{width:84px;height:84px;border-radius:50%;background:var(--kj-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,200,61,.25)}
+#kj .kj-video .kj-play span{width:84px;height:84px;border-radius:50%;background:var(--kj-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(42,167,167,.25)}
 #kj .kj-video .kj-play span::after{content:"";border-left:24px solid #111;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
 #kj .kj-discover{background:var(--kj-soft);border-radius:14px;padding:28px}
 #kj .kj-discover h3{margin-bottom:16px;font-size:20px}
@@ -126,7 +128,7 @@ window.KJ_PAGE = {
 #kj .kj-card .kj-btn{font-size:17px;padding:18px 16px}
 #kj .kj-card .kj-secure{text-align:center;font-size:12.5px;color:var(--kj-muted);margin-top:14px;line-height:1.5}
 #kj .kj-card .kj-trust{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--kj-text);margin-top:10px;font-weight:600}
-#kj .kj-stars{color:#F5A524;letter-spacing:2px;font-size:15px}
+#kj .kj-stars{color:#1E8E8E;letter-spacing:2px;font-size:15px}
 #kj .kj-mobcard{display:none;margin:32px 0 0}
 
 /* benefit icons */
@@ -142,7 +144,7 @@ window.KJ_PAGE = {
 #kj .kj-quote p{font-size:16px;font-style:italic;color:var(--kj-text);margin-bottom:12px}
 #kj .kj-quote .kj-who{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--kj-ink)}
 #kj .kj-quote .kj-who span{font-weight:500;color:var(--kj-muted)}
-#kj .kj-quote .kj-who .kj-stars{color:#F5A524;font-weight:400}
+#kj .kj-quote .kj-who .kj-stars{color:#1E8E8E;font-weight:400}
 #kj .kj-inline-quote{margin-top:28px}
 #kj .kj-q3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 #kj .kj-q2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -178,7 +180,7 @@ window.KJ_PAGE = {
 #kj .kj-story .kj-story-img .kj-ph,#kj .kj-story .kj-story-img img{height:100%}
 #kj .kj-facts{list-style:none;display:grid;gap:10px;margin:18px 0}
 #kj .kj-facts li{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600;color:var(--kj-ink)}
-#kj .kj-facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kj-accent);box-shadow:0 0 0 4px rgba(255,200,61,.3);flex:0 0 8px}
+#kj .kj-facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kj-accent);box-shadow:0 0 0 4px rgba(42,167,167,.3);flex:0 0 8px}
 #kj .kj-sign{font:italic 600 30px Georgia,serif;color:var(--kj-ink);margin-top:8px}
 
 /* steps */
@@ -364,7 +366,7 @@ window.KJ_PAGE = {
 #kj .kj-sum span:last-child{font-weight:700;color:var(--kj-ink);white-space:nowrap}
 #kj .kj-nolink{display:block;text-align:center;margin-top:16px;font-size:14px;color:var(--kj-muted);text-decoration:underline!important}
 #kj .kj-alert{background:var(--kj-accent);color:var(--kj-ink);text-align:center;padding:14px 20px;font:800 16px var(--kj-head);letter-spacing:.02em}
-#kj .kj-done{display:flex;gap:16px;align-items:center;background:#EAF7EF;border:1px solid #B6E3C6;border-radius:14px;padding:18px 20px;margin-bottom:28px}
+#kj .kj-done{display:flex;gap:16px;align-items:center;background:#F6F1E6;border:1px solid #2AA7A7;border-radius:14px;padding:18px 20px;margin-bottom:28px}
 #kj .kj-done i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--kj-check);color:#fff;font-style:normal;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
 #kj .kj-done p{margin:0;font-size:16px;color:var(--kj-ink)}
 #kj .kj-card h3{font-size:20px;text-align:center;margin:14px 0 6px}
@@ -388,9 +390,26 @@ window.KJ_PAGE = {
 #kj .kj-two-btn{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 #kj .kj-ghost{display:inline-block;border:2px solid var(--kj-ink);border-radius:10px;padding:13px 18px;font:700 14px var(--kj-body);color:var(--kj-ink)}
 @media (max-width:760px){#kj .kj-cal-b{grid-template-columns:1fr}}
+
+#kj .kj-group{font:800 13px var(--kj-head);letter-spacing:.08em;text-transform:uppercase;color:var(--kj-ink);margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--kj-accent)}
+#kj .kj-get.kj-g2{grid-template-columns:1fr 1fr}
+#kj .kj-get-body p+p{margin-top:10px}
+#kj .kj-sched{background:var(--kj-soft);border-radius:14px;padding:22px 24px}
+#kj .kj-sched div{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--kj-line);font-size:16px}
+#kj .kj-sched div:last-child{border-bottom:0}
+#kj .kj-sched b{flex:0 0 150px;color:var(--kj-ink)}
+#kj .kj-calhelp{text-align:center;margin-top:12px;font-size:15px} #kj .kj-calhelp a{color:var(--kj-ink);font-weight:700;text-decoration:underline!important}
+@media (max-width:760px){#kj .kj-get.kj-g2{grid-template-columns:1fr} #kj .kj-sched div{flex-direction:column;gap:2px} #kj .kj-sched b{flex:none}}
+
+#kj .kj-brand{background:#fff;text-align:center;padding:16px 20px;border-bottom:1px solid var(--kj-line)}
+#kj .kj-brand .kj-ph{display:none} #kj .kj-brand img{height:34px;width:auto;margin:0 auto;display:block}
+#kj .kj-shot img{width:100%;height:auto;object-fit:contain;background:#fff}
+#kj .kj-big-quotes .kj-quote{grid-template-columns:1fr;gap:14px;align-items:start}
+#kj .kj-big-quotes .kj-quote .kj-shot{max-width:620px;border:1px solid var(--kj-line);border-radius:10px;overflow:hidden}
 </style>
 
 <div id="kj">
+<div class="kj-brand" data-img="logo" data-label="Karl Jacobi logo"></div>
 
 <div class="kj-top"><b>LAST STEP:</b> pick a time for your call</div>
 <div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Checkout</span><b></b><span class="done"><i>✓</i>Offer 1</span><b></b><span class="done"><i>✓</i>Offer 2</span><b></b><span class="done"><i>✓</i>Access</span><b></b><span class="now"><i>5</i>Book your call</span></div></div>
@@ -399,16 +418,16 @@ window.KJ_PAGE = {
   <section class="kj-hero">
     <span class="kj-eyebrow">Book your call</span>
     <h1 style="font-size:40px">Pick A Time For Your <span class="kj-hl">Call With Karl</span> Call</h1>
-    <div class="kj-video" id="kj-video" style="margin:18px 0"><div class="kj-play"><span></span>Watch: a quick word from Karl before you book</div></div><p class="kj-lead">[NEED FROM CLIENT: what the call is for, from the funnel doc.] It takes <span data-val="CALL_LENGTH">[30] minutes</span>.</p>
+    <div class="kj-video" id="kj-video" style="margin:18px 0"><div class="kj-play"><span></span>Watch: a quick word from Karl before you book</div></div><p class="kj-lead">Book a call with Karl about the Impact to Income Accelerator. It takes <span data-val="CALL_LENGTH">[30] minutes</span>.</p>
     <div style="margin-top:28px"><div class="kj-cal"><div class="kj-cal-h"><span>Pick a date &amp; time</span><span>[Month Year] ‹ ›</span></div>
   <div data-cal><div class="kj-cal-b"><div class="kj-days"><b>MON</b><b>TUE</b><b>WED</b><b>THU</b><b>FRI</b><b>SAT</b><b>SUN</b><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="av">5</span><span class="">6</span><span class="">7</span><span class="av">8</span><span class="av">9</span><span class="av">10</span><span class="av">11</span><span class="sel">12</span><span class="">13</span><span class="">14</span><span class="av">15</span><span class="av">16</span><span class="av">17</span><span class="av">18</span><span class="av">19</span><span class="">20</span><span class="">21</span><span class="av">22</span><span class="av">23</span><span class="av">24</span><span class="av">25</span><span class="av">26</span><span class="">27</span><span class="">28</span></div>
   <div><p class="kj-small" style="margin-bottom:10px"><b>Thursday, [date]</b> · your time zone</p><div class="kj-slots"><span>9:00 am</span><span>10:30 am</span><span>1:00 pm</span><span>3:30 pm</span></div></div></div>
-  <p class="kj-small kj-center" style="padding:0 20px 18px">GHL calendar widget goes here (set CALENDAR_EMBED_URL at the top)</p></div></div></div>
+  <p class="kj-small kj-center" style="padding:0 20px 18px">GHL calendar widget goes here (set CALENDAR_EMBED_URL at the top)</p></div></div><p class="kj-calhelp">Calendar not loading? <a data-link="BOOKING_LINK" href="#">Book your call here →</a></p></div>
   </section>
   <section>
     <span class="kj-eyebrow">On the call</span>
     <h2>What We’ll Cover</h2>
-    <ul class="kj-list"><li>Where you are now, and what you’ve tried</li><li>[NEED FROM CLIENT: topic]</li><li>[NEED FROM CLIENT: topic]</li><li>Your clear next step</li></ul>
+    <ul class="kj-list"><li>Where you are now, and what you’ve tried</li><li>What you found in the masterclass</li><li>Whether the Impact to Income Accelerator is a fit for you</li><li>Your clear next step</li></ul>
   </section>
   <section>
     <span class="kj-eyebrow">Get ready</span>
@@ -439,9 +458,9 @@ window.KJ_PAGE = {
 (function(){
   var S=window.KJ_PAGE||{},IMG=S.IMAGES||{},root=document.getElementById('kj');if(!root)return;
   var QUOTES={
-    ted:{q:"Made a sale in his third week. One social post turned into a booked call, and the call turned into a sale. That one sale paid back his whole investment in the program.",n:"Ted",r:"coaching client",img:"shotTed"},
-    trevor:{q:"Built a new offer and sold it to a client he already had: $6,500 up front, plus a $1,000-a-month retainer for 6 months.",n:"Trevor",r:"coaching client",img:"shotTrevor"},
-    yolanda:{q:"Didn’t think she had anything to offer. Then she saw it: she could coach women through life after divorce. First client at $1,000 a month for 6 months.",n:"Yolanda",r:"coaching client",img:"shotYolanda"}};
+    ted:{q:"Week 3 for me. I got a sale, it came from a social media post, then booked a call.",n:"Ted Harton",r:"weekly check-in",img:"shotTed"},
+    trevor:{q:"I just signed my existing client to an AI visibility program for his law business. It was a nice startup fee and his retainer went up 200%.",n:"Trevor",r:"Wins & Receipts post",img:"shotTrevor"},
+    yolanda:{q:"Long story short, I landed my first client! $1,000 a month for my post divorce coaching. All I can say is wow, and thank you!!",n:"Yolanda",r:"text to Karl",img:"shotYolanda"}};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function ph(k,l){return IMG[k]?'<img class="kj-img" src="'+esc(IMG[k])+'" alt="'+esc(l)+'">':'<div class="kj-ph">'+esc(l)+'</div>';}
   function bundle(){return IMG.bundle?'<img src="'+esc(IMG.bundle)+'" alt="" style="margin:0 auto;max-height:240px">':'<div class="kj-mock"><div class="kj-lap"><b>FIND YOUR<br>SUPERPOWER</b><i>MASTERCLASS</i></div><div class="kj-base"></div><div class="kj-book"><div><b>FIND YOUR SUPERPOWER</b><span></span></div><em>WORKBOOK</em></div></div>';}
