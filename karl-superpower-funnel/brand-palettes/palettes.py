@@ -8,37 +8,29 @@ def lum(h):
 def ratio(a,b):
     la,lb=sorted([lum(a),lum(b)],reverse=True);return (la+0.05)/(lb+0.05)
 
+NAVY="#142D4A"
 OPTIONS=[
- {"name":"Option 1 · Forge Dark","tag":"Bold, premium, modern",
-  "about":"Dark Forge Midnight pages with Forge Teal as the glow. Cream used for breather sections. Feels like a premium coaching brand. Best for the offer pages (OTO 1 and OTO 2).",
-  "v":{"bg":"#0A1020","bg2":"#07090F","surface":"#07090F","text":"#FFFFFF","body":"#CBD5E1","muted":"#94A3B8","accent":"#2AA7A7","accent2":"#1E8E8E","btnText":"#0A1020","breather":"#F6F1E6","breatherText":"#334155","line":"rgba(203,213,225,.14)"},
-  "swatches":[("#0A1020","Forge Midnight","Page background"),("#07090F","Forge Black","Accent sections"),("#2AA7A7","Forge Teal","Buttons, links, highlights"),("#1E8E8E","Teal Deep","Hover, kickers"),("#F6F1E6","Cream","Breather sections"),("#CBD5E1","Slate 200","Body text on dark")],
-  "grads":[("Hero glow","radial-gradient(1200px 500px at 20% -10%, rgba(42,167,167,.35), transparent 60%), linear-gradient(180deg,#0A1020 0%,#07090F 100%)"),
-           ("Button","linear-gradient(135deg,#2AA7A7 0%,#1E8E8E 100%)"),
-           ("Section fade","linear-gradient(180deg,#0A1020 0%,#05070C 100%)"),
-           ("Teal edge line","linear-gradient(90deg,transparent,#2AA7A7,transparent)")],
-  "hero":"radial-gradient(900px 420px at 15% -20%, rgba(42,167,167,.38), transparent 60%), linear-gradient(180deg,#0A1020 0%,#07090F 100%)",
-  "btn":"linear-gradient(135deg,#2AA7A7 0%,#1E8E8E 100%)"},
- {"name":"Option 2 · Clean Light","tag":"Clear, friendly, trustworthy",
-  "about":"White and cream pages with Forge Midnight text and teal buttons. Dark blocks only for the hero and the final call-to-action. Easiest to read on long pages. Best for the checkout, thank-you and booking pages.",
-  "v":{"bg":"#FFFFFF","bg2":"#F6F1E6","surface":"#FFFFFF","text":"#0A1020","body":"#334155","muted":"#64748B","accent":"#2AA7A7","accent2":"#1E8E8E","btnText":"#0A1020","breather":"#0A1020","breatherText":"#CBD5E1","line":"#E2E8F0"},
-  "swatches":[("#FFFFFF","White","Main background"),("#F6F1E6","Cream","Alternate sections"),("#F5F5F5","Off-White","Cards, table rows"),("#0A1020","Forge Midnight","Headlines, dark blocks"),("#334155","Slate 700","Body text"),("#2AA7A7","Forge Teal","Buttons, highlights")],
-  "grads":[("Hero","linear-gradient(135deg,#0A1020 0%,#0A1020 55%,#1E8E8E 140%)"),
-           ("Button","linear-gradient(180deg,#2AA7A7 0%,#1E8E8E 100%)"),
-           ("Soft section","linear-gradient(180deg,#FFFFFF 0%,#F6F1E6 100%)"),
-           ("Headline highlight","linear-gradient(transparent 60%, rgba(42,167,167,.30) 60%)")],
-  "hero":"linear-gradient(135deg,#0A1020 0%,#0A1020 55%,#1E8E8E 140%)",
-  "btn":"linear-gradient(180deg,#2AA7A7 0%,#1E8E8E 100%)"},
- {"name":"Option 3 · Warm Forge","tag":"Warm, personal, human",
-  "about":"Cream-led pages that feel warm and personal, with Forge Midnight for contrast and teal for actions. Fire Amber used once per page only (as the brand rules say), for one key callout. Best if Karl wants the funnel to feel more personal than techy.",
-  "v":{"bg":"#F6F1E6","bg2":"#FFFFFF","surface":"#FFFFFF","text":"#0A1020","body":"#334155","muted":"#64748B","accent":"#2AA7A7","accent2":"#1E8E8E","btnText":"#0A1020","breather":"#0A1020","breatherText":"#CBD5E1","line":"#E8E0CF","amber":"#E07B39"},
-  "swatches":[("#F6F1E6","Cream","Main background"),("#FFFFFF","White","Cards"),("#0A1020","Forge Midnight","Headlines, dark blocks"),("#2AA7A7","Forge Teal","Buttons"),("#1E8E8E","Teal Deep","Hover, kickers"),("#E07B39","Fire Amber","ONE callout per page only")],
-  "grads":[("Hero","linear-gradient(160deg,#F6F1E6 0%,#FFFFFF 60%)"),
-           ("Dark band","linear-gradient(135deg,#0A1020 0%,#07090F 70%,#1E8E8E 160%)"),
-           ("Button","linear-gradient(135deg,#2AA7A7 0%,#1E8E8E 100%)"),
-           ("Amber spark (1x)","linear-gradient(90deg,#E07B39,#E07B39)")],
-  "hero":"linear-gradient(160deg,#F6F1E6 0%,#FFFFFF 70%)",
-  "btn":"linear-gradient(135deg,#2AA7A7 0%,#1E8E8E 100%)"},
+ {"name":"Option 1 · Navy & Teal","tag":"Classic, trustworthy, clean",
+  "about":"Karl’s logo navy leads. White and cream pages, navy hero and headlines, teal buttons. The safest, most on-brand choice.",
+  "v":{"bg":"#FFFFFF","bg2":"#F6F1E6","surface":"#FFFFFF","text":NAVY,"body":"#334155","muted":"#64748B","accent":"#2AA7A7","accent2":"#1E8E8E","btnText":"#0A1020","line":"#E2E8F0"},
+  "swatches":[(NAVY,"Logo Navy","Hero, headlines"),("#2AA7A7","Forge Teal","Buttons"),("#1E8E8E","Teal Deep","Hover, kickers"),("#F6F1E6","Cream","Alt sections"),("#FFFFFF","White","Background"),("#334155","Slate 700","Body text")],
+  "grads":[("Navy hero","linear-gradient(135deg,#142D4A 0%,#142D4A 45%,#2AA7A7 160%)"),("Navy to midnight","linear-gradient(180deg,#142D4A 0%,#0A1020 100%)"),("Teal button","linear-gradient(180deg,#2AA7A7 0%,#1E8E8E 100%)"),("Cream fade","linear-gradient(180deg,#FFFFFF 0%,#F6F1E6 100%)")],
+  "hero":"linear-gradient(135deg,#142D4A 0%,#142D4A 45%,#2AA7A7 160%)","heroText":"#FFFFFF","heroBody":"#CBD5E1",
+  "btn":"linear-gradient(180deg,#2AA7A7 0%,#1E8E8E 100%)","hl":"rgba(42,167,167,.45)","band":"linear-gradient(180deg,#142D4A 0%,#0A1020 100%)","bandText":"#FFFFFF","bandBtn":None},
+ {"name":"Option 2 · Teal Forward","tag":"Fresh, energetic, modern",
+  "about":"Teal becomes the big color: teal hero and teal bands, with navy buttons and headlines on cream. Stands out the most.",
+  "v":{"bg":"#F6F1E6","bg2":"#FFFFFF","surface":"#FFFFFF","text":"#0A1020","body":"#334155","muted":"#64748B","accent":NAVY,"accent2":"#2AA7A7","btnText":"#FFFFFF","line":"#E2E8F0"},
+  "swatches":[("#2AA7A7","Forge Teal","Hero, bands"),("#1E8E8E","Teal Deep","Gradients, tags"),(NAVY,"Logo Navy","Buttons"),("#0A1020","Forge Midnight","Headlines"),("#F6F1E6","Cream","Background"),("#FFFFFF","White","Cards")],
+  "grads":[("Teal hero","linear-gradient(135deg,#2AA7A7 0%,#1E8E8E 100%)"),("Teal to navy","linear-gradient(135deg,#2AA7A7 0%,#142D4A 100%)"),("Navy button","linear-gradient(180deg,#142D4A 0%,#0A1020 100%)"),("Cream to white","linear-gradient(180deg,#F6F1E6 0%,#FFFFFF 100%)")],
+  "hero":"linear-gradient(135deg,#2AA7A7 0%,#1E8E8E 100%)","heroText":"#0A1020","heroBody":"#0A1020",
+  "btn":"linear-gradient(180deg,#142D4A 0%,#0A1020 100%)","hl":"rgba(246,241,230,.75)","band":"linear-gradient(135deg,#2AA7A7 0%,#142D4A 100%)","bandText":"#FFFFFF","bandBtn":None},
+ {"name":"Option 3 · Navy & Amber","tag":"Warm, bold, personal",
+  "about":"Navy and cream with Fire Amber buttons and highlights. The warmest look. Note: Karl’s brand rules say amber is a rare accent, so this option needs his OK.",
+  "v":{"bg":"#F6F1E6","bg2":"#FFFFFF","surface":"#FFFFFF","text":NAVY,"body":"#334155","muted":"#64748B","accent":"#E07B39","accent2":"#E07B39","btnText":"#0A1020","line":"#E2E8F0"},
+  "swatches":[(NAVY,"Logo Navy","Hero, headlines"),("#0A1020","Forge Midnight","Dark bands"),("#E07B39","Fire Amber","Buttons, highlights"),("#F6F1E6","Cream","Background"),("#FFFFFF","White","Cards"),("#334155","Slate 700","Body text")],
+  "grads":[("Navy hero","linear-gradient(160deg,#142D4A 0%,#0A1020 100%)"),("Amber glow","radial-gradient(600px 300px at 80% 0%, rgba(224,123,57,.45), transparent 70%), #142D4A"),("Amber button","linear-gradient(180deg,#E07B39 0%,#E07B39 100%)"),("Cream fade","linear-gradient(180deg,#FFFFFF 0%,#F6F1E6 100%)")],
+  "hero":"radial-gradient(700px 360px at 85% -10%, rgba(224,123,57,.35), transparent 70%), linear-gradient(160deg,#142D4A 0%,#0A1020 100%)","heroText":"#FFFFFF","heroBody":"#CBD5E1",
+  "btn":"linear-gradient(180deg,#E07B39 0%,#E07B39 100%)","hl":"rgba(224,123,57,.55)","band":"linear-gradient(160deg,#142D4A 0%,#0A1020 100%)","bandText":"#FFFFFF","bandBtn":None},
 ]
 
 def css_vars(o):
@@ -50,12 +42,11 @@ def board(o,i):
     v=o["v"];dark=v["bg"]=="#0A1020"
     sw="".join(f'<div class="sw"><div class="chip" style="background:{h}"></div><b>{n}</b><code>{h}</code><span>{r}</span></div>' for h,n,r in o["swatches"])
     gr="".join(f'<div class="gr"><div class="gchip" style="background:{g}"></div><b>{n}</b><code>{html.escape(g)}</code></div>' for n,g in o["grads"])
-    pairs=[("Body text",v["body"],v["bg"]),("Headline",v["text"],v["bg"]),("Button text",v["btnText"],v["accent"])]
+    pairs=[("Body text",v["body"],v["bg"]),("Headline",v["text"],v["bg"]),("Button text",v["btnText"],"#"+o["btn"].split("#")[1][:6])]
     con="".join(f'<span>{n}: <b>{ratio(a,b):.1f}:1</b> {"✓ AA" if ratio(a,b)>=4.5 else ("✓ AA large" if ratio(a,b)>=3 else "✗")}</span>' for n,a,b in pairs)
-    heroText="#FFFFFF" if i<2 else v["text"]; heroBody="#CBD5E1" if i<2 else v["body"]
-    amber=f'<div class="amber"><b>Karl’s note</b> One payment. No subscription.</div>' if v.get("amber") else ''
+    heroText=o["heroText"]; heroBody=o["heroBody"]; amber=''
     return f'''
-<section class="opt" style="--bg:{v['bg']};--bg2:{v['bg2']};--surface:{v['surface']};--text:{v['text']};--body:{v['body']};--muted:{v['muted']};--accent:{v['accent']};--accent2:{v['accent2']};--line:{v['line']};--btn:{o['btn']};--btnText:{v['btnText']}">
+<section class="opt" style="--bg:{v['bg']};--bg2:{v['bg2']};--surface:{v['surface']};--text:{v['text']};--body:{v['body']};--muted:{v['muted']};--accent:{v['accent']};--accent2:{v['accent2']};--line:{v['line']};--btn:{o['btn']};--btnText:{v['btnText']};--hl:{o['hl']}">
  <div class="opt-head"><div><div class="k">{o['tag']}</div><h2>{o['name']}</h2><p>{o['about']}</p></div></div>
  <h4>Colors</h4><div class="sws">{sw}</div>
  <h4>Gradients</h4><div class="grs">{gr}</div>
@@ -76,7 +67,7 @@ def board(o,i):
     <div class="quote"><p>“I landed my first client! $1,000 a month for my post divorce coaching.”</p><b>Yolanda</b> <span>· text to Karl</span></div>
     {amber}
   </div>
-  <div class="band" style="background:{'linear-gradient(135deg,#0A1020 0%,#07090F 70%,#1E8E8E 160%)' if i else 'linear-gradient(180deg,#07090F,#05070C)'}"><h3>Turn Your Superpower Into Your First Offer</h3><a class="btn">Yes, add the kit →</a></div>
+  <div class="band" style="background:{o['band']}"><h3 style="color:{o['bandText']}">Turn Your Superpower Into Your First Offer</h3><a class="btn">Yes, add the kit →</a></div>
  </div>
  <h4>Contrast check (WCAG)</h4><div class="con">{con}</div>
  <h4>Ready-to-paste CSS</h4><pre>{html.escape(css_vars(o))}</pre>
@@ -100,16 +91,16 @@ h4{font:800 14px Montserrat;letter-spacing:.1em;text-transform:uppercase;margin:
 .hero{padding:64px 64px 70px}
 .kick{font:800 13px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .hero h1{font:800 46px/1.12 Montserrat;margin:12px 0 14px;max-width:820px}
-.hl{background:linear-gradient(transparent 62%, rgba(42,167,167,.45) 62%)}
+.hl{background:linear-gradient(transparent 62%, var(--hl) 62%)}
 .hero p{font-size:19px;max-width:700px;margin:0 0 28px}
 .btns{display:flex;gap:16px;align-items:center}
-.btn{display:inline-block;background:var(--btn);color:var(--btnText);font:800 17px Montserrat;text-transform:uppercase;padding:18px 30px;border-radius:12px;box-shadow:0 8px 24px rgba(42,167,167,.35);text-align:center}
+.btn{display:inline-block;background:var(--btn);color:var(--btnText);font:800 17px Montserrat;text-transform:uppercase;padding:18px 30px;border-radius:12px;box-shadow:0 8px 24px rgba(10,16,32,.25);text-align:center}
 .btn small{display:block;font:600 12px Inter;text-transform:none;margin-top:3px}
 .ghost{border:2px solid;border-radius:12px;padding:16px 26px;font:700 16px Inter;opacity:.9}
 .body{padding:48px 64px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
-.card .tag{display:inline-block;background:var(--accent);color:#0A1020;font:800 11px Montserrat;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.card .tag{display:inline-block;background:var(--accent);color:var(--btnText);font:800 11px Montserrat;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
 .card h3{font:800 21px Montserrat;color:var(--text);margin:12px 0 6px} .card p{color:var(--body);margin:0;font-size:15.5px}
 .quote{margin-top:24px;background:var(--bg2);border-left:4px solid var(--accent);border-radius:12px;padding:22px 26px}
 .quote p{font-size:19px;font-style:italic;color:var(--text);margin:0 0 8px} .quote b{color:var(--text)} .quote span{color:var(--muted)}
@@ -124,14 +115,9 @@ def build():
     h=['<!DOCTYPE html><html><head><meta charset="utf-8"><title>Color Palette Options · Karl Jacobi</title>',
        '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">',
        f'<style>{CSS}</style></head><body><div class="wrap">',
-       '<div class="top"><h1>Color Palette Options</h1><p>Three ways to use Karl’s brand palette (Success With Karl, v2) across the funnel. All three use only the approved brand colors. The gradients are made from those same colors.</p></div>']
+       '<div class="top"><h1>Color Palette Options</h1><p>Three different looks for the funnel, built from Karl’s logo navy (#142D4A) and his brand palette (Success With Karl, v2).</p></div>']
     for i,o in enumerate(OPTIONS): h.append(board(o,i))
-    h.append('<div class="rules"><h4 style="margin-top:0">Rules all options follow (from Karl’s brand palette)</h4><ul>'
-             '<li>Forge Teal is the main accent: buttons, links, highlights.</li>'
-             '<li>Button text on teal is Forge Midnight, not white (white on teal fails the contrast check).</li>'
-             '<li>Cream is for warm “breather” sections between dark blocks.</li>'
-             '<li>Fire Amber is used at most once per page.</li>'
-             '<li>No new colors. #1A1A1A is retired; Forge Midnight replaces it.</li></ul></div>')
+    h.append('<div class="rules"><h4 style="margin-top:0">Notes</h4><ul><li>Logo Navy #142D4A comes from Karl’s logo files. It isn’t listed in the palette PDF, so confirm it with Karl.</li><li>Text on teal or amber buttons is dark, not white, because white text on those colors is hard to read.</li><li>Option 3 uses Fire Amber for buttons. Karl’s rules say amber is a rare accent, so it needs his OK.</li></ul></div>')
     h.append('</div></body></html>')
     open(os.path.join(HERE,'palette-options.html'),'w',encoding='utf-8').write(''.join(h))
 if __name__=='__main__': build()
