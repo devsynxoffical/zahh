@@ -12,7 +12,8 @@ window.KJ_PAGE = {
   NO_URL: "#",               // link to the OTO 2 downsell (/superpower-oto2-ds)
   OTO2_PRICE: "$397",
   VIDEO_EMBED_URL: "",       // Karl's OTO 2 video
-  SUPPORT_EMAIL: "",
+  VIDEO_POSTER: "",          // optional picture shown before an .mp4 video plays
+  SUPPORT_EMAIL: "karl@successwithkarl.com", // CONFIRM with Karl which email buyers should write to
   // IMAGES: upload each picture to GHL Media, then paste its URL. Files are in the "assets" folder.
   IMAGES: { logo: "../assets/logo-horizontal-blue.png", workshop: "../assets/karl-speaking-room.jpg", shotTed: "../assets/shot-ted-week3.png", shotTrevor: "../assets/shot-trevor.png", shotYolanda: "../assets/shot-yolanda.png" }
 };
@@ -469,7 +470,9 @@ window.KJ_PAGE = {
     el.innerHTML='<div class="kj-shot">'+ph(d.img,'Screenshot: DM / review / comment')+'</div><p>“'+esc(d.q)+'”</p><div class="kj-who"><div>'+esc(d.n)+' <span>· '+esc(d.r)+'</span></div><span class="kj-stars">★★★★★</span></div>';});
   root.querySelectorAll('[data-img]').forEach(function(el){el.innerHTML=ph(el.getAttribute('data-img'),el.getAttribute('data-label')||'');});
   root.querySelectorAll('[data-bundle]').forEach(function(el){el.innerHTML=bundle();});
-  var v=document.getElementById('kj-video');if(v&&S.VIDEO_EMBED_URL)v.innerHTML='<iframe src="'+esc(S.VIDEO_EMBED_URL)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  var v=document.getElementById('kj-video');if(v&&S.VIDEO_EMBED_URL){var vu=String(S.VIDEO_EMBED_URL);v.innerHTML=/\.(mp4|webm|mov)(\?|#|$)/i.test(vu)?
+    '<video src="'+esc(vu)+'"'+(S.VIDEO_POSTER?' poster="'+esc(S.VIDEO_POSTER)+'"':'')+' controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#07090F"></video>':
+    '<iframe src="'+esc(vu)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';}
   var cal=root.querySelector('[data-cal]');if(cal&&S.CALENDAR_EMBED_URL)cal.innerHTML='<iframe src="'+esc(S.CALENDAR_EMBED_URL)+'" scrolling="no"></iframe>';
   root.querySelectorAll('[data-link]').forEach(function(a){var k=a.getAttribute('data-link');a.href=S[k]||'#';});
   root.querySelectorAll('[data-val]').forEach(function(el){var k=el.getAttribute('data-val');if(S[k])el.textContent=S[k];});

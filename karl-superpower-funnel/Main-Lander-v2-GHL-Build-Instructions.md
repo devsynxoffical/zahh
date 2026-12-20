@@ -23,7 +23,8 @@ You are helping build the **main sales page ("Main Lander v2")** for the *Find Y
 2. Open the funnel the user names, or ask them to create one (suggested name: **Find Your Superpower**).
 3. Add a step:
    - **Name:** `Main Lander v2`
-   - **Path:** `/superpower`
+   - **Path:** `/superpower-v2`
+   - **Important:** Karl's current live page already uses `/superpower` (go.successwithkarl.com/superpower). Don't edit, rename or delete that step. Only the user decides when v2 replaces it.
 4. Open the step in the page builder (**Edit**).
 
 ## Step 2: Set up an empty full-width section

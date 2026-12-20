@@ -1,0 +1,211 @@
+# Find Your Superpower Funnel: Full Build Plan (for Claude Duet)
+
+You are helping the user build Karl Jacobi's "Find Your Superpower" funnel. The pages are built in **GoHighLevel (GHL)**. Checkout and course delivery are in **Kajabi**. All page code is finished and is in this package. Your job is to create the pages, paste the code, fill in the settings, connect the links, and test.
+
+Work through this file **top to bottom, one page at a time**. Finish one page and get the user's OK before you start the next.
+
+---
+
+## Ground rules (always)
+
+- **Ask the user before** you save, publish, delete, rename or overwrite anything.
+- **Don't publish** anything, and don't change domains, billing, payment or account settings.
+- **Don't type passwords or card details.** If a login is needed, ask the user to do it.
+- **Don't edit, rename or delete Karl's current live page** at `/superpower` (go.successwithkarl.com/superpower). The new main page goes on a new step.
+- **Don't rewrite the page code.** Only change the settings block at the top of each file (`window.KJ3` or `window.KJ_PAGE`), between the quotes.
+- **Write nothing on any page** that mentions AI tools, Claude or who built it. (The one exception is the checkout bump text in Part 3. It names ChatGPT, Claude and Gemini, and Karl wrote it, so keep it word for word.)
+- **Don't make up text** for any `[NEED FROM CLIENT ...]` spot. List those spots for the user instead.
+- If a GHL or Kajabi screen looks different from these steps, describe what you see and ask the user before guessing.
+
+---
+
+## Part 1: What's in this package
+
+| Folder / file | What it is |
+|---|---|
+| `START-HERE.md` | This plan |
+| `01-Main-Lander-v2-Instructions.md` | Step-by-step for the main sales page (the same setup method works for every page) |
+| `code/` | **One file per GHL page. Paste the whole file into one Custom JS/HTML element.** |
+| `previews/` | The same pages with images filled in. Open them in a browser to see what each page should look like. `checkout-wireframe.html` shows how the Kajabi checkout should look. |
+| `assets/` | Images to upload to GHL Media |
+| `client-files/` | What was downloaded from Karl's live page: copy, video transcript, testimonials and images |
+| `checkout/Kajabi-Checkout-Setup.md` | Text and settings for the Kajabi checkout |
+
+## Part 2: The funnel map
+
+```
+Ad / link
+   │
+   ▼
+[1] Main Lander v2 (GHL /superpower-v2)
+   │  every button → Kajabi checkout
+   ▼
+[2] Kajabi checkout: $27 masterclass + optional $27 order bump
+   │  after purchase, Kajabi sends the buyer to ↓
+   ▼
+[3] OTO 1: First Offer & Launch Kit, $197 (GHL /superpower-oto1)
+   │  YES → Kajabi checkout for $197 → after purchase → [4]
+   │  NO  → [4]
+   ▼
+[4] OTO 2: Built and Wired Live Workshop, $397 (GHL /superpower-oto2)
+   │  YES → Kajabi checkout for $397 → after purchase → [6]
+   │  NO  → [5]
+   ▼
+[5] OTO 2 downsell: same workshop, $297 (GHL /superpower-oto2-ds)
+   │  YES → Kajabi checkout for $297 → after purchase → [6]
+   │  NO  → [6]
+   ▼
+[6] Thank you / access (GHL /superpower-thank-you)
+   │  "Book your call" button → [7]
+   ▼
+[7] Booking: call about the Impact to Income Accelerator (GHL /superpower-book)
+   │  after booking, the calendar sends the buyer to ↓
+   ▼
+[8] Booking confirmed (GHL /superpower-booked)
+```
+
+**Build order:** pages 1, 3, 4, 5, 6, 7 and 8 in GHL first, all on the same funnel, each as a new step. Then the Kajabi checkouts. Then connect every link (Part 5). Then test (Part 6).
+
+Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
+
+---
+
+## Part 3: How to build any GHL page (same for all 7)
+
+1. In GHL, go to **Sites → Funnels**, open the funnel, and **add a step** with the name and path from the table in Part 4.
+2. Open the step in the editor. If it has template content, ask before you delete it.
+3. Add **one Section** (Full Width, padding 0, no background) → **one Row** (Full Width, padding 0, 1 column) → set the **Column** padding to 0.
+4. Add **one Custom JS/HTML element** (sometimes called "Code") to the column.
+5. Open the matching file from `code/`, copy **all** of it, and paste it into the element.
+6. Fill in the settings at the top of the code (Part 4 says what goes where).
+7. Page settings: set the **page title** (from Part 4). Set **Background** to white.
+8. **Preview** on desktop and mobile, and compare with the matching file in `previews/`.
+9. Show the user, and ask before you **Save**.
+
+`01-Main-Lander-v2-Instructions.md` covers steps 2 to 4 in more detail.
+
+---
+
+## Part 4: Page by page
+
+### Page 1: Main Lander v2
+- **Step name / path:** `Main Lander v2` / `/superpower-v2` (**not** `/superpower`; that is the live page)
+- **Code:** `code/ghl-main-lander-v2.html`
+- **Page title:** `Find Your Superpower | Karl Jacobi`
+- **Follow `01-Main-Lander-v2-Instructions.md`.** The sales video, logo, headshot, course, workbook and client photos are already filled in. Still to do:
+  - `CHECKOUT_URL` = the Kajabi checkout link for the $27 masterclass (from Part 5)
+  - Upload `assets/karl-speaking-room.jpg`, `karl-podcast.jpg` and `karl-studio-coffee.jpg` to GHL Media, then paste their links into `karl2`, `karl3` and `karl4`
+
+### Page 3: OTO 1 (First Offer & Launch Kit, $197)
+- **Step name / path:** `OTO 1` / `/superpower-oto1`
+- **Code:** `code/ghl-oto1-page.html`
+- **Page title:** `Your Next Step | Karl Jacobi`
+- **Settings:**
+
+| Setting | What to put |
+|---|---|
+| `YES_URL` | Kajabi checkout link for the First Offer & Launch Kit ($197) |
+| `NO_URL` | the full link of the OTO 2 page (`…/superpower-oto2`) |
+| `VIDEO_EMBED_URL` | Karl's OTO 1 video when it's ready (an .mp4 link from GHL Media or a Vimeo/YouTube embed link). Until then leave `""`; a placeholder shows. |
+| `IMAGES.logo` | upload `assets/logo-horizontal-blue.png` and paste its link |
+| `IMAGES.kit` | upload `assets/karl-laptop.jpg` and paste its link |
+| `IMAGES.shotTed` / `shotTrevor` / `shotYolanda` | upload `assets/shot-ted-week3.png`, `shot-trevor.png` and `shot-yolanda.png` and paste their links |
+
+### Page 4: OTO 2 (Built and Wired Live Workshop, $397)
+- **Step name / path:** `OTO 2` / `/superpower-oto2`
+- **Code:** `code/ghl-oto2-page.html`
+- **Page title:** `Built and Wired | Karl Jacobi`
+- **Settings:**
+
+| Setting | What to put |
+|---|---|
+| `YES_URL` | Kajabi checkout link for the workshop ($397) |
+| `NO_URL` | the full link of the downsell page (`…/superpower-oto2-ds`) |
+| `VIDEO_EMBED_URL` | Karl's OTO 2 video when it's ready, else `""` |
+| `IMAGES.logo`, `shotTed`, `shotTrevor`, `shotYolanda` | the same links you used on OTO 1 |
+| `IMAGES.workshop` | upload `assets/karl-speaking-room.jpg` and paste its link |
+
+### Page 5: OTO 2 downsell (same workshop, $297)
+- **Step name / path:** `OTO 2 Downsell` / `/superpower-oto2-ds`
+- **Code:** `code/ghl-oto2-downsell-page.html`
+- **Page title:** `Built and Wired | Karl Jacobi`
+- **Settings:** `YES_URL` = Kajabi checkout link for the $297 option. `NO_URL` = the thank-you page link (`…/superpower-thank-you`). Images: the same links as OTO 2.
+
+### Page 6: Thank you / access
+- **Step name / path:** `Thank You` / `/superpower-thank-you`
+- **Code:** `code/ghl-thank-you-page.html`
+- **Page title:** `You're In | Karl Jacobi`
+- **Settings:**
+
+| Setting | What to put |
+|---|---|
+| `LOGIN_URL` | Kajabi login link (ask the user, e.g. `https://<karls-kajabi-site>/login`) |
+| `APP_URL` | Kajabi app download link (optional) |
+| `WORKBOOK_URL` | direct link to the workbook PDF (optional, ask the user) |
+| `BOOKING_URL` | the full link of the booking page (`…/superpower-book`) |
+| `VIDEO_EMBED_URL` | Karl's welcome video when it's ready, else `""` |
+| `IMAGES.logo` | the same logo link as OTO 1 |
+| `IMAGES.karl` | already filled in |
+
+### Page 7: Booking
+- **Step name / path:** `Book a Call` / `/superpower-book`
+- **Code:** `code/ghl-booking-page.html`
+- **Page title:** `Book Your Call | Karl Jacobi`
+- **Settings:**
+
+| Setting | What to put |
+|---|---|
+| `CALENDAR_EMBED_URL` | In GHL, go to **Calendars**, find Karl's call calendar (ask the user which one), open **Share / Embed** and copy the calendar link. If the user prefers, leave it `""`; the button then uses `BOOKING_LINK`. |
+| `BOOKING_LINK` | already set to `https://successwithkarl.net/book-now`. Confirm it with the user. |
+| `CALL_LENGTH` | ask the user (`[30] minutes` is a placeholder) |
+| `VIDEO_EMBED_URL` | Karl's booking-page video when it's ready, else `""` |
+| `IMAGES.logo`, `shotTed`, `shotTrevor`, `shotYolanda` | the same links as OTO 1 |
+| `IMAGES.karl` | already filled in |
+
+In the calendar's settings, ask the user whether to set the **"after booking" redirect** to the booking-confirmed page (`…/superpower-booked`).
+
+### Page 8: Booking confirmed
+- **Step name / path:** `Booking Confirmed` / `/superpower-booked`
+- **Code:** `code/ghl-booking-confirmed-page.html`
+- **Page title:** `You're Booked | Karl Jacobi`
+- **Settings:** `LOGIN_URL` = the same Kajabi login link. `RESCHEDULE_URL` = optional. `VIDEO_EMBED_URL` = optional. `IMAGES.logo` = the same logo link. `IMAGES.karl` is already filled in.
+
+**On every page:** `SUPPORT_EMAIL` is set to `karl@successwithkarl.com`. Ask the user to confirm it is the right email for buyers.
+
+---
+
+## Part 5: Kajabi (checkout and links)
+
+Open `checkout/Kajabi-Checkout-Setup.md`. Kajabi needs 4 offers. Ask the user which of them already exist. Don't create or change prices or payment settings without the user's OK.
+
+| Offer | Price | After purchase, send the buyer to |
+|---|---|---|
+| Find Your Superpower Masterclass (with the $27 order bump) | $27 | OTO 1 page |
+| First Offer & Launch Kit | $197 | OTO 2 page |
+| Built and Wired Live Workshop | $397 | Thank-you page |
+| Built and Wired Live Workshop (downsell) | $297 | Thank-you page |
+
+In each Kajabi offer, the setting is usually called **Checkout → Thank You page / Redirect URL**. Then copy each offer's **checkout link** into the matching GHL page setting:
+- masterclass → Main Lander `CHECKOUT_URL`
+- $197 → OTO 1 `YES_URL`
+- $397 → OTO 2 `YES_URL`
+- $297 → downsell `YES_URL`
+
+## Part 6: Test the whole flow (preview only, no real payment)
+
+1. Open the Main Lander preview, click a button, and check that it lands on the Kajabi $27 checkout.
+2. Open each OTO page and click **YES** and **NO**. Check that each goes where the funnel map says.
+3. Thank-you page: the login, workbook and booking buttons work.
+4. Booking page: the calendar (or the backup button) loads.
+5. Check every page on mobile: nothing cut off, and no sideways scrolling.
+6. Don't place a real order. If the user wants a test order, they do it themselves.
+
+## Part 7: Report back to the user
+
+Send one short report:
+- the pages created, each with its path and whether it's saved
+- which settings are filled in and which are still empty
+- every `[NEED FROM CLIENT ...]` spot still showing on any page
+- anything that didn't work or looked different from the preview
+
+**Known open items (waiting on Karl):** guarantee terms; his reason for the $27 price; videos for OTO 1, OTO 2, thank-you and booking; video testimonials (the WeTransfer link expired, so ask for it again); a photo of Yolanda; call length; the Kajabi login link; whether `karl@successwithkarl.com` is the support email.
