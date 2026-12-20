@@ -11,7 +11,8 @@ window.KJ3 = {
   CHECKOUT_URL: "#",              // Kajabi checkout link – every button uses this
   PRICE: "$27",                   // shown everywhere
   SUPPORT_EMAIL: "karl@successwithkarl.com", // CONFIRM with Karl which email buyers should write to
-  VIDEO_EMBED_URL: "",            // VSL embed link (Vimeo / YouTube embed). "" = placeholder
+  VIDEO_EMBED_URL: "https://files.leadconnectorhq.com/file/6b1d89df0392b37adaeb41f7/superpower-vsl-1080p.mp4", // Karl's sales video (.mp4 file link OR a Vimeo / YouTube embed link). "" = placeholder
+  VIDEO_POSTER: "https://files.leadconnectorhq.com/file/6b1bc21a44a43733073ab7e4/fysm-thumb-upload.png", // picture shown before the video plays (only used for .mp4)
   LEAD_WEBHOOK_URL: "",           // OPTIONAL 2-step order: GHL Workflow "Inbound Webhook" URL.
                                   //   Set it = order cards show Name + Email first, send them to GHL,
                                   //   then open checkout. Leave "" = one button straight to checkout.
@@ -21,16 +22,19 @@ window.KJ3 = {
     { name: "Yolanda", embed: "" }
   ],
   IMAGES: {                       // paste image URLs from GHL Media. "" = placeholder. Files are in the "assets" folder.
-    logo: "../assets/logo-horizontal-white.png",                     // logo for the dark header (use logo-horizontal-white.png)
+    logo: "https://files.leadconnectorhq.com/file/6b070c3a63aa78234dccfba1/bf-kj-logo-white.png",                     // logo for the dark header (use logo-horizontal-white.png)
     bundle: "",                   // bundle mockup: course + workbook + phone (transparent PNG)
-    course: "",                   // course mockup (single product)
-    workbook: "",                 // workbook mockup
+    course: "https://files.leadconnectorhq.com/file/6b1db2d00392b37adaf206fe/fysm-course-screenshot-gifts.jpg",                   // course mockup (single product)
+    workbook: "https://files.leadconnectorhq.com/file/6b1db02fbf534504bcfb990e/fysm-workbook-mockup.png",                 // workbook mockup
     plan: "",                     // one-line offer / test plan mockup
-    karl: "../assets/karl-headshot.jpg",                     // Karl headshot
+    karl: "https://files.leadconnectorhq.com/file/6b070c3a736e1e6cfc5df184/bf-karl-headshot-studio.jpg",                     // Karl headshot
     karl2: "../assets/karl-speaking-room.jpg", karl3: "../assets/karl-podcast.jpg", karl4: "../assets/karl-studio-coffee.jpg",  // Karl lifestyle photos (collage)
     book: "",                     // The Reset Playbook cover
     seal: "",                     // guarantee seal ("" = built-in seal)
-    ted: "../assets/ted-harton.jpg", trevor: "../assets/trevor.jpg", yolanda: "", ben: "../assets/ben-newman.jpg"   // client / endorser photos
+    ted: "https://files.leadconnectorhq.com/file/6b1db02f0392b37adaf1a400/fysm-client-ted.jpg",
+    trevor: "https://files.leadconnectorhq.com/file/6b1db02f0392b37adaf1a3f5/fysm-client-trevor.jpg",
+    yolanda: "",                  // no photo yet [NEED FROM CLIENT]
+    ben: "https://files.leadconnectorhq.com/file/6b070c3a98d80ae21c815858/bf-ben-newman.jpg"   // client / endorser photos
   }
 };
 </script>
@@ -77,6 +81,7 @@ window.KJ3 = {
 #k3 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;text-align:left;align-items:start}
 #k3 .vsl{position:relative;aspect-ratio:16/9;background:#0A1020;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(10,16,32,.35)}
 #k3 .vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#k3 .vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#07090F}
 #k3 .vsl .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:700 22px var(--head);color:#fff;text-align:center;padding:20px}
 #k3 .vsl .play i{width:78px;height:78px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center}
 #k3 .vsl .play i::after{content:"";border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
@@ -476,8 +481,8 @@ window.KJ3 = {
 
     <h3 class="red">And I Did It By Getting Out Of The <u>Renting</u> Game Altogether</h3>
     <p>I’ve been building online businesses since 1999. I started my first one at my dining room table while I was still in uniform — 8 years in the U.S. Army, from the infantry to crew chief on Black Hawks — and had my first exit in 2008.</p>
-    <p>When I got into Amazon, <b>I lost money and quit.</b> I came back, scaled to seven figures, and did nearly <b>$50M in total Amazon sales</b>. I built a SaaS tool for sellers and two 3PL companies, and I exited them along with my Amazon business.</p>
-    <p>I’ve coached <b>thousands of sellers</b> and helped lead an <b>80,000-member Amazon seller community.</b></p>
+    <p>When I got into Amazon, <b>I lost money and quit.</b> I came back and built it into an eight-figure Amazon brand. Since 1999 I’ve <b>built and sold six businesses</b>, from training courses to that Amazon brand: nearly <b>$50 million in career revenue</b>.</p>
+    <p>I’ve coached <b>thousands of sellers</b>, helped lead an <b>80,000-member Amazon seller community</b>, and wrote the Amazon bestseller <i>The Reset Playbook</i>.</p>
 
     <div class="collage">
       <div style="left:0;top:0;width:44%;height:200px" data-img="karl" data-l="Karl photo"></div>
@@ -596,9 +601,10 @@ window.KJ3 = {
     <details><summary>I already lost money on inventory. Why would I spend more?</summary><p>This costs $27, one payment, and you don’t need inventory. The whole idea is building on what you already know, not on stock you have to buy first.</p></details>
     <details><summary>I don’t think I have anything anyone would pay for.</summary><p>That’s the most common thing I hear. The masterclass walks you through looking at the skills, story and experience you already have, and picking one thing. Then you test it with real people.</p></details>
     <details><summary>I have too many ideas. Will this help me pick?</summary><p>Yes. Step 3 is literally “Pick”. You leave with one thing, who it’s for, and how to say it in one line.</p></details>
-    <details><summary>I’m still selling on Amazon. Do I have to quit?</summary><p>[NEED FROM CLIENT: Karl’s preferred answer.]</p></details>
-    <details><summary>Do I have to be on camera or become a “content creator”?</summary><p>[NEED FROM CLIENT: Karl’s answer.]</p></details>
-    <details><summary>Am I too old, or too late, to start over?</summary><p>[NEED FROM CLIENT: Karl’s answer.]</p></details>
+    <details><summary>Who am I to help anybody?</summary><p>You don’t help everybody. You help the person three steps behind you. You used to be them.</p></details>
+    <details><summary>Do I need a website, or to be good with tech?</summary><p>No. You need your phone, a pen and the workbook.</p></details>
+    <details><summary>Is this MLM?</summary><p>No. No recruiting, no products to buy.</p></details>
+    <details><summary>When do I start?</summary><p>The minute you join. Open Video 0 and send your three texts.</p></details>
     <details><summary>How long does it take?</summary><p>15 short videos, most 2–3 minutes and the longest about 5, each with one workbook page. Go at your own pace.</p></details>
     <details><summary>How do I access everything after the purchase?</summary><p>Instantly after checkout, on your computer or in the Kajabi app.</p></details>
     <details><summary>Is there a guarantee?</summary><p>[NEED FROM CLIENT: guarantee terms, or remove this question.]</p></details>
@@ -665,7 +671,9 @@ window.KJ3 = {
     el.innerHTML='<div class="top"><div class="av">'+pic(k,'Photo')+'</div><div><div class="nm">'+e(d.n)+'</div><div class="rl">'+e(d.r)+'</div></div></div><div class="bub">“'+e(d.q)+'”</div><div class="st">★★★★★</div>';});
   if(I.seal)R.querySelectorAll('[data-seal]').forEach(function(el){el.style.background='none';el.style.boxShadow='none';el.innerHTML='<img src="'+e(I.seal)+'" alt="Guarantee">';});
   if(I.bundle)R.querySelectorAll('[data-mini]').forEach(function(el){el.innerHTML='<img src="'+e(I.bundle)+'" alt="">';});
-  if(S.VIDEO_EMBED_URL){document.getElementById('k3-vsl').innerHTML='<iframe src="'+e(S.VIDEO_EMBED_URL)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';}
+  if(S.VIDEO_EMBED_URL){var vu=String(S.VIDEO_EMBED_URL);document.getElementById('k3-vsl').innerHTML=/\.(mp4|webm|mov)(\?|#|$)/i.test(vu)?
+    '<video src="'+e(vu)+'"'+(S.VIDEO_POSTER?' poster="'+e(S.VIDEO_POSTER)+'"':'')+' controls playsinline preload="metadata"></video>':
+    '<iframe src="'+e(vu)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';}
   R.querySelectorAll('[data-price]').forEach(function(el){if(S.PRICE)el.textContent=S.PRICE;});
   R.querySelectorAll('[data-cta]').forEach(function(a){a.href=S.CHECKOUT_URL||'#';});
   R.querySelectorAll('[data-mail]').forEach(function(a){a.href=S.SUPPORT_EMAIL?'mailto:'+S.SUPPORT_EMAIL:'#';});
