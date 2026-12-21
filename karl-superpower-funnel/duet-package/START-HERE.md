@@ -140,6 +140,8 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `IMAGES.logo` | already filled in with the **white** logo (the header is dark now). Don't change it to the blue logo. |
 | `IMAGES.kit` | upload `assets/karl-laptop.jpg` and paste its link |
 | `IMAGES.stack` | upload `assets/generated/oto1-value-stack.webp` and paste its link (the big "everything inside" picture; hidden while empty) |
+| `VIDEO_TESTIMONIALS` | the same 3 client videos and posters as the lander (`assets/testimonials/`). Reuse the GHL Media links already uploaded and paste them into `video` and `poster`. Names, roles and quotes are already filled in. |
+| `IMAGES.ben` | Ben Newman's photo: reuse the `assets/ben-newman.jpg` link from the lander |
 | `ITEMS` | 15 card photos. Upload `assets/generated/items/oto1-01-videos.webp` to `oto1-15-karl-video.webp` to GHL Media and paste each link into `ITEMS`, in the same order (each slot has the file name next to it). |
 | `IMAGES.shotTed` / `shotTrevor` / `shotYolanda` | upload `assets/shot-ted-week3.png`, `shot-trevor.png` and `shot-yolanda.png` and paste their links |
 
@@ -158,13 +160,15 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `shotTed`, `shotTrevor`, `shotYolanda` | the same links you used on OTO 1 |
 | `IMAGES.workshop` | upload `assets/karl-speaking-room.jpg` and paste its link |
 | `IMAGES.stack` | upload `assets/generated/oto2-value-stack.webp` and paste its link (hidden while empty) |
+| `VIDEO_TESTIMONIALS` | the same 3 client videos and posters as the lander (`assets/testimonials/`). Reuse the GHL Media links already uploaded and paste them into `video` and `poster`. Names, roles and quotes are already filled in. |
+| `IMAGES.ben` | Ben Newman's photo: reuse the `assets/ben-newman.jpg` link from the lander |
 | `ITEMS` | 8 card photos. Upload `assets/generated/items/oto2-01-disc.webp` to `oto2-08-game-plan.webp` and paste each link into `ITEMS`, in order (each slot has the file name next to it). |
 
 ### Page 5: OTO 2 downsell (same workshop, $297)
 - **Step name / path:** `OTO 2 Downsell` / `/superpower-oto2-ds`
 - **Code:** `code/ghl-oto2-downsell-page.html`
 - **Page title:** `Built and Wired | Karl Jacobi`
-- **Settings:** `YES_URL` = Kajabi checkout link for the $297 option. `NO_URL` = the thank-you page link (`…/superpower-thank-you`). Images and `ITEMS`: the same links as OTO 2.
+- **Settings:** `YES_URL` = Kajabi checkout link for the $297 option. `NO_URL` = the thank-you page link (`…/superpower-thank-you`). Images, `ITEMS`, `VIDEO_TESTIMONIALS` and `IMAGES.ben`: the same links as OTO 2.
 
 ### Page 6: Thank you / access
 - **Step name / path:** `Thank You` / `/superpower-thank-you`
@@ -196,6 +200,7 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `CALL_LENGTH` | ask the user (`[30] minutes` is a placeholder) |
 | `VIDEO_EMBED_URL` | Karl's booking-page video when it's ready, else `""` |
 | `VIDEO_TESTIMONIALS` | the same 3 client videos as the lander. For each person, upload `assets/testimonials/testimonial-<name>.mp4` and `poster-<name>.jpg` to GHL Media (reuse them if already uploaded for the lander) and paste the links into `video` and `poster`. Names, roles and quotes are already filled in. |
+| `IMAGES.ben` | Ben Newman's photo: reuse the `assets/ben-newman.jpg` link from the lander |
 | `IMAGES.logo` | already filled in (white logo) |
 | `shotTed`, `shotTrevor`, `shotYolanda` | the same links as OTO 1 |
 | `IMAGES.karl` | already filled in |

@@ -645,6 +645,75 @@ window.KJ_PAGE = {
 
 /* desktop scale: matches the approved 80% look */
 @media (min-width:1025px){#kj{zoom:.8}}
+
+/* ===== SUB-PAGE UPGRADE ===== */
+#kj .kj-dk .kj-heroband{padding-bottom:120px}
+#kj .kj-kbar{position:relative;z-index:6;max-width:1080px;margin:-70px auto 0;padding:0 24px}
+#kj .kj-kbar-in{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px;box-shadow:0 34px 70px -34px rgba(10,16,32,.55),0 0 0 1px rgba(10,16,32,.06)}
+#kj .kb{padding:28px 20px 26px;text-align:center;position:relative}
+#kj .kb+.kb::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:#E5EAF0}
+#kj .kb b{display:block;font:800 40px/1 'Inter',sans-serif;letter-spacing:-.035em;background:linear-gradient(90deg,#1E8E8E,#2AA7A7 60%,#3BC4C4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#kj .kb span{display:block;margin-top:9px;font-size:14px;line-height:1.4;color:#64748B}
+#kj .kj-rbs{position:relative;height:130px;margin:8px 0 -20px;overflow:hidden;pointer-events:none}
+#kj .kj-rb{position:absolute;left:-5%;width:110%;overflow:hidden;white-space:nowrap;padding:13px 0}
+#kj .kj-rb.a{top:26px;transform:rotate(-2.6deg);background:linear-gradient(90deg,#1E8E8E,#2AA7A7,#3BC4C4);box-shadow:0 14px 40px -14px rgba(42,167,167,.7);z-index:2}
+#kj .kj-rb.b{top:60px;transform:rotate(2deg);background:#0A1020}
+#kj .kj-rb .tr{display:inline-flex;animation:kjmq 40s linear infinite}
+#kj .kj-rb.b .tr{animation-direction:reverse;animation-duration:48s}
+#kj .kj-rb span{font:800 19px/1 'Inter',sans-serif;letter-spacing:-.01em;padding:0 16px;display:inline-flex;align-items:center;gap:32px}
+#kj .kj-rb.a span{color:#0A1020}#kj .kj-rb.b span{color:#fff}
+#kj .kj-rb span::after{content:"✦";font-size:15px}#kj .kj-rb.b span::after{color:#2AA7A7}
+@keyframes kjmq{to{transform:translateX(-50%)}}
+#kj .kj-chunk.kj-first{border-top:0}
+/* steps */
+#kj .kj-step{position:relative;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;box-shadow:0 10px 26px -18px rgba(10,16,32,.3)}
+#kj .kj-step:hover{transform:translateY(-2px);border-color:rgba(42,167,167,.55);box-shadow:0 18px 36px -20px rgba(30,142,142,.5)}
+#kj .kj-step b{background:linear-gradient(135deg,#3BC4C4,#1E8E8E);color:#fff;box-shadow:0 8px 20px -8px rgba(42,167,167,.8)}
+/* dark roadmap panel */
+#kj .kj-main>section.kj-road{background:radial-gradient(120% 80% at 100% 0,rgba(42,167,167,.28),transparent 55%),radial-gradient(rgba(148,163,184,.14) 1px,transparent 1.4px) 0 0/18px 18px,#0A1020;border-radius:24px;padding:46px 36px;border:0;margin:20px 0;color:#CBD5E1}
+#kj .kj-road h2{color:#fff}#kj .kj-road .kj-eyebrow{color:#7FE0E0}
+#kj .kj-road .kj-steps{position:relative;gap:12px}
+#kj .kj-road .kj-steps::before{content:"";position:absolute;left:46px;top:30px;bottom:30px;width:2px;background:linear-gradient(#2AA7A7,rgba(42,167,167,.1))}
+#kj .kj-road .kj-step{background:rgba(255,255,255,.04);border-color:rgba(148,163,184,.18);box-shadow:none}
+#kj .kj-road .kj-step:hover{border-color:rgba(59,196,196,.6);background:rgba(42,167,167,.08)}
+#kj .kj-road .kj-step b{position:relative;z-index:1}
+#kj .kj-road .kj-step h4{color:#fff}#kj .kj-road .kj-step p{color:#94A3B8}
+/* tinted panels */
+#kj .kj-main>section.kj-tint{background:radial-gradient(rgba(30,142,142,.12) 1px,transparent 1.4px) 0 0/18px 18px,#F1F7F8;border-radius:24px;padding:44px 30px;border:0;margin:20px 0}
+#kj .kj-quote{transition:transform .3s,box-shadow .3s}#kj .kj-quote:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(10,16,32,.4)}
+/* schedule tiles */
+#kj .kj-sched{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#kj .kj-sched>div{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--kj-line);border-top:3px solid #2AA7A7;border-radius:16px;padding:20px 20px 22px;box-shadow:0 12px 28px -20px rgba(10,16,32,.35)}
+#kj .kj-sched b{font:800 17px/1.2 'Inter',sans-serif;color:#0A1020}
+#kj .kj-sched span{color:#64748B;font-size:15px;line-height:1.5}
+/* item cards */
+#kj .kj-get-item{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+#kj .kj-get-item:hover{transform:translateY(-4px);border-color:rgba(42,167,167,.55);box-shadow:0 26px 50px -30px rgba(30,142,142,.6)}
+#kj .kj-get-item img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}#kj .kj-get-item:hover img{transform:scale(1.04)}
+/* final CTA */
+#kj .kj-band-box{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 50% 0,rgba(42,167,167,.38),transparent 60%),radial-gradient(rgba(148,163,184,.16) 1px,transparent 1.4px) 0 0/18px 18px,#0A1020;border:1px solid rgba(59,196,196,.3);box-shadow:0 40px 80px -40px rgba(30,142,142,.7);padding:60px 40px}
+#kj .kj-band-box h2{text-transform:none;font-size:34px;line-height:1.15;letter-spacing:-.025em}
+/* help */
+#kj .kj-main>section.kj-help{background:#fff;border:1px solid var(--kj-line);border-radius:22px;padding:34px 30px;margin-top:20px;box-shadow:0 18px 40px -30px rgba(10,16,32,.35)}
+/* Ben card */
+#kj .kj-ben{margin:22px 0 0;display:grid;grid-template-columns:96px 1fr;gap:6px 22px;align-items:center;background:#fff;border:1px solid var(--kj-line);border-radius:20px;padding:24px 26px;box-shadow:0 18px 40px -30px rgba(10,16,32,.4)}
+#kj .kj-ben-ph{grid-row:span 2;width:96px;height:96px;border-radius:50%;overflow:hidden;background:#0A1020;display:flex;align-items:center;justify-content:center;color:#7FE0E0;font-weight:800;box-shadow:0 0 0 4px #E6F4F4}
+#kj .kj-ben-ph img{width:100%;height:100%;object-fit:cover}
+#kj .kj-ben blockquote{margin:0;font:italic 400 17px/1.5 'Inter',sans-serif;color:#0A1020}
+#kj .kj-ben figcaption{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+#kj .kj-ben figcaption b{font-size:15px;color:#0A1020}#kj .kj-ben figcaption span{font-size:13px;color:#64748B}
+@media(max-width:900px){
+ #kj .kj-kbar{margin-top:-60px}#kj .kj-kbar-in{grid-template-columns:1fr 1fr}
+ #kj .kb:nth-child(3)::before{display:none}#kj .kb:nth-child(n+3){border-top:1px solid #E5EAF0}
+ #kj .kb{padding:20px 12px}#kj .kb b{font-size:30px}#kj .kb span{font-size:13px}
+ #kj .kj-rbs{height:104px}#kj .kj-rb span{font-size:15px;gap:24px}#kj .kj-rb{padding:10px 0}#kj .kj-rb.b{top:52px}
+ #kj .kj-sched{grid-template-columns:1fr}
+ #kj .kj-main>section.kj-road,#kj .kj-main>section.kj-tint{padding:34px 18px;border-radius:18px}
+ #kj .kj-road .kj-steps::before{left:44px}
+ #kj .kj-ben{grid-template-columns:1fr;text-align:center;justify-items:center}#kj .kj-ben-ph{grid-row:auto}#kj .kj-ben figcaption{justify-content:center;flex-direction:column;align-items:center}
+ #kj .kj-band-box{padding:44px 22px}#kj .kj-band-box h2{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){#kj .kj-rb .tr{animation:none}#kj .kj-step,#kj .kj-get-item,#kj .kj-get-item img,#kj .kj-quote{transition:none}}
 </style>
 
 <div id="kj">
@@ -662,6 +731,8 @@ window.KJ_PAGE = {
   </section>
 </div></div>
 </div>
+<div class="kj-kbar"><div class="kj-kbar-in"><div class="kb"><b>15</b><span>short video lessons</span></div><div class="kb"><b>2–3 min</b><span>for most lessons</span></div><div class="kb"><b>5</b><span>simple steps: Look, Listen, Pick, Name, Ask</span></div><div class="kb"><b>1</b><span>printable workbook</span></div></div></div>
+<div class="kj-rbs" aria-hidden="true"><div class="kj-rb a"><div class="tr"><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Your one line</span><span>Talk to 5 people</span><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Your one line</span><span>Talk to 5 people</span></div></div><div class="kj-rb b"><div class="tr"><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Your one line</span><span>Talk to 5 people</span><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Your one line</span><span>Talk to 5 people</span></div></div></div>
 <div class="kj-wrap kj-chunk kj-first">
 <div class="kj-main">
   <section>
@@ -675,7 +746,7 @@ window.KJ_PAGE = {
     </div>
     <div class="kj-cta-row kj-two-btn"><a class="kj-btn" data-link="LOGIN_URL" href="#">Log in to the masterclass →<small>Use the email you ordered with</small></a><a class="kj-btn kj-btn-alt" data-link="BOOKING_URL" href="#">Book your call →<small>Pick a time that suits you</small></a></div>
   </section>
-  <section>
+  <section class="kj-road">
     <span class="kj-eyebrow">Your roadmap</span>
     <h2>The 5 Steps You’ll Go Through</h2>
     <div class="kj-steps">
@@ -686,7 +757,7 @@ window.KJ_PAGE = {
       <div class="kj-step"><b>5</b><div><h4>Ask</h4><p>Talk to 5 people before you spend a dollar.</p></div></div>
     </div>
   </section>
-  <section>
+  <section class="kj-help">
     <h2>Need Help?</h2>
     <p>Can’t find your login, or something isn’t working? Email <a data-mail href="#" style="font-weight:700;text-decoration:underline;color:var(--kj-ink)">[NEED FROM CLIENT: support email]</a> and we’ll sort it out.</p>
     <p class="kj-sign">Karl Jacobi</p>
