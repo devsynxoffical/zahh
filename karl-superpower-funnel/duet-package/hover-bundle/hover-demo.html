@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#F6F1E6;font-family:Inter,sans-serif}
+.stage{position:relative;width:900px;aspect-ratio:2899/1387;margin:60px auto}
+.ring{position:absolute;z-index:4;width:30%;aspect-ratio:1;border-radius:50%;border:3px solid #2AA7A7;
+ background:radial-gradient(circle,rgba(42,167,167,.30),rgba(42,167,167,.10) 55%,transparent 72%);
+ box-shadow:0 0 50px 10px rgba(42,167,167,.45),inset 0 0 40px 6px rgba(42,167,167,.35);transform:translate(-50%,-50%);opacity:0;
+ transition:left .45s ease,top .45s ease,width .45s ease,opacity .3s ease;pointer-events:none}
+.stage.on .ring{opacity:1}
+.it{position:absolute;transition:transform .35s ease,filter .35s ease}
+.it img{width:100%;display:block}
+.it:hover{transform:translateY(-4%) scale(1.07);z-index:6 !important;filter:drop-shadow(0 24px 30px rgba(10,16,32,.35))}
+</style></head><body><div class="stage" id="s"><div class="ring" id="r"></div>
+<div class="it" style="left:1.38%;top:30.86%;width:22.73%;z-index:1"><img src="images/bundle-offer-tablet.webp"></div>
+<div class="it" style="left:22.35%;top:22.28%;width:22.42%;z-index:2"><img src="images/bundle-workbook-box.webp"></div>
+<div class="it" style="left:46.71%;top:2.88%;width:27.32%;z-index:3"><img src="images/bundle-masterclass-box.webp"></div>
+<div class="it" style="left:75.44%;top:27.76%;width:23.18%;z-index:4"><img src="images/bundle-test-plan-tablet.webp"></div>
+</div><script>
+const s=document.getElementById('s'),r=document.getElementById('r');
+s.querySelectorAll('.it').forEach(el=>{el.addEventListener('mouseenter',()=>{
+ r.style.width=(el.offsetWidth*1.35)+'px';r.style.left=(el.offsetLeft+el.offsetWidth/2)+'px';r.style.top=(el.offsetTop+el.offsetHeight/2)+'px';s.classList.add('on')});});
+s.addEventListener('mouseleave',()=>s.classList.remove('on'));
+</script></body></html>
