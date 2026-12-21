@@ -277,6 +277,7 @@ window.KJ3 = {
 #k3 .hero .tagline{display:inline-block;border:1px solid rgba(42,167,167,.45);background:rgba(42,167,167,.1);color:#D7F2F2;border-radius:999px;padding:9px 18px;font:600 14px/1.4 var(--body);margin-bottom:26px;backdrop-filter:blur(6px)}
 #k3 .hero h1{font-size:clamp(30px,4.1vw,56px);max-width:1120px;margin-bottom:24px}
 #k3 .hero h1 em{font-style:inherit}
+@media (min-width:701px){#k3 .hero h1 .pill{white-space:nowrap}}
 #k3 .hero .script{font:600 italic 20px/1.5 var(--body);color:#fff;max-width:860px;margin-bottom:10px}
 #k3 .hero .script::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--teal);margin-right:10px;transform:rotate(45deg) translateY(-2px)}
 #k3 .hero .sub{color:var(--s4);font-size:17px;max-width:800px;margin-bottom:40px}
@@ -709,7 +710,7 @@ window.KJ3 = {
 @media (max-width:700px){#k3 .deskcard{max-width:none}#k3 .ft{padding-bottom:110px}}
 
 /* hero headline: one clean block, one highlight */
-#k3 .hero h1{font-size:clamp(28px,3.5vw,50px);line-height:1.06;font-stretch:108%;letter-spacing:-.01em;max-width:1080px;text-wrap:balance;margin-bottom:26px}
+#k3 .hero h1{font-size:clamp(28px,3.05vw,44px);line-height:1.08;font-stretch:108%;letter-spacing:-.01em;max-width:none;margin-bottom:26px}
 #k3 .hero h1 em{font-style:inherit}
 @media (max-width:700px){#k3 .hero h1{font-size:25px;line-height:1.1;font-stretch:104%}}
 </style>
@@ -722,7 +723,7 @@ window.KJ3 = {
 <!-- ===== HERO ===== -->
 <div class="hero dk"><div class="w">
   <span class="tagline">If your business lives on Amazon, Walmart or any marketplace, you don’t own it. You rent it.</span>
-  <h1>How the “Find Your Superpower” Method Helps Marketplace Sellers Stop <em class="pill">Renting</em> Their Business and Build One No Platform Can Turn Off…</h1>
+  <h1>How the “<em class="pill">Find Your Superpower</em>” Method Helps Marketplace Sellers Stop <em class="pill">Renting</em> Their Business and Build One No Platform Can Turn Off…</h1>
   <div class="script">Without buying a single unit of inventory, without listings to protect, and without starting from zero. Just what you already know.</div>
   <p class="sub">Even if you think there’s nothing inside you anyone would pay for, even if you’ve already lost money, and even if you’re still selling today.</p>
   <div class="hero-grid">
