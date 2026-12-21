@@ -2,11 +2,13 @@
 
 **How to use this file**
 - In GHL, go to **Marketing → Emails → Templates**. Create one template per email below, using the **template name** shown (for example `FYS A1 – Lead, no purchase (1h)`).
-- Use a **plain, simple layout**: white background, one column, text only, plus one teal button where a link is shown as **[Button: …]**. These should read like a personal email from Karl, not a newsletter.
+- **Use the designed HTML versions.** Every email below is ready as a finished, branded, mobile-friendly HTML file in `messages/emails-html/` (`FYS-A1.html`, `FYS-B1.html`, …). In GHL, create the template with the **Code / HTML editor** (not the drag-and-drop builder), then paste the whole file. Open `messages/EMAIL-PREVIEWS.html` to see every email with sample data, on desktop and mobile.
+- The text below is the same copy in readable form, for reviewing and editing. If you change wording, change it in the HTML file as well.
+- **Design:** dark header with Karl's white logo and a teal line, white card, teal button, Karl's photo signature, grey footer. The logo and photo load from Karl's GHL media, so nothing needs uploading.
 - **Merge fields:** `{{contact.first_name}}` is the contact's first name. Fields that start with `{{custom_values.…}}` come from the custom values you create in `02-Automations-Build-Guide.md` Step 2. Fields that start with `{{appointment.…}}` come from the calendar booking. Before saving, check each one in GHL's merge field picker. If GHL names it slightly differently, use GHL's name.
 - If a first name is missing, GHL leaves it blank. Set the fallback to **"there"** where GHL allows it (e.g. `{{contact.first_name | default: "there"}}`, or the fallback box in the picker).
 - **From name:** Karl Jacobi. **From email:** `{{custom_values.fys_support_email}}` (confirm with Karl). **Reply-to:** the same email.
-- **Footer:** keep GHL's unsubscribe link, and add Karl's business mailing address. US law (CAN-SPAM) requires it. [NEED FROM CLIENT: mailing address]
+- **Footer:** every customer email already has an unsubscribe link (`{{unsubscribe_link}}`) and Karl's mailing address (`{{custom_values.fys_mailing_address}}`, required by US law). In GHL, send yourself a test and check the unsubscribe link works. If GHL uses a different unsubscribe merge tag, swap it in all 17 customer emails. [NEED FROM CLIENT: mailing address]
 - Don't add countdowns, "only X spots" claims or "price goes up" claims. None of those are true for this offer.
 
 ---

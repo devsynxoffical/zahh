@@ -11,6 +11,15 @@ Work through this file **top to bottom, one page at a time**. Finish one page an
 
 ---
 
+## ⚠ This is a TEST build on a temporary link
+
+- Build everything so it **really works**: real pages, real Kajabi checkout, real webhooks, real emails, SMS and WhatsApp, and the real booking flow.
+- Run it **only on a temporary link** with **test contacts** (tag `fys-test`), and **never on Karl's live domain or for his real customers**. The details are in `02-Automations-Build-Guide.md` **Step 0**. Read it before you start.
+- **Done means tested:** a step is only done once a test contact has gone through it and the user has seen the result.
+- **Go-live is not part of this job.** The checklist for it is in `02-Automations-Build-Guide.md` Step 14. Don't run it.
+
+---
+
 ## Ground rules (always)
 
 - **Ask the user before** you save, publish, delete, rename or overwrite anything.
@@ -36,7 +45,9 @@ Work through this file **top to bottom, one page at a time**. Finish one page an
 | `client-files/` | What was downloaded from Karl's live page: copy, video transcript, testimonials and images |
 | `checkout/Kajabi-Checkout-Setup.md` | Text and settings for the Kajabi checkout |
 | `02-Automations-Build-Guide.md` | Tags, pipeline, Kajabi→GHL connection, calendar, all workflows, tracking and the full test plan |
-| `messages/01-Email-Templates.md` | Every email (abandoned checkout, onboarding, bump, upsells, booking, no-show, team alerts) |
+| `messages/01-Email-Templates.md` | The copy, subject lines and preview text of all 19 emails (abandoned checkout, onboarding, bump, upsells, booking, no-show, team alerts) |
+| `messages/emails-html/` | **The designed, ready-to-paste HTML version of every email** (`FYS-A1.html` … `FYS-N2.html`) |
+| `messages/EMAIL-PREVIEWS.html` | Open in a browser to see every email, designed, with sample data |
 | `messages/02-SMS-Templates.md` | Every SMS, plus the A2P 10DLC registration text |
 | `messages/03-WhatsApp-Templates.md` | WhatsApp templates to submit to Meta (optional) |
 
@@ -87,7 +98,7 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 
 ## Part 3: How to build any GHL page (same for all 7)
 
-1. In GHL, go to **Sites → Funnels**, open the funnel, and **add a step** with the name and path from the table in Part 4.
+1. In GHL, go to **Sites → Funnels**, open the funnel, and **add a step** with the name and path from the table in Part 4. The funnel uses the **temporary link** (see the TEST build note at the top); copy each step's full temporary URL into a list as you go.
 2. Open the step in the editor. If it has template content, ask before you delete it.
 3. Add **one Section** (Full Width, padding 0, no background) → **one Row** (Full Width, padding 0, 1 column) → set the **Column** padding to 0.
 4. Add **one Custom JS/HTML element** (sometimes called "Code") to the column.

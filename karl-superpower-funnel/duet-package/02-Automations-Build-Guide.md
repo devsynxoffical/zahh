@@ -6,6 +6,27 @@ Do the steps **in order**. After each step, tell the user what you did and get a
 
 ---
 
+## Step 0: TEST MODE (read this first; it applies to every step)
+
+**This job is a test build, not a production launch.** Everything must actually work: real emails delivered, real SMS, real Kajabi checkout, real webhooks, the real calendar. But only for test contacts, on a temporary link, and never for Karl's real customers.
+
+1. **Temporary link.** The GHL funnel runs on a temporary address, not on Karl's live domain or the live `/superpower` page. Ask the user which to use:
+   - **(a)** a test subdomain the user controls and connects in GHL (e.g. `test.<agency domain>`); the user does any DNS changes, or
+   - **(b)** each funnel step's GHL **Preview** link (Step → Preview → copy URL).
+
+   Write the full temporary link of every page into a table for the user. Every "next page" link, Kajabi redirect and custom value uses these temporary links for now. If GHL has an option to hide the funnel from search engines, turn it on.
+2. **Test contacts only.** Before you build any workflow, create the test contacts the user gives you (their own email and phone, 1–3 of them) and give each one the tag **`fys-test`**.
+3. **Test gate in every workflow.** In W1 to W9, put this right after the trigger (in W1 and W2, right after the Create/Update Contact step): **If/Else → contact has tag `fys-test`** → continue. **Otherwise → End** (no messages, no tags, no pipeline changes). With the gate in place, you can **publish** the workflows so they really run, and real customers still can't get a test message.
+4. **Kajabi in test mode.** Ask the user whether the 4 offers are already selling to real customers.
+   - If **yes**, don't touch them. Ask the user to duplicate each one as a **hidden test offer** named `TEST – …`. Point their redirects at the temporary links, and their webhooks at GHL.
+   - If **no** (new offers), you may use them directly. Real purchases are still gated by `fys-test`.
+   - Test purchases use a **100%-off coupon** that the user creates and keeps private. No real card charges.
+5. **Calendar.** Use Karl's real call calendar only if the user says so. Otherwise ask the user to duplicate it as `TEST – Call with Karl` and use that copy.
+6. **Done means tested.** A step only counts as done when a test contact has gone through it and the user has seen it work (email in their inbox, SMS on their phone, tag on the contact, opportunity in the right stage). "It should work" isn't done.
+7. **No go-live.** Don't switch to Karl's live domain, don't remove the test gates, and don't point anything at the real `/superpower` page. Go-live is a separate job the user starts later with the checklist in Step 14.
+
+---
+
 ## Step 1: Check the account (read only, change nothing)
 
 Look, then report to the user:
@@ -29,6 +50,7 @@ Create a folder **"Find Your Superpower"** and add these. GHL turns each name in
 | FYS Call Length | `{{custom_values.fys_call_length}}` | e.g. `30 minutes` [NEED FROM CLIENT] |
 | FYS DISC Link | `{{custom_values.fys_disc_link}}` | link to the DISC assessment [NEED FROM CLIENT] |
 | FYS Enneagram Link | `{{custom_values.fys_enneagram_link}}` | link to the Enneagram assessment [NEED FROM CLIENT] |
+| FYS Mailing Address | `{{custom_values.fys_mailing_address}}` | Karl's business postal address, shown in the email footer [NEED FROM CLIENT] |
 | FYS Workshop Join Info | `{{custom_values.fys_workshop_join_info}}` | one sentence on how buyers join the live sessions (Zoom link or "you'll get the link by email before each session") [NEED FROM CLIENT] |
 
 If GHL creates a slightly different key, use GHL's key and update every template that uses it.
@@ -39,6 +61,7 @@ Create these, all starting with `fys-`:
 
 | Tag | Means |
 |---|---|
+| `fys-test` | test contact. **Only contacts with this tag get any workflow messages during the test phase.** |
 | `fys-lead` | gave their name and email on the sales page |
 | `fys-sms-ok` | ticked the SMS/WhatsApp consent box and gave a phone number |
 | `fys-buyer` | bought the $27 masterclass |
@@ -185,10 +208,17 @@ Create a folder **"Find Your Superpower"**. Build each workflow, keep it in **Dr
 
 ## Step 9: Email templates, SMS and WhatsApp
 
-1. Create every email in `messages/01-Email-Templates.md` as a GHL email template, using the exact names given.
+1. Create every email as a GHL email template, using the exact names given in `messages/01-Email-Templates.md`. Paste the matching designed file from `messages/emails-html/` into the **Code / HTML** editor. Set the subject and preview text from the `.md` file.
 2. Create every SMS in `messages/02-SMS-Templates.md` as a GHL SMS template, or paste the text straight into the workflow's SMS action.
 3. If the user wants WhatsApp: submit every template in `messages/03-WhatsApp-Templates.md` to Meta for approval. Use them only once they're approved.
-4. Send each email template to the **user's own test email** (GHL's "Send test") and ask them to check it on their phone.
+4. Send each email template to the **user's own test email** (GHL's "Send test"), and ask them to check it on their phone **and** desktop:
+   - the logo and photo show
+   - the button works
+   - the merge fields fill in (no `{{…}}` left showing)
+   - nothing is cut off
+   - it isn't in spam
+
+   Fix any problem before you move on.
 
 ## Step 10: Page settings that link to these
 
@@ -218,7 +248,7 @@ Use a test contact (the user's own email and phone). **No real card payments.** 
 | 8 | Click every link in every email | Each goes to the right page |
 | 9 | Click Privacy, Terms, Disclaimer and Contact in each page footer | Each opens the right page |
 
-Set any shortened waits back to their real times, and delete the test contact and test opportunities (ask first).
+Run every test on the **temporary links**, with the **`fys-test`** contacts. Record the result of each row (pass/fail, with a screenshot or the user's confirmation). Set any shortened waits back to their real times. **Keep** the test contacts until the user says the test phase is over.
 
 ## Step 13: Report to the user
 
@@ -228,3 +258,20 @@ List:
 - the Kajabi connection route used, and whether the test passed
 - A2P, email domain and WhatsApp status
 - every `[NEED FROM CLIENT]` item still open
+- the test results table from Step 12, and the temporary link of every page
+
+---
+
+## Step 14: Go-live checklist (DON'T DO THIS NOW; only when the user starts the go-live job)
+
+For later, so nothing is missed when Karl approves the switch:
+1. Connect Karl's real domain to the funnel, and decide with Karl whether v2 replaces the current `/superpower` page.
+2. Update every link from temporary to real:
+   - page settings (`NO_URL`, `BOOKING_URL`, `CHECKOUT_URL`, `YES_URL`)
+   - custom values (`fys_booking_url`, `fys_checkout_url`)
+   - Kajabi redirects
+   - the calendar's after-booking redirect
+3. Switch from the `TEST –` Kajabi offers and calendar to the real ones (and their webhooks).
+4. Remove the `fys-test` gate from W1–W9.
+5. Make sure A2P 10DLC and the email sending domain are approved.
+6. Run Step 12 once more on the live links with one real (refunded) purchase, and only with Karl's OK.
