@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bundle section preview</title></head><body style="margin:0">
+<!-- Find Your Superpower: bundle section. Paste into one GHL "Custom JS/HTML" element. -->
+<script>
+window.KJB = {
+  IMAGE: "../assets/generated/fys-bundle-boxes-transparent.webp",            // upload assets/generated/fys-bundle-boxes.webp to GHL Media and paste its link here
+  CTA_URL: "#",         // link for the button (the checkout page)
+  PRICE: "$27"
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+#kjb{background:#F6F1E6;padding:80px 24px 88px;font-family:'Inter',Arial,sans-serif;color:#334155;text-align:center}
+#kjb *{box-sizing:border-box}
+#kjb .in{max-width:1180px;margin:0 auto}
+#kjb h2{margin:0 auto 12px;max-width:760px;font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.025em;color:#0A1020}
+#kjb h2 span{color:#1E8E8E}
+#kjb .lead{margin:0 auto 26px;max-width:600px;font-size:18px;line-height:1.55;color:#334155}
+#kjb .img{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto 8px}
+#kjb .ph{aspect-ratio:2859/1307;display:flex;align-items:center;justify-content:center;border:2px dashed #94A3B8;border-radius:18px;color:#64748B;font-size:15px}
+#kjb .items{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px auto 36px;max-width:1040px;text-align:left}
+#kjb .it{background:#fff;border-radius:16px;padding:18px 18px 20px;box-shadow:0 18px 36px -26px rgba(10,16,32,.45)}
+#kjb .it b{display:block;font-size:16px;color:#0A1020;margin-bottom:4px}
+#kjb .it span{font-size:14.5px;line-height:1.45;color:#334155}
+#kjb .btn{display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:18px 40px;border-radius:14px;background:linear-gradient(180deg,#2AA7A7,#1E8E8E);color:#fff;text-decoration:none;font-weight:800;font-size:19px;box-shadow:0 20px 40px -18px rgba(30,142,142,.8);transition:transform .2s,box-shadow .2s}
+#kjb .btn small{font-weight:500;font-size:13px;color:#fff;opacity:.92}
+#kjb .btn:hover{transform:translateY(-2px);box-shadow:0 26px 46px -18px rgba(30,142,142,.9)}
+#kjb .btn:focus-visible{outline:3px solid #0A1020;outline-offset:3px}
+@media(max-width:900px){#kjb{padding:56px 18px 64px}#kjb .items{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){#kjb .items{grid-template-columns:1fr}#kjb .lead{font-size:16px}}
+@media (prefers-reduced-motion:reduce){#kjb .btn{transition:none}}
+</style>
+<section id="kjb">
+ <div class="in">
+  <h2>Everything you get for <span data-price>$27</span></h2>
+  <p class="lead">Find the one thing you already know that people will pay for. Then say it in one line and test it with 5 people.</p>
+  <div data-img></div>
+  <div class="items">
+   <div class="it"><b>The masterclass</b><span>15 short video lessons. Most are 2–3 minutes.</span></div>
+   <div class="it"><b>The workbook</b><span>Printable. One page for each step.</span></div>
+   <div class="it"><b>Your one-line offer</b><span>Say who you help and what they get, in one line.</span></div>
+   <div class="it"><b>5-person test plan</b><span>Talk to 5 people before you spend a dollar.</span></div>
+  </div>
+  <a class="btn" data-cta href="#">Get instant access<small>One payment of <span data-price>$27</span></small></a>
+ </div>
+</section>
+<script>
+(function(){var S=window.KJB||{},R=document.getElementById('kjb');if(!R)return;
+ function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+ R.querySelector('[data-img]').innerHTML=S.IMAGE?'<img class="img" src="'+e(S.IMAGE)+'" alt="Find Your Superpower masterclass, workbook, one-line offer and 5-person test plan" loading="lazy">':'<div class="ph">Bundle image goes here (paste its link into IMAGE)</div>';
+ R.querySelectorAll('[data-price]').forEach(function(x){x.textContent=S.PRICE||'$27';});
+ R.querySelectorAll('[data-cta]').forEach(function(a){a.href=S.CTA_URL||'#';});
+})();
+</script>
+</body></html>
