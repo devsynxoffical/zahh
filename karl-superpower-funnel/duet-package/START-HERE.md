@@ -1,6 +1,11 @@
 # Find Your Superpower Funnel: Full Build Plan (for Claude Duet)
 
-You are helping the user build Karl Jacobi's "Find Your Superpower" funnel. The pages are built in **GoHighLevel (GHL)**. Checkout and course delivery are in **Kajabi**. All page code is finished and is in this package. Your job is to create the pages, paste the code, fill in the settings, connect the links, and test.
+You are helping the user build Karl Jacobi's "Find Your Superpower" funnel. The pages are built in **GoHighLevel (GHL)**. Checkout and course delivery are in **Kajabi**. All page code and all message text are finished and are in this package. Your job is to:
+
+1. create the 7 GHL pages and connect every button (this file)
+2. set up the Kajabi checkout (`checkout/Kajabi-Checkout-Setup.md`)
+3. build everything behind the pages: tags, pipeline, the Kajabi→GHL connection, the calendar, and the email, SMS and WhatsApp workflows (`02-Automations-Build-Guide.md`)
+4. test the whole flow end to end, and report back.
 
 Work through this file **top to bottom, one page at a time**. Finish one page and get the user's OK before you start the next.
 
@@ -13,7 +18,7 @@ Work through this file **top to bottom, one page at a time**. Finish one page an
 - **Don't type passwords or card details.** If a login is needed, ask the user to do it.
 - **Don't edit, rename or delete Karl's current live page** at `/superpower` (go.successwithkarl.com/superpower). The new main page goes on a new step.
 - **Don't rewrite the page code.** Only change the settings block at the top of each file (`window.KJ3` or `window.KJ_PAGE`), between the quotes.
-- **Write nothing on any page** that mentions AI tools, Claude or who built it. (The one exception is the checkout bump text in Part 3. It names ChatGPT, Claude and Gemini, and Karl wrote it, so keep it word for word.)
+- **Never say who built the funnel.** No mention of Claude, Duet, AI assistants or any agency/tool names in pages, emails, SMS, layer names, workflow names or notes the client can see. (Karl's own product copy mentions an "AI guide", and his checkout bump text names ChatGPT, Claude and Gemini. That's his approved copy, so keep it word for word.)
 - **Don't make up text** for any `[NEED FROM CLIENT ...]` spot. List those spots for the user instead.
 - If a GHL or Kajabi screen looks different from these steps, describe what you see and ask the user before guessing.
 
@@ -30,6 +35,10 @@ Work through this file **top to bottom, one page at a time**. Finish one page an
 | `assets/` | Images to upload to GHL Media |
 | `client-files/` | What was downloaded from Karl's live page: copy, video transcript, testimonials and images |
 | `checkout/Kajabi-Checkout-Setup.md` | Text and settings for the Kajabi checkout |
+| `02-Automations-Build-Guide.md` | Tags, pipeline, Kajabi→GHL connection, calendar, all workflows, tracking and the full test plan |
+| `messages/01-Email-Templates.md` | Every email (abandoned checkout, onboarding, bump, upsells, booking, no-show, team alerts) |
+| `messages/02-SMS-Templates.md` | Every SMS, plus the A2P 10DLC registration text |
+| `messages/03-WhatsApp-Templates.md` | WhatsApp templates to submit to Meta (optional) |
 
 ## Part 2: The funnel map
 
@@ -64,7 +73,13 @@ Ad / link
 [8] Booking confirmed (GHL /superpower-booked)
 ```
 
-**Build order:** pages 1, 3, 4, 5, 6, 7 and 8 in GHL first, all on the same funnel, each as a new step. Then the Kajabi checkouts. Then connect every link (Part 5). Then test (Part 6).
+**Build order:**
+1. `02-Automations-Build-Guide.md` **Step 1**: check the account (read only).
+2. This file, **Parts 3–4**: build the 7 GHL pages, all on the same funnel, each as a new step.
+3. **Part 5** + `checkout/Kajabi-Checkout-Setup.md`: the Kajabi offers and checkout.
+4. `02-Automations-Build-Guide.md` **Steps 2–11**: custom values, tags, pipeline, the Kajabi connection, workflows and messages.
+5. `02-Automations-Build-Guide.md` **Step 12**: the full end-to-end test. Part 6 below is the quick page-only check.
+6. Report (Part 7).
 
 Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 
@@ -94,6 +109,8 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 - **Page title:** `Find Your Superpower | Karl Jacobi`
 - **Follow `01-Main-Lander-v2-Instructions.md`.** The sales video, logo, headshot, course, workbook and client photos are already filled in. Still to do:
   - `CHECKOUT_URL` = the Kajabi checkout link for the $27 masterclass (from Part 5)
+  - `LEAD_WEBHOOK_URL` = the W1 webhook URL (`02-Automations-Build-Guide.md` Step 7). This turns on the Step 1 form (name, email, optional phone, text consent).
+  - `PRIVACY_URL`, `TERMS_URL`, `DISCLAIMER_URL` = Karl's legal pages (ask the user)
   - Upload `assets/karl-speaking-room.jpg`, `karl-podcast.jpg` and `karl-studio-coffee.jpg` to GHL Media, then paste their links into `karl2`, `karl3` and `karl4`
 
 ### Page 3: OTO 1 (First Offer & Launch Kit, $197)
@@ -170,7 +187,9 @@ In the calendar's settings, ask the user whether to set the **"after booking" re
 - **Page title:** `You're Booked | Karl Jacobi`
 - **Settings:** `LOGIN_URL` = the same Kajabi login link. `RESCHEDULE_URL` = optional. `VIDEO_EMBED_URL` = optional. `IMAGES.logo` = the same logo link. `IMAGES.karl` is already filled in.
 
-**On every page:** `SUPPORT_EMAIL` is set to `karl@successwithkarl.com`. Ask the user to confirm it is the right email for buyers.
+**On every page:**
+- `SUPPORT_EMAIL` and `CONTACT_URL` are set to `karl@successwithkarl.com`. Ask the user to confirm it is the right email for buyers.
+- `PRIVACY_URL`, `TERMS_URL` and `DISCLAIMER_URL` are the footer links. Fill them with Karl's legal page links. If he has none, tell the user. Don't write legal pages yourself.
 
 ---
 
@@ -208,4 +227,17 @@ Send one short report:
 - every `[NEED FROM CLIENT ...]` spot still showing on any page
 - anything that didn't work or looked different from the preview
 
-**Known open items (waiting on Karl):** guarantee terms; his reason for the $27 price; videos for OTO 1, OTO 2, thank-you and booking; video testimonials (the WeTransfer link expired, so ask for it again); a photo of Yolanda; call length; the Kajabi login link; whether `karl@successwithkarl.com` is the support email.
+Also include the automation report from `02-Automations-Build-Guide.md` Step 13.
+
+**Known open items (waiting on Karl):**
+- guarantee terms, and his reason for the $27 price
+- videos for OTO 1, OTO 2, thank-you and booking
+- video testimonials (the WeTransfer link expired, so ask for it again)
+- a photo of Yolanda
+- call length, and the Kajabi login link
+- whether `karl@successwithkarl.com` is the support email
+- links to his Privacy, Terms and Earnings Disclaimer pages
+- his business mailing address (for the email footer)
+- the DISC and Enneagram assessment links, and how workshop buyers join sessions
+- A2P 10DLC registration (for SMS), and the WhatsApp setup if wanted
+- Pixel / GA4 IDs if running ads

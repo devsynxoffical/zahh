@@ -14,6 +14,10 @@ window.KJ_PAGE = {
   VIDEO_EMBED_URL: "",       // Karl's OTO 1 video (.mp4 link or Vimeo/YouTube embed link)
   VIDEO_POSTER: "",          // optional picture shown before an .mp4 video plays
   SUPPORT_EMAIL: "karl@successwithkarl.com", // CONFIRM with Karl which email buyers should write to
+  PRIVACY_URL: "#",          // link to Karl's Privacy Policy page  [NEED FROM CLIENT]
+  TERMS_URL: "#",            // link to Karl's Terms page           [NEED FROM CLIENT]
+  DISCLAIMER_URL: "#",       // link to Karl's Earnings Disclaimer   [NEED FROM CLIENT]
+  CONTACT_URL: "mailto:karl@successwithkarl.com", // contact link (CONFIRM email)
   // IMAGES: upload each picture to GHL Media, then paste its URL. Files are in the "assets" folder.
   IMAGES: { logo: "../assets/logo-horizontal-blue.png", kit: "../assets/karl-laptop.jpg", shotTed: "../assets/shot-ted-week3.png", shotTrevor: "../assets/shot-trevor.png", shotYolanda: "../assets/shot-yolanda.png" }
 };
@@ -448,7 +452,7 @@ window.KJ_PAGE = {
 </div>
 <div class="kj-final" style="padding:40px 0 30px"><div class="kj-wrap"><div class="kj-foot" style="margin-top:0;border-top:0;padding-top:0">
   <p>This site is not part of the Facebook website or Meta Platforms, Inc. Not affiliated with Amazon or Walmart. Results vary and depend on the work you put in.</p>
-  <p>© 2026 Karl Jacobi · <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="#">Earnings Disclaimer</a> · <a href="#">Contact</a></p></div></div></div>
+  <p>© 2026 Karl Jacobi · <a href="#" data-link="PRIVACY_URL">Privacy Policy</a> · <a href="#" data-link="TERMS_URL">Terms</a> · <a href="#" data-link="DISCLAIMER_URL">Earnings Disclaimer</a> · <a href="#" data-link="CONTACT_URL">Contact</a></p></div></div></div>
 </div>
 
 <script>

@@ -15,6 +15,10 @@ window.KJ3 = {
   LEAD_WEBHOOK_URL: "",           // OPTIONAL 2-step order: GHL Workflow "Inbound Webhook" URL.
                                   //   Set it = order cards show Name + Email first, send them to GHL,
                                   //   then open checkout. Leave "" = one button straight to checkout.
+  PRIVACY_URL: "#",          // link to Karl's Privacy Policy page  [NEED FROM CLIENT]
+  TERMS_URL: "#",            // link to Karl's Terms page           [NEED FROM CLIENT]
+  DISCLAIMER_URL: "#",       // link to Karl's Earnings Disclaimer   [NEED FROM CLIENT]
+  CONTACT_URL: "mailto:karl@successwithkarl.com", // contact link (CONFIRM email)
   VIDEO_TESTIMONIALS: [           // sidebar video column. embed = Vimeo/YouTube EMBED link, "" = placeholder
     { name: "Ted",     embed: "" },
     { name: "Trevor",  embed: "" },
@@ -102,9 +106,11 @@ window.KJ3 = {
 #k3 .oc .btn{width:100%;font-size:16px;padding:14px 10px}
 #k3 .oc .step{font:800 11px var(--head);letter-spacing:.06em;color:var(--blue);text-transform:uppercase;margin:4px 0 8px}
 #k3 .oc .lead{display:grid;gap:8px;margin-bottom:12px}
-#k3 .oc .lead input{width:100%;border:1px solid #CBD5E1;border-radius:5px;padding:11px 12px;font:500 14px var(--head);color:var(--ink);background:#FFFFFF}
+#k3 .oc .lead input:not([type=checkbox]){width:100%;border:1px solid #CBD5E1;border-radius:5px;padding:11px 12px;font:500 14px var(--head);color:var(--ink);background:#FFFFFF}
 #k3 .oc .lead input:focus{outline:2px solid var(--blue);border-color:transparent}
 #k3 .oc .lead input.bad{border-color:var(--red);background:#FFFFFF}
+#k3 .oc .lead .ok{display:flex;gap:8px;align-items:flex-start;text-align:left;font:400 11.5px/1.45 var(--head);color:var(--muted);cursor:pointer}
+#k3 .oc .lead .ok input{margin-top:2px;width:16px;height:16px;flex:0 0 16px;accent-color:#1E8E8E}
 #k3 .oc .msg{font-size:12px;color:var(--red);min-height:0;margin:-4px 0 8px}
 #k3 .cards{display:flex;justify-content:center;gap:5px;margin:14px 0 8px;flex-wrap:wrap}
 #k3 .cards span{font:800 9px var(--head);border:1px solid var(--line);border-radius:3px;padding:3px 5px;color:#334155;background:#fff}
@@ -613,7 +619,7 @@ window.KJ3 = {
 
 <!-- ===== FOOTER ===== -->
 <div class="ft"><div class="w">
-  <div class="row"><div><b style="color:#fff">KARL JACOBI</b><br>© 2026 Karl Jacobi. All rights reserved.<br><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Earnings Disclaimer</a> | <a href="#">Contact</a></div>
+  <div class="row"><div><b style="color:#fff">KARL JACOBI</b><br>© 2026 Karl Jacobi. All rights reserved.<br><a href="#" data-link="PRIVACY_URL">Privacy Policy</a> | <a href="#" data-link="TERMS_URL">Terms of Service</a> | <a href="#" data-link="DISCLAIMER_URL">Earnings Disclaimer</a> | <a href="#" data-link="CONTACT_URL">Contact</a></div>
   <div style="max-width:520px">This site is not part of the Facebook website or Facebook Inc. Additionally, this site is not endorsed by Facebook in any way. Amazon, Walmart and other marketplace names are used for description only; this site is not affiliated with or endorsed by them.</div></div>
   <p style="margin:0">Results vary and depend on the work you put in. Client results shown are individual experiences, not typical results. Nothing on this page is a promise or guarantee of earnings.</p>
 </div></div>
@@ -635,6 +641,8 @@ window.KJ3 = {
     <div class="lead" data-lead><div class="step">Step 1: Where should we send your access?</div>
       <input type="text" data-fn placeholder="Your first name..." autocomplete="given-name">
       <input type="email" data-em placeholder="Your best email address..." autocomplete="email">
+      <input type="tel" data-ph placeholder="Mobile number (optional)..." autocomplete="tel">
+      <label class="ok"><input type="checkbox" data-ok> <span>Yes, text me (SMS or WhatsApp) my access details and call reminders from Karl Jacobi. Optional. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
       <div class="msg" data-msg></div></div>
     <a class="btn" data-cta data-go href="#"><span data-gol>Get instant access</span> <i class="ar"></i><small>Find your one thing today</small></a>
     <div class="cards"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>DISCOVER</span><span>PAYPAL</span></div>
@@ -675,6 +683,10 @@ window.KJ3 = {
     '<iframe src="'+e(vu)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';}
   R.querySelectorAll('[data-price]').forEach(function(el){if(S.PRICE)el.textContent=S.PRICE;});
   R.querySelectorAll('[data-cta]').forEach(function(a){a.href=S.CHECKOUT_URL||'#';});
+  R.querySelectorAll('[data-link]').forEach(function(a){var k=a.getAttribute('data-link');if(S[k])a.href=S[k];});
+  /* ad tracking: fires only if a Meta Pixel / Google tag is installed in the funnel's tracking code */
+  function trk(ev){try{if(window.fbq)fbq('track',ev);if(window.gtag)gtag('event',ev==='Lead'?'generate_lead':'begin_checkout');}catch(x){}}
+  R.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){trk('InitiateCheckout');});});
   R.querySelectorAll('[data-mail]').forEach(function(a){a.href=S.SUPPORT_EMAIL?'mailto:'+S.SUPPORT_EMAIL:'#';});
   /* two-step order card */
   var HOOK=S.LEAD_WEBHOOK_URL;
@@ -689,9 +701,9 @@ window.KJ3 = {
       var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim());
       fn.classList.toggle('bad',!fn.value.trim());em.classList.toggle('bad',!ok);
       if(!fn.value.trim()||!ok){msg.textContent='Please add your first name and a valid email.';return;}
-      msg.textContent='';go.style.opacity='.7';
+      msg.textContent='';go.style.opacity='.7';trk('Lead');
       var url=S.CHECKOUT_URL||'#',done=false;function next(){if(done)return;done=true;window.location.href=url;}
-      try{fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({first_name:fn.value.trim(),email:em.value.trim(),source:'Find Your Superpower sales page'}),keepalive:true}).then(next,next);}catch(x){next();}
+      try{fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({first_name:fn.value.trim(),email:em.value.trim(),phone:(oc.querySelector('[data-ph]')||{}).value?oc.querySelector('[data-ph]').value.trim():'',sms_consent:!!(oc.querySelector('[data-ok]')||{}).checked&&!!((oc.querySelector('[data-ph]')||{}).value||'').trim(),source:'Find Your Superpower sales page'}),keepalive:true}).then(next,next);}catch(x){next();}
       setTimeout(next,2500);
     });
   });
