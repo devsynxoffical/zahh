@@ -19,12 +19,13 @@ window.KJ_PAGE = {
   DISCLAIMER_URL: "#",       // link to Karl's Earnings Disclaimer   [NEED FROM CLIENT]
   CONTACT_URL: "mailto:karl@successwithkarl.com", // contact link (CONFIRM email)
   // IMAGES: upload each picture to GHL Media, then paste its URL. Files are in the "assets" folder.
-  IMAGES: { logo: "../assets/logo-horizontal-blue.png", workshop: "../assets/karl-speaking-room.jpg", shotTed: "../assets/shot-ted-week3.png", shotTrevor: "../assets/shot-trevor.png", shotYolanda: "../assets/shot-yolanda.png" }
+  // logo sits on the dark header, so use the WHITE logo (logo-horizontal-white.png).
+  IMAGES: { logo: "../assets/logo-horizontal-white.png", workshop: "../assets/karl-speaking-room.jpg", shotTed: "../assets/shot-ted-week3.png", shotTrevor: "../assets/shot-trevor.png", shotYolanda: "../assets/shot-yolanda.png" }
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 #kj{
   /* ---- COLOURS & FONTS (edit here) ---- */
@@ -37,7 +38,7 @@ window.KJ_PAGE = {
   --kj-line:#CBD5E1;        /* borders */
   --kj-check:#1E8E8E;       /* check marks */
   --kj-cross:#64748B;       /* x marks */
-  --kj-head:'Montserrat',Arial,sans-serif;
+  --kj-head:'Archivo','Inter',Arial,sans-serif;
   --kj-body:'Inter',Arial,sans-serif;
   font-family:var(--kj-body);color:var(--kj-text);font-size:18px;line-height:1.6;background:#fff;
   -webkit-font-smoothing:antialiased;width:100%;
@@ -412,23 +413,192 @@ window.KJ_PAGE = {
 #kj .kj-shot img{width:100%;height:auto;object-fit:contain;background:#fff}
 #kj .kj-big-quotes .kj-quote{grid-template-columns:1fr;gap:14px;align-items:start}
 #kj .kj-big-quotes .kj-quote .kj-shot{max-width:620px;border:1px solid var(--kj-line);border-radius:10px;overflow:hidden}
+/* ===================== PREMIUM LAYER (matches the main sales page) ===================== */
+#kj{--mid:#0A1020;--blk:#07090F;--abyss:#05070C;--teal:#2AA7A7;--teal-d:#1E8E8E;--s3:#CBD5E1;--s4:#94A3B8;--s5:#64748B;--s7:#334155;
+  --grad:linear-gradient(135deg,#3BC4C4 0%,#2AA7A7 45%,#1E8E8E 100%);
+  --kj-head:'Archivo','Inter',Arial,sans-serif;--kj-soft:#F5F5F5;--kj-line:#E2E8F0;
+  font-size:17px;line-height:1.65;overflow-x:hidden}
+#kj :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+#kj h1,#kj h2{font-family:var(--kj-head);font-weight:900;font-style:italic;text-transform:uppercase;font-stretch:116%;letter-spacing:-.015em;line-height:1.03}
+#kj h3,#kj h4{font-family:var(--kj-head);font-weight:800;font-stretch:104%;letter-spacing:-.005em}
+#kj .kj-main h2{font-size:clamp(26px,2.5vw,36px);margin-bottom:22px}
+#kj .kj-hl{background:var(--grad);color:var(--mid);padding:.02em .26em .06em;border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#kj .kj-eyebrow{display:inline-block;background:rgba(42,167,167,.12);color:var(--teal-d);font:700 13px/1 var(--kj-body);letter-spacing:0;text-transform:none;padding:8px 13px;border-radius:999px;margin-bottom:14px}
+#kj .kj-ph{background:repeating-linear-gradient(135deg,#EEF2F6 0 12px,#F5F5F5 12px 24px);border-radius:14px;color:var(--s5);font-size:13px}
+#kj .kj-img{border-radius:14px}
+
+/* buttons: teal gradient + shine */
+#kj .kj-btn{background:var(--grad);color:var(--mid);font:900 italic 18px/1.15 var(--kj-head);font-stretch:112%;text-transform:uppercase;letter-spacing:.005em;
+  padding:20px 34px 17px;border-radius:16px;position:relative;overflow:hidden;
+  box-shadow:0 10px 30px -8px rgba(42,167,167,.7),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease,box-shadow .15s ease}
+#kj .kj-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:kjsh 4.5s ease-in-out infinite}
+@keyframes kjsh{0%,70%{left:-60%}100%{left:130%}}
+#kj .kj-btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(42,167,167,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+#kj .kj-btn small{font:600 13px/1.25 var(--kj-body);color:rgba(10,16,32,.75);opacity:1;font-style:normal}
+#kj .kj-nolink{color:var(--s5);font-size:14px}
+#kj .kj-ghost{border-radius:999px;border-width:1.5px;font-weight:700;transition:border-color .2s,color .2s,background .2s}
+
+/* masthead: logo, status strip, progress, hero */
+#kj .kj-dk{background:var(--mid);color:var(--s3);position:relative;isolation:isolate}
+#kj .kj-dk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 50% at 85% 0%,rgba(42,167,167,.22),transparent 70%),radial-gradient(45% 40% at 0% 100%,rgba(30,142,142,.18),transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/56px 56px}
+#kj .kj-brand{background:var(--abyss);border-bottom:1px solid rgba(42,167,167,.2);padding:15px 20px}
+#kj .kj-brand img{height:28px}
+#kj .kj-brand .kj-bt{display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font:900 italic 16px/1 var(--kj-head);font-stretch:118%;text-transform:uppercase}
+#kj .kj-brand .kj-bt i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--grad);color:var(--mid);font-style:normal}
+#kj .kj-alert,#kj .kj-top{background:var(--grad);color:var(--mid);text-align:center;padding:11px 20px;font:700 15px/1.4 var(--kj-body);letter-spacing:0}
+#kj .kj-top b{color:var(--mid);font:900 italic 15px var(--kj-head);font-stretch:112%;margin-right:4px}
+#kj .kj-prog{background:transparent;border-bottom:1px solid rgba(255,255,255,.07)}
+#kj .kj-prog-in{color:var(--s4);padding:18px 24px}
+#kj .kj-prog-in span i{border-color:rgba(255,255,255,.18);color:var(--s4)}
+#kj .kj-prog-in span.done{color:var(--teal)} #kj .kj-prog-in span.done i{background:var(--grad);border-color:transparent;color:var(--mid)}
+#kj .kj-prog-in span.now{color:#fff} #kj .kj-prog-in span.now i{background:#fff;border-color:#fff;color:var(--mid);box-shadow:0 0 0 5px rgba(42,167,167,.3)}
+#kj .kj-prog-in b{background:rgba(255,255,255,.12)}
+#kj .kj-heroband{padding:58px 0 88px}
+#kj .kj-heroband .kj-narrow{max-width:940px}
+#kj .kj-heroband .kj-hero{text-align:center}
+#kj .kj-heroband h1{color:#fff;font-size:clamp(30px,3.7vw,52px);margin:0 auto 20px;max-width:900px}
+#kj .kj-heroband .kj-eyebrow{background:rgba(42,167,167,.12);border:1px solid rgba(42,167,167,.45);color:#D7F2F2;padding:9px 16px;margin-bottom:22px}
+#kj .kj-heroband .kj-lead{color:var(--s3);font-size:18.5px;max-width:760px;margin:0 auto 10px}
+#kj .kj-heroband .kj-small{color:var(--s4)}
+#kj .kj-heroband b,#kj .kj-heroband strong{color:#fff}
+#kj .kj-heroband .kj-cta-row{margin-top:30px}
+#kj .kj-heroband .kj-nolink{color:var(--s4)}
+#kj .kj-heroband .kj-nolink:hover{color:#fff}
+#kj .kj-video{border-radius:20px;background:#000;margin:34px 0;box-shadow:0 0 0 1px rgba(42,167,167,.45),0 0 0 8px rgba(42,167,167,.07),0 30px 90px -20px rgba(42,167,167,.5)}
+#kj .kj-video .kj-play span{background:var(--grad);width:78px;height:78px;box-shadow:0 0 0 12px rgba(42,167,167,.18)}
+#kj .kj-video .kj-play{font-weight:600;color:#E2E8F0}
+#kj .kj-done{max-width:680px;margin:0 auto 30px;text-align:left;background:rgba(42,167,167,.1);border:1px solid rgba(42,167,167,.45);border-radius:18px;backdrop-filter:blur(6px)}
+#kj .kj-done i{background:var(--grad);color:var(--mid)}
+#kj .kj-done p{color:var(--s3)}
+#kj .kj-det{max-width:640px;margin:28px auto;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(42,167,167,.35);border-radius:18px;padding:22px 24px}
+#kj .kj-det div{color:var(--s3);padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07)}
+#kj .kj-det div:last-child{border-bottom:0;padding-bottom:0}
+#kj .kj-det div b{color:var(--teal)}
+#kj .kj-heroband .kj-two-btn{justify-content:center}
+#kj .kj-heroband .kj-ghost{border-color:rgba(255,255,255,.22);color:#fff}
+#kj .kj-heroband .kj-ghost:hover{border-color:var(--teal);color:var(--teal)}
+#kj .kj-heroband .kj-cal{text-align:left;border:0;border-radius:22px;box-shadow:0 0 0 1px rgba(42,167,167,.4),0 30px 90px -24px rgba(42,167,167,.55)}
+#kj .kj-heroband .kj-cal .kj-small{color:var(--kj-muted)}
+#kj .kj-heroband .kj-cal b{color:var(--mid)}
+#kj .kj-cal-h{background:var(--grad);color:var(--mid);font-style:italic;text-transform:uppercase;font-stretch:112%}
+#kj .kj-days span.sel{background:var(--grad);color:var(--mid)}
+#kj .kj-slots span{border-color:rgba(42,167,167,.55);border-radius:12px;color:var(--mid)}
+#kj .kj-calhelp{color:var(--s4)} #kj .kj-calhelp a{color:#fff}
+
+/* body sections */
+#kj .kj-chunk.kj-first{padding-top:72px}
+#kj .kj-main > section{border-bottom:1px solid var(--kj-line)}
+#kj .kj-group{display:flex;align-items:center;gap:10px;border:0;padding:0;margin:30px 0 14px;font:900 italic 15px/1.2 var(--kj-head);font-stretch:112%;color:var(--mid);letter-spacing:0}
+#kj .kj-group::before{content:"";width:28px;height:2px;background:var(--teal);flex:none}
+#kj .kj-get-item{border:1px solid var(--kj-line);border-radius:20px;box-shadow:0 14px 34px -24px rgba(10,16,32,.35);transition:transform .25s ease,box-shadow .25s ease}
+#kj .kj-get-item .kj-get-top{background:var(--mid);background-image:radial-gradient(80% 90% at 85% 0%,rgba(42,167,167,.35),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:auto,28px 28px,28px 28px}
+#kj .kj-get-item .kj-get-top span{font:900 italic 58px/1 var(--kj-head);font-stretch:120%;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:1}
+#kj .kj-get-item .kj-inc{background:var(--grad);color:var(--mid);border-radius:999px;font-weight:800;letter-spacing:.06em}
+#kj .kj-main .kj-get-item{grid-template-columns:112px 1fr}
+#kj .kj-btn-alt{background:#fff;color:var(--mid);box-shadow:inset 0 0 0 2px var(--mid),0 10px 30px -14px rgba(10,16,32,.4)}
+#kj .kj-btn-alt::after{display:none}
+#kj .kj-btn-alt:hover{box-shadow:inset 0 0 0 2px var(--teal),0 14px 34px -14px rgba(42,167,167,.6)}
+#kj .kj-get-item h3{font-size:19px;color:var(--mid)}
+#kj .kj-fit > div{border-radius:22px}
+#kj .kj-fit .kj-yes{background:var(--mid);position:relative;isolation:isolate;overflow:hidden;box-shadow:0 30px 60px -34px rgba(10,16,32,.7)}
+#kj .kj-fit .kj-yes::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 60% at 100% 0%,rgba(42,167,167,.3),transparent 70%)}
+#kj .kj-fit .kj-no{border:1px solid var(--kj-line)}
+#kj .kj-fit h3{font:900 italic 20px/1.1 var(--kj-head);font-stretch:114%;text-transform:uppercase}
+#kj .kj-fit .kj-yes .kj-list li::before{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230A1020' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),var(--grad);background-size:14px,auto;background-position:center;background-repeat:no-repeat}
+#kj .kj-quote{border:1px solid var(--kj-line);border-radius:20px;padding:24px;box-shadow:0 14px 34px -24px rgba(10,16,32,.35);transition:transform .25s ease,box-shadow .25s ease}
+#kj .kj-quote p{color:var(--s7);font-size:17px}
+#kj .kj-quote .kj-who{border-top:1px solid var(--kj-line);padding-top:12px}
+#kj .kj-big-quotes .kj-quote .kj-shot{border-radius:12px;border-color:var(--kj-line)}
+#kj .kj-steps{gap:12px}
+#kj .kj-step{border:1px solid var(--kj-line);border-radius:18px;padding:18px 22px;box-shadow:0 10px 28px -22px rgba(10,16,32,.35);transition:transform .25s ease,box-shadow .25s ease}
+#kj .kj-step b{flex:0 0 50px;height:50px;border-radius:14px;background:var(--grad);color:var(--mid);font:900 italic 22px var(--kj-head);font-stretch:118%}
+#kj .kj-step h4{font-size:18px;color:var(--mid)}
+#kj .kj-step p{color:var(--s5)}
+#kj .kj-get-item:hover,#kj .kj-quote:hover,#kj .kj-step:hover{transform:translateY(-3px);box-shadow:0 26px 50px -26px rgba(10,16,32,.45),0 0 0 1px rgba(42,167,167,.35)}
+#kj .kj-sched{background:#fff;border:1px solid var(--kj-line);border-radius:20px;box-shadow:0 14px 34px -24px rgba(10,16,32,.35)}
+#kj .kj-sched b{color:var(--mid);font-family:var(--kj-head);font-weight:800}
+#kj .kj-sched div{border-color:var(--kj-line)}
+#kj .kj-sign{font:700 44px/1 'Caveat',cursive;color:var(--mid);margin-top:14px}
+#kj .kj-band-box{background:var(--mid);border-radius:26px;position:relative;isolation:isolate;overflow:hidden;color:var(--s3);padding:60px 40px;box-shadow:0 40px 80px -40px rgba(10,16,32,.8)}
+#kj .kj-band-box::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 60% at 50% 0%,rgba(42,167,167,.3),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/44px 44px}
+#kj .kj-band-box h2{font-size:clamp(24px,2.5vw,34px)}
+#kj .kj-band-box .kj-nolink{color:var(--s4)!important}
+
+/* right rail */
+#kj .kj-mini-box{background:#fff;border:1px solid var(--kj-line);border-radius:18px;position:relative;overflow:hidden;padding:22px 22px 20px 26px}
+#kj .kj-mini-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+#kj .kj-mini-box h4{font:900 italic 15px/1.2 var(--kj-head);font-stretch:112%;text-transform:uppercase;color:var(--mid)}
+#kj .kj-card{border:2px solid transparent;border-radius:24px;padding:22px;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;
+  box-shadow:0 34px 80px -34px rgba(10,16,32,.5),0 20px 60px -30px rgba(42,167,167,.5)}
+#kj .kj-card > [data-img],#kj .kj-card > [data-bundle]{border-radius:16px;overflow:hidden}
+#kj .kj-card h3{font:900 italic 21px/1.1 var(--kj-head);font-stretch:114%;text-transform:uppercase;color:var(--mid);margin:16px 0 6px}
+#kj .kj-card .kj-tbd{color:var(--teal-d);font-weight:600}
+#kj .kj-card .kj-price{font:900 italic 44px/1 var(--kj-head);font-stretch:116%;color:var(--mid)}
+#kj .kj-card .kj-price span{background:var(--grad);padding:0 .18em;border-radius:.18em}
+#kj .kj-card .kj-btn{font-size:17px}
+#kj .kj-help a{color:var(--teal-d)}
+
+/* footer */
+#kj .kj-ft{background:var(--abyss);color:var(--s5);font-size:13px;padding:60px 0 40px;overflow:hidden;border-top:1px solid rgba(42,167,167,.18)}
+#kj .kj-ft .kj-fg{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;padding-bottom:26px;border-bottom:1px solid rgba(148,163,184,.14)}
+#kj .kj-ft .kj-flogo{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:#fff;font:900 italic 18px/1 var(--kj-head);text-transform:uppercase;font-stretch:118%}
+#kj .kj-ft .kj-flogo img{height:24px;width:auto}
+#kj .kj-ft p{margin:0 0 10px;font-size:12.5px;line-height:1.65;color:var(--s5)}
+#kj .kj-ft .kj-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#kj .kj-ft .kj-links a{color:var(--s3);border:1px solid rgba(148,163,184,.22);border-radius:999px;padding:8px 13px;font-size:12.5px;transition:border-color .2s,color .2s}
+#kj .kj-ft .kj-links a:hover{color:var(--teal);border-color:var(--teal)}
+#kj .kj-ft .kj-word{font:900 italic clamp(38px,8.4vw,124px)/.9 var(--kj-head);font-stretch:125%;text-transform:uppercase;white-space:nowrap;letter-spacing:-.03em;margin-top:32px;padding-bottom:.04em;
+  background:linear-gradient(180deg,rgba(42,167,167,.6),rgba(42,167,167,.06));-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+
+/* cursor spotlight on cards + reveal */
+#kj .fx{position:relative;isolation:isolate}
+#kj .fx::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s ease;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(42,167,167,.14),transparent 60%)}
+#kj .fx:hover::after{opacity:1}
+#kj .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+#kj .rv.in{opacity:1;transform:none}
+
+@media (max-width:1024px){#kj .kj-ft .kj-fg{grid-template-columns:1fr;gap:20px}}
+@media (max-width:760px){
+  #kj{font-size:16.5px}
+  #kj .kj-heroband{padding:36px 0 56px}
+  #kj .kj-heroband h1{font-size:27px;line-height:1.08;font-stretch:106%}
+  #kj .kj-heroband .kj-lead{font-size:16.5px}
+  #kj .kj-main h2{font-size:25px}
+  #kj .kj-chunk.kj-first{padding-top:44px}
+  #kj .kj-video{margin:26px 0;border-radius:14px}
+  #kj .kj-alert,#kj .kj-top{font-size:13.5px;padding:10px 14px}
+  #kj .kj-prog-in{padding:14px 10px}
+  #kj .kj-band-box{padding:40px 20px;border-radius:20px}
+  #kj .kj-done,#kj .kj-det{border-radius:14px}
+  #kj .kj-det div b{flex-basis:70px}
+  #kj .kj-ft{padding:44px 0 34px}
+}
+@media (prefers-reduced-motion:reduce){#kj .rv{opacity:1;transform:none}#kj .kj-btn::after{animation:none}#kj .fx::after{display:none}}
 </style>
 
 <div id="kj">
 
+<div class="kj-dk">
 <div class="kj-brand" data-img="logo" data-label="Karl Jacobi logo"></div>
 <div class="kj-alert">✓ Your order is complete. Before you go: one last option.</div>
 <div class="kj-prog"><div class="kj-prog-in"><span class="done"><i>✓</i>Checkout</span><b></b><span class="done"><i>✓</i>Offer 1</span><b></b><span class="now"><i>3</i>Offer 2</span><b></b><span class=""><i>4</i>Access</span><b></b><span class=""><i>5</i>Book your call</span></div></div>
-<div class="kj-wrap kj-chunk kj-first">
-<div class="kj-main">
+<div class="kj-heroband"><div class="kj-narrow">
   <section class="kj-hero">
     <span class="kj-eyebrow">Built and Wired · $297</span>
-    <h1 style="font-size:40px">Get The Same <span class="kj-hl">Built And Wired</span> Workshop For $297</h1>
+    <h1>Get The Same <span class="kj-hl">Built And Wired</span> Workshop For $297</h1>
     <p class="kj-lead">Same workshop. Same two reports, the same AI guide, the same live session with Karl and the same Builder’s Playbook. Nothing removed.</p>
     <div class="kj-video" id="kj-video"><div class="kj-play"><span></span>Watch: a quick word from Karl (optional)</div></div>
     <div class="kj-cta-row"><a class="kj-btn" data-link="YES_URL" href="#">Yes, I’ll take Built and Wired for $297 →<small><span data-val="DS_PRICE">$297</span> · One payment</small></a></div>
     <a class="kj-nolink" data-link="NO_URL" href="#">No thanks, take me to my lessons</a>
   </section>
+</div></div>
+</div>
+<div class="kj-wrap kj-chunk kj-first">
+<div class="kj-main">
   <section><span class="kj-eyebrow">What you get</span><h2>Here’s What’s Inside</h2><div class="kj-get" style="grid-template-columns:1fr"><div class="kj-get-item"><div class="kj-get-top"><span>1</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Your DISC report</h3><p>This shows how you work with people: how you talk, decide, sell, and handle pressure. It explains why some tasks feel natural and others drain you.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>2</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>Your Enneagram report</h3><p>This shows what drives you under the surface: what you want most, what you fear, and how you act under stress. It explains why you stall in the same spots.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>3</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>The Built and Wired AI Guide</h3><p>Reports are long, and most people read them once and forget them. This guide reads yours with you. Paste in both reports, and it walks you through them one question at a time, the way Karl does with his private clients. You come away knowing what your results mean for your business, not just what they say.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>4</span></div><div class="kj-get-body"><span class="kj-inc">INCLUDED</span><h3>The live workshop with Karl (up to 90 minutes)</h3><p>Karl walks the room through what each style is built for, then coaches some buyers’ real results live. Every session is recorded.</p></div></div></div><div class="kj-group">Bonus: The Builder’s Playbook · the tools Karl uses himself and teaches his private clients</div><div class="kj-get kj-g2" style=""><div class="kj-get-item"><div class="kj-get-top"><span>5</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>The Prime Your Day System</h3><p>The tool Karl has used for years to lock in on his day before the day gets a vote. Morning prime, evening review, and weekly, monthly and 90-day resets.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>6</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>The Inner Corner</h3><p>The six people every builder needs in their corner, with a map to find yours and spot the gaps.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>7</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>Build Your Corner and Your Network</h3><p>2 live recorded coaching calls. Karl teaching inside his paid coaching program: the six roles, the Rule of 33, and a simple system to stay in touch with the people who matter.</p></div></div><div class="kj-get-item"><div class="kj-get-top"><span>8</span></div><div class="kj-get-body"><span class="kj-inc">BONUS</span><h3>The 2027 Business Game Plan with AI</h3><p>Worksheets and an AI guide that turn your strengths into a plan for the year.</p></div></div></div></section>
   <section><span class="kj-eyebrow">How it works</span><h2>When And How It Happens</h2>
   <div class="kj-sched"><div><b>Live sessions</b><span>One live session a week, alternating Tuesday 11 AM ET and Thursday 4 PM ET.</span></div>
@@ -454,9 +624,14 @@ window.KJ_PAGE = {
   </div></div>
 </aside>
 </div>
-<div class="kj-final" style="padding:40px 0 30px"><div class="kj-wrap"><div class="kj-foot" style="margin-top:0;border-top:0;padding-top:0">
-  <p>This site is not part of the Facebook website or Meta Platforms, Inc. Not affiliated with Amazon or Walmart. Results vary and depend on the work you put in.</p>
-  <p>© 2026 Karl Jacobi · <a href="#" data-link="PRIVACY_URL">Privacy Policy</a> · <a href="#" data-link="TERMS_URL">Terms</a> · <a href="#" data-link="DISCLAIMER_URL">Earnings Disclaimer</a> · <a href="#" data-link="CONTACT_URL">Contact</a></p></div></div></div>
+<footer class="kj-ft"><div class="kj-wrap">
+  <div class="kj-fg">
+    <div><div class="kj-flogo" data-flogo>Karl Jacobi</div><p>© 2026 Karl Jacobi. All rights reserved.</p>
+      <div class="kj-links"><a href="#" data-link="PRIVACY_URL">Privacy Policy</a><a href="#" data-link="TERMS_URL">Terms</a><a href="#" data-link="DISCLAIMER_URL">Earnings Disclaimer</a><a href="#" data-link="CONTACT_URL">Contact</a></div></div>
+    <div><p>This site is not part of the Facebook website or Meta Platforms, Inc. Not affiliated with Amazon or Walmart.</p><p>Results vary and depend on the work you put in.</p></div>
+  </div>
+  <div class="kj-word" aria-hidden="true">Superpower</div>
+</div></footer>
 </div>
 
 <script>
@@ -481,7 +656,17 @@ window.KJ_PAGE = {
   root.querySelectorAll('[data-link]').forEach(function(a){var k=a.getAttribute('data-link');a.href=S[k]||'#';});
   root.querySelectorAll('[data-val]').forEach(function(el){var k=el.getAttribute('data-val');if(S[k])el.textContent=S[k];});
   root.querySelectorAll('[data-mail]').forEach(function(a){if(S.SUPPORT_EMAIL){a.href='mailto:'+S.SUPPORT_EMAIL;a.textContent=S.SUPPORT_EMAIL;}});
+  // ---- premium layer: logo fallback, footer logo, card spotlight, reveal ----
+  root.querySelectorAll('.kj-brand').forEach(function(b){if(!IMG.logo)b.innerHTML='<span class="kj-bt"><i>K</i>Find Your Superpower</span>';});
+  root.querySelectorAll('[data-flogo]').forEach(function(el){if(IMG.logo)el.innerHTML='<img src="'+esc(IMG.logo)+'" alt="Karl Jacobi">';});
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.kj-quote,.kj-step,.kj-get-item,.kj-card,.kj-mini-box,.kj-sched').forEach(function(c){c.classList.add('fx');c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px');});});
+  if('IntersectionObserver' in window&&!still){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    root.querySelectorAll('.kj-main > section').forEach(function(s){s.classList.add('rv');io.observe(s);});
+  }
 })();
 </script>
+
 
 </body></html>

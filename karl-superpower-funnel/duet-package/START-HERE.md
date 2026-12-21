@@ -135,7 +135,7 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `YES_URL` | Kajabi checkout link for the First Offer & Launch Kit ($197) |
 | `NO_URL` | the full link of the OTO 2 page (`…/superpower-oto2`) |
 | `VIDEO_EMBED_URL` | Karl's OTO 1 video when it's ready (an .mp4 link from GHL Media or a Vimeo/YouTube embed link). Until then leave `""`; a placeholder shows. |
-| `IMAGES.logo` | upload `assets/logo-horizontal-blue.png` and paste its link |
+| `IMAGES.logo` | already filled in with the **white** logo (the header is dark now). Don't change it to the blue logo. |
 | `IMAGES.kit` | upload `assets/karl-laptop.jpg` and paste its link |
 | `IMAGES.shotTed` / `shotTrevor` / `shotYolanda` | upload `assets/shot-ted-week3.png`, `shot-trevor.png` and `shot-yolanda.png` and paste their links |
 
@@ -150,7 +150,8 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `YES_URL` | Kajabi checkout link for the workshop ($397) |
 | `NO_URL` | the full link of the downsell page (`…/superpower-oto2-ds`) |
 | `VIDEO_EMBED_URL` | Karl's OTO 2 video when it's ready, else `""` |
-| `IMAGES.logo`, `shotTed`, `shotTrevor`, `shotYolanda` | the same links you used on OTO 1 |
+| `IMAGES.logo` | already filled in (white logo) |
+| `shotTed`, `shotTrevor`, `shotYolanda` | the same links you used on OTO 1 |
 | `IMAGES.workshop` | upload `assets/karl-speaking-room.jpg` and paste its link |
 
 ### Page 5: OTO 2 downsell (same workshop, $297)
@@ -172,7 +173,8 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `WORKBOOK_URL` | direct link to the workbook PDF (optional, ask the user) |
 | `BOOKING_URL` | the full link of the booking page (`…/superpower-book`) |
 | `VIDEO_EMBED_URL` | Karl's welcome video when it's ready, else `""` |
-| `IMAGES.logo` | the same logo link as OTO 1 |
+| `IMAGES.logo` | already filled in (white logo) |
+| `IMAGES.bundle` | the link of `assets/generated/fys-bundle-mockup.webp` (the same picture uploaded for the main lander's `bundle`) |
 | `IMAGES.karl` | already filled in |
 
 ### Page 7: Booking
@@ -187,7 +189,8 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `BOOKING_LINK` | already set to `https://successwithkarl.net/book-now`. Confirm it with the user. |
 | `CALL_LENGTH` | ask the user (`[30] minutes` is a placeholder) |
 | `VIDEO_EMBED_URL` | Karl's booking-page video when it's ready, else `""` |
-| `IMAGES.logo`, `shotTed`, `shotTrevor`, `shotYolanda` | the same links as OTO 1 |
+| `IMAGES.logo` | already filled in (white logo) |
+| `shotTed`, `shotTrevor`, `shotYolanda` | the same links as OTO 1 |
 | `IMAGES.karl` | already filled in |
 
 In the calendar's settings, ask the user whether to set the **"after booking" redirect** to the booking-confirmed page (`…/superpower-booked`).
@@ -196,7 +199,7 @@ In the calendar's settings, ask the user whether to set the **"after booking" re
 - **Step name / path:** `Booking Confirmed` / `/superpower-booked`
 - **Code:** `code/ghl-booking-confirmed-page.html`
 - **Page title:** `You're Booked | Karl Jacobi`
-- **Settings:** `LOGIN_URL` = the same Kajabi login link. `RESCHEDULE_URL` = optional. `VIDEO_EMBED_URL` = optional. `IMAGES.logo` = the same logo link. `IMAGES.karl` is already filled in.
+- **Settings:** `LOGIN_URL` = the same Kajabi login link. `RESCHEDULE_URL` = optional. `VIDEO_EMBED_URL` = optional. `IMAGES.logo` and `IMAGES.karl` are already filled in.
 
 **On every page:**
 - `SUPPORT_EMAIL` and `CONTACT_URL` are set to `karl@successwithkarl.com`. Ask the user to confirm it is the right email for buyers.
