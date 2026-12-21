@@ -874,6 +874,9 @@ window.KJ3 = {
 #k3 .showcase img{border-radius:18px}
 /* no decorative dots */
 #k3 .oc-h::before,#k3 .hero .tagline::before,#k3 .hdr .lft::before,#k3 .hero .script::before{content:none !important;display:none !important}
+
+/* desktop scale: matches the approved 80% look */
+@media (min-width:1025px){#k3{zoom:.8}}
 </style>
 
 <div id="k3">
