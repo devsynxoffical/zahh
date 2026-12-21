@@ -26,10 +26,11 @@ window.KJ3 = {
   ],
   IMAGES: {                       // paste image URLs from GHL Media. "" = placeholder. Files are in the "assets" folder.
     logo: "https://files.leadconnectorhq.com/file/6b070c3a63aa78234dccfba1/bf-kj-logo-white.png",                     // logo for the dark header (use logo-horizontal-white.png)
-    bundle: "",                   // bundle mockup: course + workbook + phone (transparent PNG)
+    bundle: "",                   // bundle photo: upload assets/generated/fys-bundle-mockup.webp to GHL Media, paste URL here
     course: "https://files.leadconnectorhq.com/file/6b1db2d00392b37adaf206fe/fysm-course-screenshot-gifts.jpg",                   // course mockup (single product)
     workbook: "https://files.leadconnectorhq.com/file/6b1db02fbf534504bcfb990e/fysm-workbook-mockup.png",                 // workbook mockup
-    plan: "",                     // one-line offer / test plan mockup
+    plan: "",                     // one-line offer photo: upload assets/generated/fys-one-line-plan.jpg, paste URL here
+    desk: "",                     // desk flat-lay photo (FAQ section): upload assets/generated/fys-desk-flatlay.jpg, paste URL here
     karl: "https://files.leadconnectorhq.com/file/6b070c3a736e1e6cfc5df184/bf-karl-headshot-studio.jpg",                     // Karl headshot
     karl2: "", karl3: "", karl4: "",  // Karl lifestyle photos (collage)
     book: "",                     // The Reset Playbook cover
@@ -519,6 +520,31 @@ window.KJ3 = {
 #k3 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 #k3 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#k3 .rv{opacity:1;transform:none}#k3 .fx::before,#k3 .fx::after{display:none}}
+
+/* photos + cleaner FAQ / footer */
+#k3 [data-pimg="plan"] img{object-fit:cover!important}
+#k3 .showcase{position:relative;max-width:760px;margin:10px auto -10px}
+#k3 .showcase::before{content:"";position:absolute;inset:12% 8% 4%;background:radial-gradient(closest-side,rgba(42,167,167,.35),transparent);filter:blur(20px);z-index:0}
+#k3 .showcase > div{position:relative;z-index:1;aspect-ratio:4/3}
+#k3 .showcase > div.empty{display:none}
+#k3 .faq-g > div:first-child{position:sticky;top:28px}
+#k3 .deskcard{margin-top:34px;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/5;max-width:420px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(42,167,167,.3)}
+#k3 .deskcard.empty{display:none}
+#k3 .deskcard .im{border-radius:0}
+#k3 .deskcard figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(7,9,15,.78);backdrop-filter:blur(8px);border:1px solid rgba(42,167,167,.3);border-radius:14px;padding:12px 14px;color:#fff;font:600 14px/1.4 var(--body)}
+#k3 .deskcard figcaption b{display:block;font:900 italic 15px/1.1 var(--disp);text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+#k3 .ft{padding:64px 0 96px;border-top:1px solid rgba(42,167,167,.18)}
+#k3 .ft .fg{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;padding-bottom:28px;border-bottom:1px solid rgba(148,163,184,.14)}
+#k3 .ft .flogo{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#fff;font:900 italic 18px/1 var(--disp);text-transform:uppercase;font-stretch:118%}
+#k3 .ft .flogo img{height:22px;width:auto}
+#k3 .ft .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#k3 .ft .links a{text-decoration:none;color:var(--s3);border:1px solid rgba(148,163,184,.22);border-radius:999px;padding:8px 13px;font-size:12.5px;transition:border-color .2s,color .2s}
+#k3 .ft .links a:hover{color:var(--teal);border-color:var(--teal)}
+#k3 .ft .legal{font-size:12.5px;line-height:1.65;color:var(--s5)}
+#k3 .ft .res{margin:20px 0 0;font-size:12.5px;color:var(--s5)}
+#k3 .ft .word{transform:none;margin-top:34px;line-height:.9;padding-bottom:.04em;background:linear-gradient(180deg,rgba(42,167,167,.6),rgba(42,167,167,.06));-webkit-background-clip:text;background-clip:text}
+@media (max-width:1060px){#k3 .faq-g > div:first-child{position:static}#k3 .ft .fg{grid-template-columns:1fr}}
+@media (max-width:700px){#k3 .deskcard{max-width:none}#k3 .ft{padding-bottom:110px}}
 </style>
 
 <div id="k3">
@@ -811,6 +837,7 @@ window.KJ3 = {
 <!-- ===== EVERYTHING YOU'RE GETTING ===== -->
 <div class="band soft"><div class="w">
   <div class="ctr"><div class="h2">Everything you’re getting for <span class="pill">only <span data-price>$27</span></span> today</div></div>
+  <div class="showcase"><div data-pimg="bundle" data-opt data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS + WORKBOOK"></div></div>
   <div class="gifts">
     <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="course" data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS"></div><h4>Find Your Superpower Masterclass</h4><p>15 short self-paced video lessons. Computer or Kajabi app.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
     <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="workbook" data-t="FIND YOUR SUPERPOWER" data-s="WORKBOOK"></div><h4>Find Your Superpower Workbook</h4><p>Printable PDF, one page after each lesson.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
@@ -837,6 +864,7 @@ window.KJ3 = {
     <div class="h2">Frequently asked <span class="pill">questions</span></div>
     <p class="lead-p">Still deciding? Here’s what people ask before they join. Anything else, <a class="u" data-mail href="#" style="color:#fff">email us</a>.</p>
     <div class="btn-wrap" style="text-align:left"><a class="btn" data-cta href="#">Get instant access for <span data-price>$27</span><small>One payment · instant access</small></a></div>
+    <figure class="deskcard" data-img="desk" data-l="Desk photo"></figure>
   </div>
   <div class="faqb">
     <details open><summary>Who is this for?</summary><p>Marketplace sellers (on Amazon, Walmart or any platform, current or former) who want to own, not rent, and are ready for simple, not easy. It’s not for you if you want passive income or a get-rich-quick plan.</p></details>
@@ -855,9 +883,12 @@ window.KJ3 = {
 
 <!-- ===== FOOTER ===== -->
 <div class="ft"><div class="w">
-  <div class="row"><div><b style="color:#fff">KARL JACOBI</b><br>© 2026 Karl Jacobi. All rights reserved.<br><a href="#" data-link="PRIVACY_URL">Privacy Policy</a> | <a href="#" data-link="TERMS_URL">Terms of Service</a> | <a href="#" data-link="DISCLAIMER_URL">Earnings Disclaimer</a> | <a href="#" data-link="CONTACT_URL">Contact</a></div>
-  <div style="max-width:520px">This site is not part of the Facebook website or Facebook Inc. Additionally, this site is not endorsed by Facebook in any way. Amazon, Walmart and other marketplace names are used for description only; this site is not affiliated with or endorsed by them.</div></div>
-  <p style="margin:0">Results vary and depend on the work you put in. Client results shown are individual experiences, not typical results. Nothing on this page is a promise or guarantee of earnings.</p>
+  <div class="fg">
+    <div><div class="flogo" data-flogo>Karl Jacobi</div>© 2026 Karl Jacobi. All rights reserved.
+      <div class="links"><a href="#" data-link="PRIVACY_URL">Privacy Policy</a><a href="#" data-link="TERMS_URL">Terms of Service</a><a href="#" data-link="DISCLAIMER_URL">Earnings Disclaimer</a><a href="#" data-link="CONTACT_URL">Contact</a></div></div>
+    <div class="legal">This site is not part of the Facebook website or Facebook Inc. Additionally, this site is not endorsed by Facebook in any way. Amazon, Walmart and other marketplace names are used for description only; this site is not affiliated with or endorsed by them.</div>
+  </div>
+  <p class="res">Results vary and depend on the work you put in. Client results shown are individual experiences, not typical results. Nothing on this page is a promise or guarantee of earnings.</p>
   <div class="word" aria-hidden="true">Superpower</div>
 </div></div>
 
@@ -909,12 +940,13 @@ window.KJ3 = {
   var tpl=document.getElementById('k3-oc');
   R.querySelectorAll('[data-oc]').forEach(function(el){el.appendChild(tpl.content.cloneNode(true));});
   R.querySelectorAll('[data-bundle]').forEach(function(el){el.innerHTML=bundle();});
-  R.querySelectorAll('[data-pimg]').forEach(function(el){var k=el.getAttribute('data-pimg');el.innerHTML=I[k]?'<img src="'+e(I[k])+'" alt="" style="width:100%;height:100%;object-fit:contain">':'<div class="pbox"><b>'+e(el.getAttribute('data-t'))+'</b><i>'+e(el.getAttribute('data-s'))+'</i>'+(k==='plan'&&el.offsetHeight>120?'<div class="pl1">I help <u></u> get <u></u>.</div><div class="pd"><s></s><s></s><s></s><s></s><s></s></div>':'')+'</div>';});
-  R.querySelectorAll('[data-img]').forEach(function(el){var k=el.getAttribute('data-img');el.innerHTML=pic(k,el.getAttribute('data-l')||'');if(!I[k]&&el.parentNode.classList.contains('collage'))el.classList.add('empty');});
+  R.querySelectorAll('[data-pimg]').forEach(function(el){var k=el.getAttribute('data-pimg');if(!I[k]&&el.hasAttribute('data-opt')){el.classList.add('empty');return;}el.innerHTML=I[k]?'<img src="'+e(I[k])+'" alt="" style="width:100%;height:100%;object-fit:contain">':'<div class="pbox"><b>'+e(el.getAttribute('data-t'))+'</b><i>'+e(el.getAttribute('data-s'))+'</i>'+(k==='plan'&&el.offsetHeight>120?'<div class="pl1">I help <u></u> get <u></u>.</div><div class="pd"><s></s><s></s><s></s><s></s><s></s></div>':'')+'</div>';});
+  R.querySelectorAll('[data-img]').forEach(function(el){var k=el.getAttribute('data-img');el.innerHTML=pic(k,el.getAttribute('data-l')||'');if(!I[k]&&(el.parentNode.classList.contains('collage')||k==='desk'))el.classList.add('empty');if(k==='desk'&&I[k])el.insertAdjacentHTML('beforeend','<figcaption><b>All you need</b>Your phone, a pen and the workbook.</figcaption>');});
+  if(I.logo)R.querySelectorAll('[data-flogo]').forEach(function(b){b.innerHTML='<img src="'+e(I.logo)+'" alt="Karl Jacobi">';});
   R.querySelectorAll('[data-tq]').forEach(function(el){var k=el.getAttribute('data-tq'),d=TQ[k];if(!d)return;
     el.innerHTML='<div class="stars">★★★★★</div>'+(d.w?'<div class="win">'+e(d.w)+'</div>':'')+'<div class="top"><div class="av">'+pic(k,'Photo')+'</div><div><div class="nm">'+e(d.n)+'</div><div class="rl">'+e(d.r)+'</div></div></div><div class="bub">“'+e(d.q)+'”</div>';});
   if(I.seal)R.querySelectorAll('[data-seal]').forEach(function(el){el.style.background='none';el.style.boxShadow='none';el.innerHTML='<img src="'+e(I.seal)+'" alt="Guarantee">';});
-  if(I.bundle)R.querySelectorAll('[data-mini]').forEach(function(el){el.innerHTML='<img src="'+e(I.bundle)+'" alt="">';});
+  if(I.bundle||I.workbook)R.querySelectorAll('[data-mini]').forEach(function(el){el.innerHTML='<img src="'+e(I.bundle||I.workbook)+'" alt="">';});
   if(S.VIDEO_EMBED_URL){var vu=String(S.VIDEO_EMBED_URL);document.getElementById('k3-vsl').innerHTML=/\.(mp4|webm|mov)(\?|#|$)/i.test(vu)?
     '<video src="'+e(vu)+'"'+(S.VIDEO_POSTER?' poster="'+e(S.VIDEO_POSTER)+'"':'')+' controls playsinline preload="metadata"></video>':
     '<iframe src="'+e(vu)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';}
