@@ -17,6 +17,8 @@ window.KJ_PAGE = {
   TERMS_URL: "#",            // link to Karl's Terms page           [NEED FROM CLIENT]
   DISCLAIMER_URL: "#",       // link to Karl's Earnings Disclaimer   [NEED FROM CLIENT]
   CONTACT_URL: "mailto:karl@successwithkarl.com", // contact link (CONFIRM email)
+  // ITEMS: photos for the "What's inside" cards, in the same order as the cards. Upload each file from assets/generated/items/ to GHL Media and paste its URL. Leave "" to show the number tile.
+  ITEMS: ["" /* oto2-01-disc.webp */, "" /* oto2-02-enneagram.webp */, "" /* oto2-03-ai-guide.webp */, "" /* oto2-04-workshop.webp */, "" /* oto2-05-prime-day.webp */, "" /* oto2-06-inner-corner.webp */, "" /* oto2-07-coaching-calls.webp */, "" /* oto2-08-game-plan.webp */],
   // IMAGES: upload each picture to GHL Media, then paste its URL. Files are in the "assets" folder.
   // logo sits on the dark header, so use the WHITE logo (logo-horizontal-white.png).
   IMAGES: { logo: "https://files.leadconnectorhq.com/file/6b070c3a63aa78234dccfba1/bf-kj-logo-white.png", workshop: "", shotTed: "", shotTrevor: "", shotYolanda: "" }
@@ -526,6 +528,21 @@ window.KJ_PAGE = {
 #kj .kj-band-box h2{font-size:clamp(24px,2.5vw,34px)}
 #kj .kj-band-box .kj-nolink{color:var(--s4)!important}
 
+/* item photos inside the "what's inside" cards */
+#kj .kj-get-item.kj-has-img .kj-get-top{padding:0;min-height:0;position:relative;overflow:hidden;background:var(--mid)}
+#kj .kj-get-item.kj-has-img .kj-get-top img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+#kj .kj-get-item.kj-has-img:hover .kj-get-top img{transform:scale(1.05)}
+#kj .kj-get-item.kj-has-img .kj-get-top span{position:absolute;left:12px;top:12px;z-index:1;font:900 italic 15px/1 var(--kj-head);font-stretch:112%;
+  background:rgba(7,9,15,.72);-webkit-background-clip:border-box;background-clip:border-box;color:#fff;border:1px solid rgba(42,167,167,.5);
+  border-radius:999px;padding:7px 11px;backdrop-filter:blur(6px)}
+#kj .kj-main .kj-get.kj-g2 .kj-get-item.kj-has-img{grid-template-columns:1fr}
+#kj .kj-main .kj-get.kj-g2 .kj-get-item.kj-has-img .kj-get-top{aspect-ratio:4/3}
+#kj .kj-main .kj-get-item.kj-has-img{grid-template-columns:260px 1fr}
+#kj .kj-main .kj-get-item.kj-has-img{align-items:start}
+#kj .kj-main .kj-get-item.kj-has-img .kj-get-top{aspect-ratio:4/3;align-self:start}
+#kj .kj-main .kj-get-item.kj-has-img .kj-get-body{align-self:start}
+@media (max-width:760px){#kj .kj-main .kj-get-item.kj-has-img{grid-template-columns:1fr}#kj .kj-main .kj-get-item.kj-has-img .kj-get-top{aspect-ratio:4/3;min-height:0}}
+
 /* right rail */
 #kj .kj-mini-box{background:#fff;border:1px solid var(--kj-line);border-radius:18px;position:relative;overflow:hidden;padding:22px 22px 20px 26px}
 #kj .kj-mini-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
@@ -658,6 +675,7 @@ window.KJ_PAGE = {
   // ---- premium layer: logo fallback, footer logo, card spotlight, reveal ----
   root.querySelectorAll('.kj-brand').forEach(function(b){if(!IMG.logo)b.innerHTML='<span class="kj-bt"><i>K</i>Find Your Superpower</span>';});
   root.querySelectorAll('[data-flogo]').forEach(function(el){if(IMG.logo)el.innerHTML='<img src="'+esc(IMG.logo)+'" alt="Karl Jacobi">';});
+  var ITEMS=S.ITEMS||[];root.querySelectorAll('.kj-get-item').forEach(function(it,n){var u=ITEMS[n],t=it.querySelector('.kj-get-top');if(!u||!t)return;it.classList.add('kj-has-img');var h=it.querySelector('h3');t.insertAdjacentHTML('afterbegin','<img src="'+esc(u)+'" alt="'+esc(h?h.textContent:'')+'" loading="lazy">');});
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.querySelectorAll('.kj-quote,.kj-step,.kj-get-item,.kj-card,.kj-mini-box,.kj-sched').forEach(function(c){c.classList.add('fx');c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px');});});
   if('IntersectionObserver' in window&&!still){

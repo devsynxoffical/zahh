@@ -137,6 +137,7 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `VIDEO_EMBED_URL` | Karl's OTO 1 video when it's ready (an .mp4 link from GHL Media or a Vimeo/YouTube embed link). Until then leave `""`; a placeholder shows. |
 | `IMAGES.logo` | already filled in with the **white** logo (the header is dark now). Don't change it to the blue logo. |
 | `IMAGES.kit` | upload `assets/karl-laptop.jpg` and paste its link |
+| `ITEMS` | 15 card photos. Upload `assets/generated/items/oto1-01-videos.webp` to `oto1-15-karl-video.webp` to GHL Media and paste each link into `ITEMS`, in the same order (each slot has the file name next to it). |
 | `IMAGES.shotTed` / `shotTrevor` / `shotYolanda` | upload `assets/shot-ted-week3.png`, `shot-trevor.png` and `shot-yolanda.png` and paste their links |
 
 ### Page 4: OTO 2 (Built and Wired Live Workshop, $397)
@@ -153,12 +154,13 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `IMAGES.logo` | already filled in (white logo) |
 | `shotTed`, `shotTrevor`, `shotYolanda` | the same links you used on OTO 1 |
 | `IMAGES.workshop` | upload `assets/karl-speaking-room.jpg` and paste its link |
+| `ITEMS` | 8 card photos. Upload `assets/generated/items/oto2-01-disc.webp` to `oto2-08-game-plan.webp` and paste each link into `ITEMS`, in order (each slot has the file name next to it). |
 
 ### Page 5: OTO 2 downsell (same workshop, $297)
 - **Step name / path:** `OTO 2 Downsell` / `/superpower-oto2-ds`
 - **Code:** `code/ghl-oto2-downsell-page.html`
 - **Page title:** `Built and Wired | Karl Jacobi`
-- **Settings:** `YES_URL` = Kajabi checkout link for the $297 option. `NO_URL` = the thank-you page link (`…/superpower-thank-you`). Images: the same links as OTO 2.
+- **Settings:** `YES_URL` = Kajabi checkout link for the $297 option. `NO_URL` = the thank-you page link (`…/superpower-thank-you`). Images and `ITEMS`: the same links as OTO 2.
 
 ### Page 6: Thank you / access
 - **Step name / path:** `Thank You` / `/superpower-thank-you`
