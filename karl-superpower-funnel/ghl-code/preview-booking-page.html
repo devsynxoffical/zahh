@@ -18,6 +18,14 @@ window.KJ_PAGE = {
   TERMS_URL: "#",            // link to Karl's Terms page           [NEED FROM CLIENT]
   DISCLAIMER_URL: "#",       // link to Karl's Earnings Disclaimer   [NEED FROM CLIENT]
   CONTACT_URL: "mailto:karl@successwithkarl.com", // contact link (CONFIRM email)
+  VIDEO_TESTIMONIALS: [           // client videos. video = .mp4 link from GHL Media (files in assets/testimonials), poster = picture shown before it plays
+    { name: "Ryan Otwell",    role: "7-figure Amazon seller",            length: "0:50", video: "../assets/testimonials/testimonial-ryan-otwell.mp4", poster: "../assets/testimonials/poster-ryan-otwell.jpg",
+      quote: "He’s helped to define my purpose, the things that really drive me deep down, helped me to chart a path for success." },
+    { name: "Gus Anderson",   role: "1:1 client & program participant",  length: "1:26", video: "../assets/testimonials/testimonial-gus-anderson.mp4", poster: "../assets/testimonials/poster-gus-anderson.jpg",
+      quote: "I don’t think you can measure the return on investment in my peace. That’s been immeasurable and amazing." },
+    { name: "Jennifer Cook",  role: "1:1 client & Accelerator member",   length: "1:09", video: "../assets/testimonials/testimonial-jennifer-cook.mp4", poster: "../assets/testimonials/poster-jennifer-cook.jpg",
+      quote: "I’m just going to have to believe in your belief in me because I don’t have the belief yet. And he said he had enough for both of us." }
+  ],
   // IMAGES: upload each picture to GHL Media, then paste its URL. Files are in the "assets" folder.
   // logo sits on the dark header, so use the WHITE logo (logo-horizontal-white.png).
   IMAGES: { logo: "../assets/logo-horizontal-white.png", karl: "../assets/karl-headshot.jpg", shotTed: "../assets/shot-ted-week3.png", shotTrevor: "../assets/shot-trevor.png", shotYolanda: "../assets/shot-yolanda.png" }
@@ -644,6 +652,43 @@ window.KJ_PAGE = {
 
 /* desktop scale: matches the approved 80% look */
 @media (min-width:1025px){#kj{zoom:.8}}
+
+/* client videos */
+#kj .tv-head{text-align:center;margin:56px 0 26px}
+#kj .tv-head .eyebrow{display:block}
+#kj .tv-head .eyebrow::after{content:"";display:inline-block;vertical-align:middle;width:28px;height:2px;margin-left:12px;background:#2AA7A7;box-shadow:0 0 10px rgba(42,167,167,.8)}
+#kj .tv-head p{margin:10px 0 0;color:#94A3B8;font-size:15px}
+#kj .tvs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#kj .tv{background:linear-gradient(180deg,#0E1528,#0A1020);border-radius:22px;overflow:hidden;border:1px solid rgba(59,196,196,.18);
+  box-shadow:0 30px 60px -34px rgba(10,16,32,.7);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+#kj .tv:hover{transform:translateY(-4px);border-color:rgba(59,196,196,.5);box-shadow:0 0 0 1px rgba(59,196,196,.25),0 30px 70px -30px rgba(42,167,167,.55)}
+#kj .tv-m{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;background:#05070C;cursor:pointer;overflow:hidden}
+#kj .tv-m img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.95) brightness(.88)}
+#kj .tv:hover .tv-m img{transform:scale(1.04);filter:none}
+#kj .tv-m::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,7,12,.55));pointer-events:none}
+#kj .tv-on{cursor:default}#kj .tv-on::after{display:none}
+#kj .tv-m video{width:100%;height:100%;display:block;background:#000}
+#kj .tv-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:2;
+  background:rgba(42,167,167,.92);box-shadow:0 0 0 8px rgba(42,167,167,.22),0 10px 30px rgba(0,0,0,.4);transition:transform .3s,box-shadow .3s}
+#kj .tv-play i{position:absolute;left:26px;top:20px;border-left:18px solid #05070C;border-top:12px solid transparent;border-bottom:12px solid transparent}
+#kj .tv:hover .tv-play{transform:scale(1.08);box-shadow:0 0 0 12px rgba(42,167,167,.18),0 0 40px rgba(59,196,196,.6)}
+#kj .tv-len{position:absolute;right:12px;bottom:12px;z-index:2;font:600 12px/1 'Inter',sans-serif;color:#fff;background:rgba(5,7,12,.7);border:1px solid rgba(255,255,255,.15);padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+#kj .tv-ph{display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;cursor:default}
+#kj .tv-ph small{color:#94A3B8;font-size:12px;position:relative;z-index:2}
+#kj .tv-b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px;flex:1}
+#kj .tv-q{margin:0;color:#E6EEF5;font:400 20px/1.3 'Inter',sans-serif;font-style:italic;letter-spacing:-.005em;flex:1}
+#kj .tv-who{display:flex;flex-direction:column;gap:3px;padding-top:14px;border-top:1px solid rgba(148,163,184,.16)}
+#kj .tv-who b{color:#fff;font:700 15px/1.2 'Inter',sans-serif}
+#kj .tv-who span{color:#7FE0E0;font-size:13px}
+#kj .tv-head{text-align:center;margin:0 0 26px}
+#kj .tvs{gap:14px}
+#kj .tv{border-radius:16px}
+#kj .tv-b{padding:16px 16px 18px;gap:12px}
+#kj .tv-q{font-size:15px;line-height:1.45;color:#E6EEF5}
+#kj .tv-who b{font-size:14px}#kj .tv-who span{font-size:12px}
+#kj .tv-play{width:50px;height:50px;margin:-25px 0 0 -25px}#kj .tv-play i{left:20px;top:15px;border-left-width:14px;border-top-width:10px;border-bottom-width:10px}
+@media(max-width:900px){#kj .tvs{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){#kj .tv,#kj .tv-m img,#kj .tv-play{transition:none}}
 </style>
 
 <div id="kj">
@@ -680,6 +725,7 @@ window.KJ_PAGE = {
       <div class="kj-step"><b>3</b><div><h4>Show up on time</h4><p>Find a quiet spot. The link is in your confirmation email.</p></div></div>
     </div>
   </section>
+  <section class="kj-vt"><span class="kj-eyebrow">Hear it from my clients</span><h2>Real Clients, In Their Own Words</h2><p class="kj-small" style="text-align:center;margin:-6px 0 26px">Press play.</p><div class="tvs" data-tvs></div></section>
   <section><span class="kj-eyebrow">From my coaching clients</span><h2>What Coaching Clients Have Done</h2><div class="kj-big-quotes"><div class="kj-quote" data-quote="ted"></div><div class="kj-quote" data-quote="trevor"></div><div class="kj-quote" data-quote="yolanda"></div></div><p class="kj-small" style="margin-top:14px">Results vary and depend on the work you put in. These are individual experiences, not typical results.</p></section>
 </div>
 <aside class="kj-rail">
@@ -735,6 +781,25 @@ window.KJ_PAGE = {
   }
 })();
 </script>
+<script>
+(function(){
+  var R=document.getElementById('kj');if(!R)return;var S=window.KJ_PAGE||{},I=S.IMAGES||{};
+  function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+  /* client videos */
+  var V=S.VIDEO_TESTIMONIALS||[];
+  R.querySelectorAll('[data-tvs]').forEach(function(box){
+    box.innerHTML=V.map(function(v,i){
+      var media=v.video?'<button type="button" class="tv-m" data-i="'+i+'" aria-label="Play '+e(v.name)+'’s video">'+(v.poster?'<img src="'+e(v.poster)+'" alt="'+e(v.name)+'" loading="lazy">':'')+'<span class="tv-play"><i></i></span><span class="tv-len">'+e(v.length||'')+'</span></button>'
+        :'<div class="tv-m tv-ph"><span class="tv-play"><i></i></span><small>Video: '+e(v.name)+' (upload in settings)</small></div>';
+      return '<article class="tv">'+media+'<div class="tv-b"><p class="tv-q">“'+e(v.quote)+'”</p><div class="tv-who"><b>'+e(v.name)+'</b><span>'+e(v.role)+'</span></div></div></article>';
+    }).join('');
+    box.addEventListener('click',function(ev){var b=ev.target.closest('.tv-m[data-i]');if(!b)return;var v=V[+b.getAttribute('data-i')];
+      R.querySelectorAll('.tvs video').forEach(function(x){x.pause();});
+      var w=document.createElement('div');w.className='tv-m tv-on';w.innerHTML='<video src="'+e(v.video)+'"'+(v.poster?' poster="'+e(v.poster)+'"':'')+' controls playsinline autoplay></video>';b.replaceWith(w);var vid=w.querySelector('video');vid.play&&vid.play().catch(function(){});});
+  });
+  })();
+</script>
+
 
 
 </body></html>

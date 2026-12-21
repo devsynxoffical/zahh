@@ -195,6 +195,7 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `BOOKING_LINK` | already set to `https://successwithkarl.net/book-now`. Confirm it with the user. |
 | `CALL_LENGTH` | ask the user (`[30] minutes` is a placeholder) |
 | `VIDEO_EMBED_URL` | Karl's booking-page video when it's ready, else `""` |
+| `VIDEO_TESTIMONIALS` | the same 3 client videos as the lander. For each person, upload `assets/testimonials/testimonial-<name>.mp4` and `poster-<name>.jpg` to GHL Media (reuse them if already uploaded for the lander) and paste the links into `video` and `poster`. Names, roles and quotes are already filled in. |
 | `IMAGES.logo` | already filled in (white logo) |
 | `shotTed`, `shotTrevor`, `shotYolanda` | the same links as OTO 1 |
 | `IMAGES.karl` | already filled in |
