@@ -25,7 +25,7 @@ window.KJ_PAGE = {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500..800;1,500..800&family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 #kj{
   /* ---- COLOURS & FONTS (edit here) ---- */
@@ -595,7 +595,7 @@ window.KJ_PAGE = {
 @media (prefers-reduced-motion:reduce){#kj .rv{opacity:1;transform:none}#kj .kj-btn::after{animation:none}#kj .fx::after{display:none}}
 
 /* ===================== HIGH-END LAYER: tight sans + italic serif accents + dot-matrix glow ===================== */
-#kj{--kj-head:'Inter Tight','Inter',Arial,sans-serif;--serif:'Instrument Serif',Georgia,serif;
+#kj{--kj-head:'Inter',Arial,sans-serif;--serif:'Inter',Arial,sans-serif;
   --gtext:linear-gradient(100deg,#1E8E8E 0%,#2AA7A7 55%,#1E8E8E 100%);--gtext-dk:linear-gradient(100deg,#9BEFEF 0%,#3BC4C4 45%,#2AA7A7 100%)}
 #kj h1,#kj h2{font-weight:700;letter-spacing:-.038em;line-height:1.04}
 #kj h3,#kj h4{letter-spacing:-.02em}
@@ -630,6 +630,17 @@ window.KJ_PAGE = {
 #kj .kj-main .kj-two-btn{justify-content:center}
 @media(max-width:600px){#kj .kj-heroband .kj-eyebrow{letter-spacing:.1em;font-size:11px;padding:10px 16px;line-height:1.5}
   #k3 .hero .tagline{letter-spacing:.1em;font-size:11px;padding:10px 16px;line-height:1.5}}
+
+/* ===== SIMPLE TYPE: one clean bold sans (Inter) everywhere, no serif / no italic accents ===== */
+#kj{--kj-head:'Inter',Arial,sans-serif;--serif:'Inter',Arial,sans-serif}
+#kj h1,#kj h2,#kj h3,#kj h4{font-family:var(--kj-head);font-weight:800;letter-spacing:-.025em;line-height:1.12;font-style:normal}
+#kj .kj-hl{font-family:inherit;font-style:normal;font-weight:inherit;font-size:1em;line-height:inherit;letter-spacing:inherit;padding:0;filter:none}
+#kj .kj-ft .kj-word{font-family:var(--kj-head);font-style:normal;font-weight:900;letter-spacing:-.045em;font-size:clamp(48px,11vw,170px)}
+/* value-stack picture under "Here's what's inside" */
+#kj .kj-stack{margin:6px auto 30px;position:relative}
+#kj .kj-stack::before{content:"";position:absolute;inset:10% 6% 0;background:radial-gradient(closest-side,rgba(42,167,167,.28),transparent);filter:blur(24px);z-index:0}
+#kj .kj-heroband .kj-eyebrow::before,#kj .kj-facts li::before{content:none !important;display:none !important}
+#kj .kj-stack img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:18px}
 </style>
 
 <div id="kj">

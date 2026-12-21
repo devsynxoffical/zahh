@@ -11,9 +11,9 @@ Source: https://go.successwithkarl.com/superpower (downloaded Dec 20, 2026)
 | `testimonials/` | photos of Ben Newman, Ted and Trevor · the 4 client result screenshots (Yolanda, Trevor, Ted ×2) |
 | `content/` | `live-page-copy.md`: all the text on the live page · `vsl-transcript.md`: what Karl says in the video plus the text on screen · `testimonials.md`: every testimonial, with sources |
 
-## WeTransfer link: expired
+## Video testimonials (received)
 
-The WeTransfer link (`we.tl/t-miDRJWXaw8a5HyLB`, "Videos-20261218T175857Z-1-001.zip", 98 MB) **expired on Dec 19, 2026**. WeTransfer has deleted the files, so they can't be downloaded. Ask the client to send it again. It is probably the video testimonials.
+The client sent the video zip again (`Videos-20261218T175857Z-1-001.zip`, 98 MB). It holds 3 client video testimonials: Ryan Otwell (0:50), Gus Anderson (1:26) and Jennifer Cook (1:09). Web-ready copies and a poster picture for each are in `assets/testimonials/`. They are on the main lander, with a short quote from each video, word for word. The client also sent Ben Newman's full endorsement, which is on the lander word for word.
 
 ## Added to Main Lander v2
 
@@ -27,4 +27,4 @@ The WeTransfer link (`we.tl/t-miDRJWXaw8a5HyLB`, "Videos-20261218T175857Z-1-001.
 1. **Audience.** The live page and the video speak to **9-to-5 parents and grandparents, people close to retirement, and business owners**. Main Lander v2 still speaks to **Amazon and marketplace sellers** ("stop renting your business"). The video says: "Are you a parent or grandparent and you want to escape the grind of the 9 to 5…". The lander copy should be changed to match.
 2. **Price.** The live page shows "$197" crossed out next to "$27". We left this out, because a crossed-out price is only allowed if the course was really sold at $197. Confirm with Karl.
 3. **Testimonial numbers.** The live page says Ted's sale "paid back his whole investment", Trevor got "$6,500 up front … for 6 months", and Yolanda's deal ran "for 6 months". These numbers are not in the screenshots. Get proof before we use them.
-4. **Still needed from Karl:** guarantee terms, his reason for the $27 price, a photo of Yolanda, and the video testimonials (WeTransfer again).
+4. **Still needed from Karl:** guarantee terms, his reason for the $27 price, and a photo of Yolanda.

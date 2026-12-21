@@ -123,6 +123,8 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
   - `LEAD_WEBHOOK_URL` = the W1 webhook URL (`02-Automations-Build-Guide.md` Step 7). This turns on the Step 1 form (name, email, optional phone, text consent).
   - `PRIVACY_URL`, `TERMS_URL`, `DISCLAIMER_URL` = Karl's legal pages (ask the user)
   - Upload `assets/karl-speaking-room.jpg`, `karl-podcast.jpg` and `karl-studio-coffee.jpg` to GHL Media, then paste their links into `karl2`, `karl3` and `karl4`
+  - Upload `assets/generated/fys-value-stack.webp` and paste its link into `IMAGES.stack`
+  - Upload the 3 client videos and 3 posters from `assets/testimonials/` and paste their links into `VIDEO_TESTIMONIALS` (see the lander instructions)
 
 ### Page 3: OTO 1 (First Offer & Launch Kit, $197)
 - **Step name / path:** `OTO 1` / `/superpower-oto1`
@@ -137,6 +139,7 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `VIDEO_EMBED_URL` | Karl's OTO 1 video when it's ready (an .mp4 link from GHL Media or a Vimeo/YouTube embed link). Until then leave `""`; a placeholder shows. |
 | `IMAGES.logo` | already filled in with the **white** logo (the header is dark now). Don't change it to the blue logo. |
 | `IMAGES.kit` | upload `assets/karl-laptop.jpg` and paste its link |
+| `IMAGES.stack` | upload `assets/generated/oto1-value-stack.webp` and paste its link (the big "everything inside" picture; hidden while empty) |
 | `ITEMS` | 15 card photos. Upload `assets/generated/items/oto1-01-videos.webp` to `oto1-15-karl-video.webp` to GHL Media and paste each link into `ITEMS`, in the same order (each slot has the file name next to it). |
 | `IMAGES.shotTed` / `shotTrevor` / `shotYolanda` | upload `assets/shot-ted-week3.png`, `shot-trevor.png` and `shot-yolanda.png` and paste their links |
 
@@ -154,6 +157,7 @@ Ask the user which GHL funnel to use. Suggested name: **Find Your Superpower**.
 | `IMAGES.logo` | already filled in (white logo) |
 | `shotTed`, `shotTrevor`, `shotYolanda` | the same links you used on OTO 1 |
 | `IMAGES.workshop` | upload `assets/karl-speaking-room.jpg` and paste its link |
+| `IMAGES.stack` | upload `assets/generated/oto2-value-stack.webp` and paste its link (hidden while empty) |
 | `ITEMS` | 8 card photos. Upload `assets/generated/items/oto2-01-disc.webp` to `oto2-08-game-plan.webp` and paste each link into `ITEMS`, in order (each slot has the file name next to it). |
 
 ### Page 5: OTO 2 downsell (same workshop, $297)
@@ -248,7 +252,6 @@ Also include the automation report from `02-Automations-Build-Guide.md` Step 13.
 **Known open items (waiting on Karl):**
 - guarantee terms, and his reason for the $27 price
 - videos for OTO 1, OTO 2, thank-you and booking
-- video testimonials (the WeTransfer link expired, so ask for it again)
 - a photo of Yolanda
 - call length, and the Kajabi login link
 - whether `karl@successwithkarl.com` is the support email

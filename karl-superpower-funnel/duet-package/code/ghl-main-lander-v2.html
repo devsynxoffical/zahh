@@ -19,14 +19,18 @@ window.KJ3 = {
   TERMS_URL: "#",            // link to Karl's Terms page           [NEED FROM CLIENT]
   DISCLAIMER_URL: "#",       // link to Karl's Earnings Disclaimer   [NEED FROM CLIENT]
   CONTACT_URL: "mailto:karl@successwithkarl.com", // contact link (CONFIRM email)
-  VIDEO_TESTIMONIALS: [           // sidebar video column. embed = Vimeo/YouTube EMBED link, "" = placeholder
-    { name: "Ted",     embed: "" },
-    { name: "Trevor",  embed: "" },
-    { name: "Yolanda", embed: "" }
+  VIDEO_TESTIMONIALS: [           // client videos. video = .mp4 link from GHL Media (files in assets/testimonials), poster = picture shown before it plays
+    { name: "Ryan Otwell",    role: "7-figure Amazon seller",            length: "0:50", video: "", poster: "",
+      quote: "He’s helped to define my purpose, the things that really drive me deep down, helped me to chart a path for success." },
+    { name: "Gus Anderson",   role: "1:1 client & program participant",  length: "1:26", video: "", poster: "",
+      quote: "I don’t think you can measure the return on investment in my peace. That’s been immeasurable and amazing." },
+    { name: "Jennifer Cook",  role: "1:1 client & Accelerator member",   length: "1:09", video: "", poster: "",
+      quote: "I’m just going to have to believe in your belief in me because I don’t have the belief yet. And he said he had enough for both of us." }
   ],
   IMAGES: {                       // paste image URLs from GHL Media. "" = placeholder. Files are in the "assets" folder.
     logo: "https://files.leadconnectorhq.com/file/6b070c3a63aa78234dccfba1/bf-kj-logo-white.png",                     // logo for the dark header (use logo-horizontal-white.png)
-    bundle: "",                   // bundle photo: upload assets/generated/fys-bundle-mockup.webp to GHL Media, paste URL here
+    bundle: "",
+    stack: "",                    // value-stack picture (everything included): upload assets/generated/fys-value-stack.webp, paste URL here                   // bundle photo: upload assets/generated/fys-bundle-mockup.webp to GHL Media, paste URL here
     course: "https://files.leadconnectorhq.com/file/6b1db2d00392b37adaf206fe/fysm-course-screenshot-gifts.jpg",                   // course mockup (single product)
     workbook: "https://files.leadconnectorhq.com/file/6b1db02fbf534504bcfb990e/fysm-workbook-mockup.png",                 // workbook mockup
     plan: "",                     // one-line offer photo: upload assets/generated/fys-one-line-plan.jpg, paste URL here
@@ -44,7 +48,7 @@ window.KJ3 = {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500..800;1,500..800&family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 #k3{
   --mid:#0A1020; --blk:#07090F; --abyss:#05070C; --teal:#2AA7A7; --teal-d:#1E8E8E; --white:#fff; --off:#F5F5F5;
@@ -553,7 +557,7 @@ window.KJ3 = {
 @media (max-width:700px){#k3 .hero h1{font-size:25px;line-height:1.1;font-stretch:104%}}
 
 /* ===================== HIGH-END LAYER: tight sans + italic serif accents + dot-matrix glow ===================== */
-#k3{--disp:'Inter Tight','Inter',Arial,sans-serif;--serif:'Instrument Serif',Georgia,serif;
+#k3{--disp:'Inter',Arial,sans-serif;--serif:'Inter',Arial,sans-serif;
   --gtext:linear-gradient(100deg,#1E8E8E 0%,#2AA7A7 55%,#1E8E8E 100%);--gtext-dk:linear-gradient(100deg,#9BEFEF 0%,#3BC4C4 45%,#2AA7A7 100%)}
 #k3 .d,#k3 h1,#k3 .h2,#k3 h2{font-weight:700;letter-spacing:-.038em;line-height:1.04}
 #k3 h3{letter-spacing:-.02em}
@@ -615,6 +619,86 @@ window.KJ3 = {
 #k3 .faq-g .btn-wrap{grid-area:b;justify-self:center;text-align:center;margin-top:40px}
 @media(max-width:900px){#k3 .faq-g{grid-template-columns:1fr;grid-template-areas:"k" "h" "l" "q" "b" "img"}
   #k3 .faq-g .deskcard{margin-top:34px}}
+
+/* floating stats bar (sits on the hero edge) */
+#k3 .hero{padding-bottom:150px}
+#k3 .kbar{position:relative;z-index:5;margin-top:-78px;background:linear-gradient(180deg,transparent 78px,var(--off) 78px)}
+#k3 .kbar-in{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px;border:1px solid #E5EAF0;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 70px -30px rgba(10,16,32,.45),0 0 0 6px rgba(42,167,167,.06);overflow:hidden}
+#k3 .kb{padding:28px 22px 26px;text-align:center;position:relative;transition:background .3s}
+#k3 .kb+.kb::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:#E5EAF0}
+#k3 .kb:hover{background:linear-gradient(180deg,#fff,rgba(42,167,167,.06))}
+#k3 .kb b{display:block;font:700 clamp(30px,3vw,42px)/1 var(--disp);letter-spacing:-.04em;margin-bottom:10px;
+  background:linear-gradient(100deg,#1E8E8E,#2AA7A7 60%,#1E8E8E);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+#k3 .kb span{display:block;font-size:14px;line-height:1.4;color:var(--s5);max-width:200px;margin:0 auto}
+#k3 .ribbons{background:var(--off);margin:0 0 -90px;padding-top:10px}
+#k3 .stats{padding-top:120px}
+/* client videos */
+#k3 .tv-head{text-align:center;margin:56px 0 26px}
+#k3 .tv-head .eyebrow{display:block}
+#k3 .tv-head .eyebrow::after{content:"";display:inline-block;vertical-align:middle;width:28px;height:2px;margin-left:12px;background:var(--teal);box-shadow:0 0 10px rgba(42,167,167,.8)}
+#k3 .tv-head p{margin:10px 0 0;color:var(--s5);font-size:15px}
+#k3 .tvs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#k3 .tv{background:linear-gradient(180deg,#0E1528,#0A1020);border-radius:22px;overflow:hidden;border:1px solid rgba(59,196,196,.18);
+  box-shadow:0 30px 60px -34px rgba(10,16,32,.7);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+#k3 .tv:hover{transform:translateY(-4px);border-color:rgba(59,196,196,.5);box-shadow:0 0 0 1px rgba(59,196,196,.25),0 30px 70px -30px rgba(42,167,167,.55)}
+#k3 .tv-m{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;background:#05070C;cursor:pointer;overflow:hidden}
+#k3 .tv-m img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.95) brightness(.88)}
+#k3 .tv:hover .tv-m img{transform:scale(1.04);filter:none}
+#k3 .tv-m::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,7,12,.55));pointer-events:none}
+#k3 .tv-on{cursor:default}#k3 .tv-on::after{display:none}
+#k3 .tv-m video{width:100%;height:100%;display:block;background:#000}
+#k3 .tv-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:2;
+  background:rgba(42,167,167,.92);box-shadow:0 0 0 8px rgba(42,167,167,.22),0 10px 30px rgba(0,0,0,.4);transition:transform .3s,box-shadow .3s}
+#k3 .tv-play i{position:absolute;left:26px;top:20px;border-left:18px solid #05070C;border-top:12px solid transparent;border-bottom:12px solid transparent}
+#k3 .tv:hover .tv-play{transform:scale(1.08);box-shadow:0 0 0 12px rgba(42,167,167,.18),0 0 40px rgba(59,196,196,.6)}
+#k3 .tv-len{position:absolute;right:12px;bottom:12px;z-index:2;font:600 12px/1 var(--body);color:#fff;background:rgba(5,7,12,.7);border:1px solid rgba(255,255,255,.15);padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+#k3 .tv-ph{display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;cursor:default}
+#k3 .tv-ph small{color:var(--s4);font-size:12px;position:relative;z-index:2}
+#k3 .tv-b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px;flex:1}
+#k3 .tv-q{margin:0;color:#E6EEF5;font:400 20px/1.3 var(--serif);font-style:italic;letter-spacing:-.005em;flex:1}
+#k3 .tv-who{display:flex;flex-direction:column;gap:3px;padding-top:14px;border-top:1px solid rgba(148,163,184,.16)}
+#k3 .tv-who b{color:#fff;font:700 15px/1.2 var(--body)}
+#k3 .tv-who span{color:#7FE0E0;font-size:13px}
+/* Ben Newman endorsement */
+#k3 .ben{margin:26px 0 0;display:grid;grid-template-columns:120px 1fr;gap:10px 34px;align-items:center;background:#fff;border:1px solid #E5EAF0;border-radius:24px;
+  padding:34px 40px;box-shadow:0 24px 60px -36px rgba(10,16,32,.45);position:relative;overflow:hidden}
+#k3 .ben::before{content:"“";position:absolute;right:28px;top:-34px;font:400 220px/1 var(--serif);color:rgba(42,167,167,.12);pointer-events:none}
+#k3 .ben-ph{grid-row:span 2;width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(42,167,167,.5),0 18px 40px -18px rgba(10,16,32,.6);background:var(--mid);display:grid;place-items:center;color:#fff;font-weight:800}
+#k3 .ben-ph img{width:100%;height:100%;object-fit:cover}
+#k3 .ben blockquote{margin:0;font:400 clamp(19px,1.8vw,24px)/1.4 var(--serif);font-style:italic;color:var(--mid);position:relative}
+#k3 .ben figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+#k3 .ben figcaption b{font:700 16px/1.2 var(--body);color:var(--mid)}
+#k3 .ben figcaption span{font-size:13.5px;color:var(--s5)}
+@media(max-width:900px){
+  #k3 .kbar-in{grid-template-columns:1fr 1fr}
+  #k3 .kb:nth-child(3)::before{display:none}
+  #k3 .kb:nth-child(n+3){border-top:1px solid #E5EAF0}
+  #k3 .kb{padding:20px 12px}
+  #k3 .tvs{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  #k3 .ben{grid-template-columns:1fr;text-align:center;justify-items:center;padding:30px 22px}
+  #k3 .ben-ph{grid-row:auto;width:96px;height:96px}
+  #k3 .ben figcaption{justify-content:center;flex-direction:column;align-items:center}
+  #k3 .hero{padding-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){#k3 .tv,#k3 .tv-m img,#k3 .tv-play{transition:none}}
+
+/* ===== SIMPLE TYPE: one clean bold sans (Inter) everywhere, no serif / no italic accents ===== */
+#k3{--disp:'Inter',Arial,sans-serif;--serif:'Inter',Arial,sans-serif}
+#k3 .d,#k3 h1,#k3 .h2,#k3 h2,#k3 h3{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;line-height:1.12;font-style:normal}
+#k3 .pill,#k3 h2 em,#k3 .h2 em,#k3 h1 em{font-family:inherit;font-style:normal;font-weight:inherit;font-size:1em;line-height:inherit;letter-spacing:inherit;padding:0;filter:none}
+#k3 .ft .word{font-family:var(--disp);font-style:normal;font-weight:900;letter-spacing:-.045em;font-size:clamp(48px,11vw,170px)}
+#k3 .tv-q{font:italic 400 16.5px/1.55 var(--body);color:#D5DEE8}
+#k3 .ben blockquote{font:italic 400 clamp(17px,1.5vw,20px)/1.6 var(--body)}
+#k3 .ben::before{font-family:Georgia,serif;top:-20px;font-size:180px}
+#k3 .kb b{font-weight:800;letter-spacing:-.03em}
+#k3 .hero .script{font-style:italic}
+/* value-stack picture */
+#k3 .showcase{max-width:1040px}
+#k3 .showcase > div{aspect-ratio:16/9}
+#k3 .showcase img{border-radius:18px}
+/* no decorative dots */
+#k3 .oc-h::before,#k3 .hero .tagline::before,#k3 .hdr .lft::before,#k3 .hero .script::before{content:none !important;display:none !important}
 </style>
 
 <div id="k3">
@@ -642,6 +726,12 @@ window.KJ3 = {
 </div></div>
 
 <!-- ===== DIAGONAL RIBBONS ===== -->
+<div class="kbar"><div class="w"><div class="kbar-in">
+  <div class="kb"><b data-count>~$50M</b><span>career revenue across Karl’s businesses</span></div>
+  <div class="kb"><b data-count>6</b><span>businesses built and sold</span></div>
+  <div class="kb"><b data-count>27 yrs</b><span>building online businesses, since 1999</span></div>
+  <div class="kb"><b data-count>80K</b><span>member Amazon seller community Karl helped lead</span></div>
+</div></div></div>
 <div class="ribbons" aria-hidden="true">
   <div class="rb b"><div class="tr"><span>Own it</span><span>Don’t rent it</span><span>No inventory</span><span>No listings</span><span>Test it with 5 people</span><span>Own it</span><span>Don’t rent it</span><span>No inventory</span><span>No listings</span><span>Test it with 5 people</span></div></div>
   <div class="rb a"><div class="tr"><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span></div></div>
@@ -653,13 +743,13 @@ window.KJ3 = {
     <div class="h2">27 years of building businesses, <span class="pill">in one afternoon</span></div>
     <p>Everything inside the masterclass comes from what Karl has built, sold and coached since 1999. You get the short version for <b data-price>$27</b>.</p>
   </div>
-  <div class="sgrid">
-    <div class="st feat"><b>~$50M</b><span>in career revenue across the businesses Karl built</span></div>
-    <div class="st"><b>6</b><span>businesses built and sold, from training courses to an eight-figure Amazon brand</span></div>
-    <div class="st"><b>1999</b><span>first online business, started at the dining room table while still in uniform</span></div>
-    <div class="st"><b>80K</b><span>member Amazon seller community Karl helped lead</span></div>
-    <div class="st"><b>15 hrs</b><span>a week or less: how Karl runs his business today</span></div>
-  </div>
+    <div class="tv-head"><div class="eyebrow">Hear it from my clients</div><p>Real clients, in their own words. Press play.</p></div>
+  <div class="tvs" data-tvs></div>
+  <figure class="ben" data-ben>
+    <div class="ben-ph" data-ben-ph></div>
+    <blockquote>“Karl Jacobi has given YOU the opportunity to own a NEVER FINISHED mindset thru thought provoking questions and exercises to help YOU reset and ATTACK YOUR highest level of performance. Get ready to be challenged and empowered to ATTACK the NEXT LEVEL of YOUR success.”</blockquote>
+    <figcaption><b>Ben Newman</b><span>2x Wall Street Journal bestselling author · USA Today Top 5 Mindset &amp; Performance Coach</span></figcaption>
+  </figure>
 </div></div>
 
 <!-- ===== PART 1: TWO COLUMNS ===== -->
@@ -728,7 +818,7 @@ window.KJ3 = {
       <div class="inc-item"><div class="pimg" data-pimg="plan" data-t="ONE-LINE OFFER" data-s="+ 5-PERSON TEST"></div><h4>Your One-Line Offer + 5-Person Test Plan</h4><p>Your one thing, who it’s for, how to say it, and a plan to test it with real people.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
     </div>
   </div>
-  <div><div class="vt-h">Hear it from my clients</div><div class="vts" data-vts></div></div>
+  
   <div class="tq" data-tq="ben"></div>
   <div class="stick" data-oc></div>
 </aside>
@@ -907,7 +997,7 @@ window.KJ3 = {
 <!-- ===== EVERYTHING YOU'RE GETTING ===== -->
 <div class="band soft"><div class="w">
   <div class="ctr"><div class="h2">Everything you’re getting for <span class="pill">only <span data-price>$27</span></span> today</div></div>
-  <div class="showcase"><div data-pimg="bundle" data-opt data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS + WORKBOOK"></div></div>
+  <div class="showcase"><div data-pimg="stack" data-opt></div></div>
   <div class="gifts">
     <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="course" data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS"></div><h4>Find Your Superpower Masterclass</h4><p>15 short self-paced video lessons. Computer or Kajabi app.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
     <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="workbook" data-t="FIND YOUR SUPERPOWER" data-s="WORKBOOK"></div><h4>Find Your Superpower Workbook</h4><p>Printable PDF, one page after each lesson.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
@@ -1005,8 +1095,6 @@ window.KJ3 = {
   function pic(k,l){return I[k]?'<img class="im" src="'+e(I[k])+'" alt="'+e(l)+'">':'<div class="ph">'+e(l)+'</div>';}
   function bundle(){if(!I.bundle&&I.course&&I.workbook)return '<div class="stack"><img class="s1" src="'+e(I.course)+'" alt="Course"><img class="s2" src="'+e(I.workbook)+'" alt="Workbook"></div>';return I.bundle?'<img src="'+e(I.bundle)+'" alt="Find Your Superpower" style="width:100%;height:100%;object-fit:contain">':
     '<div class="lap"><b>FIND YOUR<br>SUPERPOWER</b><i>MASTERCLASS</i></div><div class="base"></div><div class="bk"><div><b>FIND YOUR SUPERPOWER</b><span></span></div><em>WORKBOOK</em></div><div class="ph1"></div>';}
-  var VT=S.VIDEO_TESTIMONIALS||[];
-  R.querySelectorAll('[data-vts]').forEach(function(box){box.innerHTML=VT.map(function(v){return '<div class="vt">'+(v.embed?'<iframe src="'+e(v.embed)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>':'<div class="pl"><i></i>Video testimonial – '+e(v.name)+'<br>[NEED FROM CLIENT]</div><span class="nm">'+e(v.name)+'</span>')+'</div>';}).join('');});
   var tpl=document.getElementById('k3-oc');
   R.querySelectorAll('[data-oc]').forEach(function(el){el.appendChild(tpl.content.cloneNode(true));});
   R.querySelectorAll('[data-bundle]').forEach(function(el){el.innerHTML=bundle();});
@@ -1058,3 +1146,30 @@ window.KJ3 = {
   window.addEventListener('scroll',sc,{passive:true});sc();
 })();
 </script>
+<script>
+(function(){
+  var R=document.getElementById('k3');if(!R)return;var S=window.KJ3||{},I=S.IMAGES||{};
+  function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+  /* client videos */
+  var V=S.VIDEO_TESTIMONIALS||[];
+  R.querySelectorAll('[data-tvs]').forEach(function(box){
+    box.innerHTML=V.map(function(v,i){
+      var media=v.video?'<button type="button" class="tv-m" data-i="'+i+'" aria-label="Play '+e(v.name)+'’s video">'+(v.poster?'<img src="'+e(v.poster)+'" alt="'+e(v.name)+'" loading="lazy">':'')+'<span class="tv-play"><i></i></span><span class="tv-len">'+e(v.length||'')+'</span></button>'
+        :'<div class="tv-m tv-ph"><span class="tv-play"><i></i></span><small>Video: '+e(v.name)+' (upload in settings)</small></div>';
+      return '<article class="tv">'+media+'<div class="tv-b"><p class="tv-q">“'+e(v.quote)+'”</p><div class="tv-who"><b>'+e(v.name)+'</b><span>'+e(v.role)+'</span></div></div></article>';
+    }).join('');
+    box.addEventListener('click',function(ev){var b=ev.target.closest('.tv-m[data-i]');if(!b)return;var v=V[+b.getAttribute('data-i')];
+      R.querySelectorAll('.tvs video').forEach(function(x){x.pause();});
+      var w=document.createElement('div');w.className='tv-m tv-on';w.innerHTML='<video src="'+e(v.video)+'"'+(v.poster?' poster="'+e(v.poster)+'"':'')+' controls playsinline autoplay></video>';b.replaceWith(w);var vid=w.querySelector('video');vid.play&&vid.play().catch(function(){});});
+  });
+  R.querySelectorAll('[data-ben-ph]').forEach(function(p){p.innerHTML=I.ben?'<img src="'+e(I.ben)+'" alt="Ben Newman">':'<span>BN</span>';});
+  /* count-up on the stats bar */
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=R.querySelectorAll('[data-count]');
+  function run(el){var t=el.textContent,m=t.match(/[\d.]+/);if(!m||reduce)return;var end=parseFloat(m[0]),d=m[0].indexOf('.')>-1?1:0,t0=null,dur=1400;
+    function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur),v=end*(1-Math.pow(1-k,3));el.textContent=t.replace(m[0],v.toFixed(d));if(k<1)requestAnimationFrame(f);else el.textContent=t;}
+    requestAnimationFrame(f);}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){run(x.target);io.unobserve(x.target);}});},{threshold:.6});els.forEach(function(x){io.observe(x);});}
+})();
+</script>
+
