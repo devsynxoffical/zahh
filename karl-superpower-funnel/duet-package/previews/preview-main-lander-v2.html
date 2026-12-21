@@ -32,7 +32,7 @@ window.KJ3 = {
     workbook: "https://files.leadconnectorhq.com/file/6b1db02fbf534504bcfb990e/fysm-workbook-mockup.png",                 // workbook mockup
     plan: "",                     // one-line offer / test plan mockup
     karl: "https://files.leadconnectorhq.com/file/6b070c3a736e1e6cfc5df184/bf-karl-headshot-studio.jpg",                     // Karl headshot
-    karl2: "../assets/karl-speaking-room.jpg", karl3: "../assets/karl-podcast.jpg", karl4: "../assets/karl-studio-coffee.jpg",  // Karl lifestyle photos (collage)
+    karl2: "", karl3: "", karl4: "",  // Karl lifestyle photos (collage)
     book: "",                     // The Reset Playbook cover
     seal: "",                     // guarantee seal ("" = built-in seal)
     ted: "https://files.leadconnectorhq.com/file/6b1db02f0392b37adaf1a400/fysm-client-ted.jpg",
@@ -44,326 +44,526 @@ window.KJ3 = {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 #k3{
-  --navy:#0A1020; --navy2:#07090F; --blue:#1E8E8E; --blue-d:#1E8E8E; --pink:#2AA7A7; --mag:#2AA7A7;
-  --gold:#2AA7A7; --red:#334155; --green:#2AA7A7; --green-d:#1E8E8E;
-  --yel1:#2AA7A7; --yel2:#1E8E8E; --hl:rgba(30,142,142,.22); --ink:#0A1020; --text:#334155; --muted:#64748B;
-  --line:#CBD5E1; --soft:#F5F5F5; --cream:#F5F5F5;
-  --head:'Inter',Arial,sans-serif; --script:'Caveat',cursive;
-  font-family:var(--head);color:var(--text);font-size:16px;line-height:1.65;background:#fff;width:100%;-webkit-font-smoothing:antialiased;
+  --mid:#0A1020; --blk:#07090F; --abyss:#05070C; --teal:#2AA7A7; --teal-d:#1E8E8E; --white:#fff; --off:#F5F5F5;
+  --s3:#CBD5E1; --s4:#94A3B8; --s5:#64748B; --s7:#334155;
+  --grad:linear-gradient(135deg,#3BC4C4 0%,#2AA7A7 45%,#1E8E8E 100%);
+  --glow:0 0 0 1px rgba(42,167,167,.35),0 18px 60px -12px rgba(42,167,167,.45);
+  --disp:'Archivo','Inter',Arial,sans-serif; --body:'Inter',Arial,sans-serif; --script:'Caveat',cursive;
+  font-family:var(--body);color:var(--s7);font-size:16.5px;line-height:1.65;background:var(--white);width:100%;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 #k3 *,#k3 *::before,#k3 *::after{box-sizing:border-box;margin:0;padding:0}
 #k3 img{max-width:100%;display:block}
 #k3 a{text-decoration:none;color:inherit}
 #k3 p{margin:0 0 14px}
-#k3 b,#k3 strong{color:var(--ink);font-weight:700}
-#k3 .w{max-width:1180px;margin:0 auto;padding:0 24px}
-#k3 .hl{background:var(--hl);padding:0 2px}
-#k3 .u{text-decoration:underline}
-#k3 .ph{background:repeating-linear-gradient(135deg,#F5F5F5 0 12px,#F5F5F5 12px 24px);border-radius:10px;display:flex;align-items:center;justify-content:center;
-  color:#64748B;font:600 13px/1.35 var(--head);text-align:center;padding:12px;width:100%;height:100%;min-height:90px}
-#k3 .im{width:100%;height:100%;object-fit:cover;border-radius:10px}
+#k3 b,#k3 strong{color:var(--mid);font-weight:700}
+#k3 .dk b,#k3 .dk strong{color:#fff}
+#k3 .w{max-width:1200px;margin:0 auto;padding:0 24px}
+#k3 .hl{background:linear-gradient(transparent 55%,rgba(42,167,167,.28) 55%);padding:0 2px}
+#k3 .u{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+#k3 .ph{background:repeating-linear-gradient(135deg,#EEF2F6 0 12px,#F5F5F5 12px 24px);border-radius:14px;display:flex;align-items:center;justify-content:center;
+  color:var(--s5);font:600 13px/1.35 var(--body);text-align:center;padding:12px;width:100%;height:100%;min-height:90px}
+#k3 .im{width:100%;height:100%;object-fit:cover;border-radius:14px}
+#k3 :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
 
-/* header */
-#k3 .hdr{background:#0A1020;color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-#k3 .hdr .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:13px;padding-bottom:13px}
-#k3 .hdr .lft{font:500 13px var(--head);color:#F5F5F5}
-#k3 .brand{font:800 18px var(--head);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-#k3 .brand i{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--mag) 60%,#2AA7A7);display:inline-flex;align-items:center;justify-content:center;font:normal 900 15px var(--head)}
-#k3 .help{font:500 13px var(--head);justify-self:end;color:#F5F5F5}
-#k3 .help b{color:#fff}
+/* display type: Karl's heavy italic caps */
+#k3 .d,#k3 h1,#k3 .h2{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-stretch:118%;letter-spacing:-.015em;line-height:1.02;color:var(--mid)}
+#k3 .dk .d,#k3 .dk h1,#k3 .dk .h2{color:#fff}
+#k3 .h2{font-size:clamp(28px,4vw,50px);margin:0 0 18px}
+#k3 .pill{display:inline;background:var(--grad);color:var(--mid);padding:.02em .28em .06em;border-radius:.32em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#k3 .ol{color:transparent;-webkit-text-stroke:1.5px currentColor}
+#k3 .dk .ol{-webkit-text-stroke-color:#fff}
+#k3 .kicker{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--body);color:var(--teal-d);margin-bottom:16px}
+#k3 .kicker::before{content:"";width:28px;height:2px;background:var(--teal)}
+#k3 .dk .kicker{color:var(--teal)}
+#k3 .lead-p{font-size:18.5px;color:var(--s5);max-width:720px}
+#k3 .dk .lead-p{color:var(--s4)}
+#k3 .ctr{text-align:center}
+#k3 .ctr .lead-p{margin-left:auto;margin-right:auto}
 
-/* hero */
-#k3 .hero{background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/26px 26px,linear-gradient(135deg,#0A1020 0%,#0A1020 50%,#1E8E8E 160%);color:#fff;padding:30px 0 64px;text-align:center}
-#k3 .pill{display:inline-block;background:rgba(10,16,32,.55);border-radius:8px;padding:6px 16px;font:500 13.5px var(--head);color:#F5F5F5}
-#k3 .hero h1{font:800 40px/1.2 var(--head);color:#fff;max-width:1000px;margin:18px auto 10px;letter-spacing:-.02em}
-#k3 .hero h1 em,#k3 .whatis h2 em,#k3 .gt{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-#k3 .script{font:italic 600 23px/1.35 var(--head);color:#F5F5F5;max-width:900px;margin:0 auto}
-#k3 .hero .sub{font-size:16.5px;color:#F5F5F5;max-width:860px;margin:14px auto 34px}
-#k3 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;text-align:left;align-items:start}
-#k3 .vsl{position:relative;aspect-ratio:16/9;background:#0A1020;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(10,16,32,.35)}
-#k3 .vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#k3 .vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#07090F}
-#k3 .vsl .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:700 22px var(--head);color:#fff;text-align:center;padding:20px}
-#k3 .vsl .play i{width:78px;height:78px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center}
-#k3 .vsl .play i::after{content:"";border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
-#k3 .whatis{margin-top:30px}
-#k3 .whatis h2{font:800 30px var(--head);color:#fff;margin-bottom:12px}
-#k3 .whatis p{color:#F5F5F5}
-#k3 .whatis p b{color:#fff}
-
-/* order card */
-#k3 .oc{background:#fff;border-radius:8px;overflow:hidden;border:0;box-shadow:0 22px 50px rgba(10,16,32,.35);color:var(--text);text-align:center}
-#k3 .oc-h{background:linear-gradient(90deg,var(--blue-d),var(--blue));color:#fff;font:800 13px var(--head);letter-spacing:.02em;padding:12px 10px;text-transform:uppercase}
-#k3 .oc-b{padding:18px 18px 20px}
-#k3 .oc .mock{margin:0 auto 12px}
-#k3 .oc .price{font:900 22px var(--head);color:var(--green);margin-top:6px}
-#k3 .oc .once{font:700 13.5px var(--head);color:var(--ink)}
-#k3 .oc .desc{font-size:13.5px;color:var(--text);margin:8px 0 6px;line-height:1.5}
-#k3 .oc .incl{font:700 13.5px var(--head);color:var(--ink)}
-#k3 .oc .now{font:600 13px var(--head);color:var(--green-d);margin:4px 0 14px}
-#k3 .oc .btn{width:100%;font-size:16px;padding:14px 10px}
-#k3 .oc .step{font:800 11px var(--head);letter-spacing:.06em;color:var(--blue);text-transform:uppercase;margin:4px 0 8px}
-#k3 .oc .lead{display:grid;gap:8px;margin-bottom:12px}
-#k3 .oc .lead input:not([type=checkbox]){width:100%;border:1px solid #CBD5E1;border-radius:5px;padding:11px 12px;font:500 14px var(--head);color:var(--ink);background:#FFFFFF}
-#k3 .oc .lead input:focus{outline:2px solid var(--blue);border-color:transparent}
-#k3 .oc .lead input.bad{border-color:var(--red);background:#FFFFFF}
-#k3 .oc .lead .ok{display:flex;gap:8px;align-items:flex-start;text-align:left;font:400 11.5px/1.45 var(--head);color:var(--muted);cursor:pointer}
-#k3 .oc .lead .ok input{margin-top:2px;width:16px;height:16px;flex:0 0 16px;accent-color:#1E8E8E}
-#k3 .oc .msg{font-size:12px;color:var(--red);min-height:0;margin:-4px 0 8px}
-#k3 .cards{display:flex;justify-content:center;gap:5px;margin:14px 0 8px;flex-wrap:wrap}
-#k3 .cards span{font:800 9px var(--head);border:1px solid var(--line);border-radius:3px;padding:3px 5px;color:#334155;background:#fff}
-#k3 .secure{font-size:11.5px;color:var(--muted)}
-#k3 .g-mini{display:flex;gap:10px;align-items:center;text-align:left;background:var(--cream);border:1px solid #2AA7A7;border-radius:6px;padding:10px;margin-top:12px;font-size:11.5px;line-height:1.4}
-#k3 .g-mini .sealx{flex:0 0 46px;height:46px;font-size:7px}
+/* dark grounds with teal light */
+#k3 .dk{background:var(--mid);color:var(--s3);position:relative;isolation:isolate}
+#k3 .dk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 50% at 85% 0%,rgba(42,167,167,.22),transparent 70%),radial-gradient(45% 40% at 0% 100%,rgba(30,142,142,.18),transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/56px 56px}
+#k3 .abyss{background:var(--abyss)}
 
 /* buttons */
-#k3 .btn{display:inline-block;background:linear-gradient(180deg,#2AA7A7,#1E8E8E);color:#0A1020;border:1px solid #1E8E8E;border-radius:6px;
-  font:800 18px/1.2 var(--head);text-transform:uppercase;padding:16px 34px;text-align:center;box-shadow:0 4px 0 #1E8E8E,0 12px 24px rgba(30,142,142,.30);cursor:pointer;transition:transform .1s}
-#k3 .sys .btn,#k3 .on-dark .btn{background:linear-gradient(180deg,#2AA7A7,#1E8E8E);color:#0A1020;border-color:#1E8E8E;box-shadow:0 4px 0 #1E8E8E,0 12px 24px rgba(10,16,32,.25)}
-#k3 .btn .ar{display:inline-block;width:20px;height:20px;border:2px solid currentColor;border-radius:50%;vertical-align:-4px;margin-left:8px;position:relative}
-#k3 .btn .ar::after{content:"";position:absolute;left:4px;top:5px;width:5px;height:5px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
-#k3 .btn:hover{transform:translateY(2px)}
-#k3 .btn small{display:block;font:600 10.5px var(--head);letter-spacing:.04em;opacity:.8;margin-top:4px}
-#k3 .btn-wrap{text-align:center;margin:26px 0}
-#k3 .btn-note{display:flex;align-items:center;justify-content:center;gap:8px;font:600 12px var(--head);color:var(--muted);margin-top:12px}
-#k3 .btn-note .sealx{width:30px;height:30px;font-size:5px;flex:none}
+#k3 .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--grad);color:var(--mid);
+  font:900 italic 19px/1.15 var(--disp);font-stretch:112%;text-transform:uppercase;letter-spacing:.005em;padding:20px 34px 16px;border-radius:16px;text-align:center;
+  box-shadow:0 10px 30px -8px rgba(42,167,167,.7),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease,box-shadow .15s ease;position:relative;overflow:hidden}
+#k3 .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:k3sh 4.5s ease-in-out infinite}
+@keyframes k3sh{0%,70%{left:-60%}100%{left:130%}}
+#k3 .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(42,167,167,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+#k3 .btn small{font:600 13px/1.2 var(--body);text-transform:none;letter-spacing:0;color:rgba(10,16,32,.75)}
+#k3 .btn-wrap{text-align:center;margin:34px 0 0}
 
-/* seal */
-#k3 .sealx{border-radius:50%;background:radial-gradient(circle,#2AA7A7 0 55%,#2AA7A7 56% 62%,#2AA7A7 63%);color:#0A1020;display:flex;align-items:center;justify-content:center;text-align:center;
-  font:900 12px/1.05 var(--head);box-shadow:0 0 0 3px #1E8E8E inset}
+/* header */
+#k3 .hdr{background:var(--abyss);color:var(--s4);font-size:13.5px;border-bottom:1px solid rgba(42,167,167,.2)}
+#k3 .hdr .w{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+#k3 .hdr .brand{font:900 italic 16px/1 var(--disp);font-stretch:118%;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:8px}
+#k3 .hdr .brand i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--grad);color:var(--mid);font-style:normal}
+#k3 .hdr .lft{display:flex;align-items:center;gap:8px}
+#k3 .hdr .lft::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(42,167,167,.2)}
+#k3 .hdr .help b{color:#fff}
+
+/* hero */
+#k3 .hero{padding:64px 0 120px}
+#k3 .hero .tagline{display:inline-block;border:1px solid rgba(42,167,167,.45);background:rgba(42,167,167,.1);color:#D7F2F2;border-radius:999px;padding:9px 18px;font:600 14px/1.4 var(--body);margin-bottom:26px;backdrop-filter:blur(6px)}
+#k3 .hero h1{font-size:clamp(30px,4.1vw,56px);max-width:1120px;margin-bottom:24px}
+#k3 .hero h1 em{font-style:inherit}
+#k3 .hero .script{font:600 italic 20px/1.5 var(--body);color:#fff;max-width:860px;margin-bottom:10px}
+#k3 .hero .script::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--teal);margin-right:10px;transform:rotate(45deg) translateY(-2px)}
+#k3 .hero .sub{color:var(--s4);font-size:17px;max-width:800px;margin-bottom:40px}
+#k3 .hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}
+#k3 .vframe{border-radius:22px;padding:8px;background:linear-gradient(160deg,rgba(42,167,167,.55),rgba(42,167,167,.05) 40%,rgba(42,167,167,.35));box-shadow:0 30px 90px -20px rgba(42,167,167,.5)}
+#k3 .vsl{aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff}
+#k3 .vsl video,#k3 .vsl iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
+#k3 .vsl .play{display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:700}
+#k3 .vsl .play i{width:74px;height:74px;border-radius:50%;background:var(--grad);position:relative}
+#k3 .vsl .play i::after{content:"";position:absolute;left:29px;top:22px;border-left:22px solid var(--mid);border-top:15px solid transparent;border-bottom:15px solid transparent}
+#k3 .whatis{margin-top:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px 24px}
+#k3 .whatis h2{font:900 italic 22px/1.1 var(--disp);font-stretch:115%;text-transform:uppercase;color:#fff;margin-bottom:10px}
+#k3 .whatis h2 em{font-style:inherit;color:var(--teal)}
+#k3 .whatis p{color:var(--s3);margin:0}
+#k3 .trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#k3 .trust span{font:600 13px/1 var(--body);color:#D7F2F2;background:rgba(42,167,167,.12);border:1px solid rgba(42,167,167,.3);border-radius:999px;padding:9px 13px}
+
+/* diagonal ribbons */
+#k3 .ribbons{position:relative;height:170px;margin:-80px 0 -90px;z-index:3;pointer-events:none}
+#k3 .rb{position:absolute;left:-5%;width:110%;overflow:hidden;white-space:nowrap;padding:16px 0}
+#k3 .rb.a{top:22px;transform:rotate(-3.2deg);background:var(--grad);box-shadow:0 14px 40px -12px rgba(42,167,167,.7)}
+#k3 .rb.b{top:66px;transform:rotate(2.4deg);background:var(--blk);border-top:1px solid rgba(42,167,167,.4);border-bottom:1px solid rgba(42,167,167,.4);z-index:-1}
+#k3 .rb .tr{display:inline-flex;animation:k3mq 38s linear infinite}
+#k3 .rb.b .tr{animation-direction:reverse;animation-duration:46s}
+#k3 .rb span{font:900 italic 26px/1 var(--disp);font-stretch:118%;text-transform:uppercase;padding:0 22px;display:inline-flex;align-items:center;gap:44px}
+#k3 .rb.a span{color:var(--mid)}
+#k3 .rb.b span{color:#fff}
+#k3 .rb span::after{content:"✦";font-style:normal;font-size:20px}
+#k3 .rb.b span::after{color:var(--teal)}
+@keyframes k3mq{to{transform:translateX(-50%)}}
+
+/* stats band */
+#k3 .stats{padding:130px 0 70px;background:var(--off)}
+#k3 .stats-h{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+#k3 .stats-h .h2{max-width:720px;margin:0}
+#k3 .stats-h p{max-width:360px;color:var(--s5);margin:0}
+#k3 .sgrid{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:14px}
+#k3 .st{background:#fff;border-radius:20px;padding:24px 22px;border:1px solid #E5EAF0;position:relative;overflow:hidden}
+#k3 .st b{display:block;font:900 italic 46px/1 var(--disp);font-stretch:120%;color:var(--mid);margin-bottom:10px;letter-spacing:-.02em}
+#k3 .st span{font-size:14px;color:var(--s5);line-height:1.45;display:block}
+#k3 .st.feat{background:var(--mid);border-color:var(--mid);background-image:radial-gradient(80% 90% at 100% 0%,rgba(42,167,167,.45),transparent 70%)}
+#k3 .st.feat b{color:var(--teal);font-size:58px}
+#k3 .st.feat span{color:var(--s3)}
+
+/* two-column body */
+#k3 .two{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:56px;padding-top:80px;padding-bottom:90px;align-items:start}
+#k3 .letter{font-size:17.5px;max-width:740px}
+#k3 .letter > h2,#k3 .letter .paper h3{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-stretch:115%;color:var(--mid);line-height:1.06;letter-spacing:-.01em}
+#k3 .letter > h2{font-size:clamp(26px,3vw,38px);margin:52px 0 18px}
+#k3 .letter > h2:first-child{margin-top:0}
+#k3 .letter .paper h3{font-size:clamp(22px,2.4vw,29px);margin:44px 0 16px}
+#k3 .letter .paper h3 u{text-decoration:none;background:var(--grad);color:var(--mid);padding:0 .22em;border-radius:.25em}
+
+/* old way / new way */
+#k3 .flow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:34px 0 8px}
+#k3 .flow .col{border-radius:22px;padding:24px 20px 20px;position:relative}
+#k3 .flow .bad{background:var(--off);border:1px solid #E5EAF0}
+#k3 .flow .good{background:var(--mid);color:var(--s3);box-shadow:var(--glow);background-image:radial-gradient(70% 50% at 100% 0%,rgba(42,167,167,.35),transparent 70%)}
+#k3 .flow .tag{display:inline-block;font:800 12px/1 var(--body);letter-spacing:.06em;padding:7px 11px;border-radius:999px;margin-bottom:12px;background:var(--s7);color:#fff}
+#k3 .flow .good .tag{background:var(--grad);color:var(--mid)}
+#k3 .flow h4{font:900 italic 24px/1.05 var(--disp);font-stretch:115%;text-transform:uppercase;color:var(--mid)}
+#k3 .flow .good h4{color:#fff}
+#k3 .flow .s{font-size:14px;color:var(--s5);margin:4px 0 16px}
+#k3 .flow .good .s{color:var(--s4)}
+#k3 .flow .node{background:#fff;border:1px solid #E5EAF0;border-radius:14px;padding:11px 14px 11px 44px;margin-bottom:8px;font-weight:700;color:var(--mid);font-size:15px;line-height:1.3;position:relative}
+#k3 .flow .node small{display:block;font-weight:500;color:var(--s5);font-size:13px;margin-top:2px}
+#k3 .flow .node::before{content:"✕";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#E2E8F0;color:var(--s5);display:grid;place-items:center;font-size:11px}
+#k3 .flow .good .node{background:rgba(255,255,255,.05);border-color:rgba(42,167,167,.25);color:#fff}
+#k3 .flow .good .node small{color:var(--s4)}
+#k3 .flow .good .node::before{content:"✓";background:var(--grad);color:var(--mid);font-weight:900}
+#k3 .flow .good .node:last-child{background:var(--grad);color:var(--mid);border:0}
+#k3 .flow .good .node:last-child small{color:rgba(10,16,32,.75)}
+#k3 .flow .good .node:last-child::before{background:var(--mid);color:var(--teal)}
+
+/* Ted example: tinted step cards with mini UI */
+#k3 .eyebrow{display:inline-block;background:rgba(42,167,167,.12);color:var(--teal-d);font:700 13px/1 var(--body);padding:8px 12px;border-radius:999px;margin-top:46px}
+#k3 .eyebrow + h2{margin-top:12px}
+#k3 .ex{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 18px}
+#k3 .exb{border-radius:18px;padding:16px 14px;background:#EAF6F6;border:1px solid #CFEAEA;display:flex;flex-direction:column}
+#k3 .exb:nth-child(2){background:#E3F2F2}#k3 .exb:nth-child(3){background:#D6EDED}
+#k3 .exb .ui{background:#fff;border-radius:12px;height:78px;margin-bottom:12px;padding:10px;font-size:11.5px;line-height:1.3;color:var(--s5);box-shadow:0 6px 16px -8px rgba(10,16,32,.25);position:relative;overflow:hidden}
+#k3 .exb h5{font:900 italic 15px/1.1 var(--disp);font-stretch:112%;text-transform:uppercase;color:var(--mid);margin-bottom:4px}
+#k3 .exb p{font-size:14px;margin:0;line-height:1.45}
+#k3 .exb.res{background:var(--mid);border-color:var(--mid);color:var(--s3);background-image:radial-gradient(90% 70% at 100% 0%,rgba(42,167,167,.45),transparent 70%)}
+#k3 .exb.res h5,#k3 .exb.res b{color:#fff}
+#k3 .ui .ln{height:7px;border-radius:4px;background:#E2E8F0;margin:5px 0}
+#k3 .ui .av{width:22px;height:22px;border-radius:50%;background:var(--grad);display:inline-block;vertical-align:middle;margin-right:6px}
+#k3 .ui .hrt{position:absolute;right:10px;bottom:8px;color:var(--teal-d);font-weight:800}
+#k3 .ui .cal{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px}
+#k3 .ui .cal i{height:12px;border-radius:3px;background:#E2E8F0}
+#k3 .ui .cal i.on{background:var(--teal)}
+#k3 .ui .rc{display:flex;justify-content:space-between;border-bottom:1px dashed #CBD5E1;padding:3px 0}
+#k3 .ui .rc.t{border:0;font-weight:800;color:var(--mid)}
+#k3 .exb.res .ui{background:rgba(255,255,255,.06);color:var(--s3);box-shadow:none;border:1px solid rgba(42,167,167,.3);display:flex;align-items:center;justify-content:center;flex-direction:column}
+#k3 .exb.res .ui b{font:900 italic 26px/1 var(--disp);color:var(--teal)}
+
+/* testimonials */
+#k3 .results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 10px}
+#k3 .tq{background:#fff;border:1px solid #E5EAF0;border-radius:20px;padding:20px;box-shadow:0 14px 34px -22px rgba(10,16,32,.35);display:flex;flex-direction:column;gap:12px}
+#k3 .tq .win{font:900 italic 19px/1.1 var(--disp);font-stretch:112%;text-transform:uppercase;color:var(--mid)}
+#k3 .tq .win::before{content:"";display:block;width:34px;height:4px;border-radius:2px;background:var(--grad);margin-bottom:10px}
+#k3 .tq .top{display:flex;gap:11px;align-items:center;order:3}
+#k3 .tq .av{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--teal)}
+#k3 .tq .av .ph{min-height:0;font-size:9px;padding:2px;border-radius:50%}
+#k3 .tq .av .im{border-radius:50%}
+#k3 .tq .nm{font-weight:800;color:var(--mid);font-size:15px;line-height:1.2}
+#k3 .tq .rl{font-size:12.5px;color:var(--s5);line-height:1.35}
+#k3 .tq .bub{font-size:15px;line-height:1.55;color:var(--s7)}
+#k3 .tq .stars{color:var(--teal);letter-spacing:2px;font-size:14px;order:-1}
+#k3 .disc-small{font-size:12.5px;color:var(--s5);font-style:italic}
+
+/* sidebar */
+#k3 .side{display:flex;flex-direction:column;gap:26px}
+#k3 .inc-h,#k3 .vt-h,#k3 .sfaq-h{font:900 italic 19px/1.15 var(--disp);font-stretch:112%;text-transform:uppercase;color:var(--mid);margin-bottom:12px}
+#k3 .inc{display:flex;flex-direction:column;gap:10px}
+#k3 .inc-item{background:var(--off);border-radius:18px;padding:14px;display:grid;grid-template-columns:96px 1fr;gap:4px 14px;align-items:start}
+#k3 .inc-item .pimg{grid-row:span 3;height:76px;border-radius:12px;overflow:hidden;background:var(--mid)}
+#k3 .inc-item h4{font-size:15px;color:var(--mid);line-height:1.25}
+#k3 .inc-item p{font-size:13px;line-height:1.45;margin:0;color:var(--s5)}
+#k3 .chip-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#k3 .chip-row span,#k3 .chip-row em{font:800 10.5px/1 var(--body);letter-spacing:.04em;padding:6px 8px;border-radius:999px;font-style:normal}
+#k3 .chip-row span{background:rgba(42,167,167,.14);color:var(--teal-d)}
+#k3 .chip-row em{background:var(--mid);color:#fff}
+#k3 .pbox{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px;background:var(--mid);background-image:radial-gradient(90% 90% at 100% 0%,rgba(42,167,167,.5),transparent 70%)}
+#k3 .pbox b{font:900 italic 12px/1.05 var(--disp);color:#fff;text-transform:uppercase}
+#k3 .pbox .pl1{width:72%;background:#fff;border-radius:8px;padding:8px 10px;margin-top:10px;text-align:left;font:700 11px/1.6 var(--body);color:var(--mid)}#k3 .pbox .pl1 u{text-decoration:none;border-bottom:2px solid var(--teal);padding:0 12px}#k3 .pbox .pd{display:flex;gap:4px;margin-top:8px}#k3 .pbox .pd s{width:14px;height:14px;border-radius:50%;background:var(--teal);text-decoration:none}
+#k3 .pbox i{font:800 9px/1.2 var(--body);color:var(--teal);font-style:normal;margin-top:4px;letter-spacing:.06em}
+#k3 .vts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#k3 .vt{aspect-ratio:9/14;border-radius:14px;overflow:hidden;background:var(--mid);position:relative}
+#k3 .vt iframe{width:100%;height:100%;border:0}
+#k3 .vt .pl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--s4);font-size:10px;line-height:1.3;padding:8px;
+  background:radial-gradient(90% 60% at 50% 0%,rgba(42,167,167,.35),transparent 70%)}
+#k3 .vt .pl i{width:34px;height:34px;border-radius:50%;background:var(--grad);position:relative}
+#k3 .vt .pl i::after{content:"";position:absolute;left:13px;top:10px;border-left:11px solid var(--mid);border-top:7px solid transparent;border-bottom:7px solid transparent}
+#k3 .vt .nm{position:absolute;left:8px;bottom:8px;font:800 12px/1 var(--body);color:#fff}
+#k3 .stick{position:sticky;top:20px}
+#k3 .sfaq{display:flex;flex-direction:column;gap:8px}
+#k3 .sfaq div{background:var(--off);border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.5}
+#k3 .sfaq b{display:block;margin-bottom:3px}
+
+/* order card */
+#k3 .oc{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -24px rgba(10,16,32,.45),0 0 0 1px rgba(10,16,32,.06);color:var(--s7)}
+#k3 .dk .oc{box-shadow:0 30px 90px -20px rgba(42,167,167,.55),0 0 0 1px rgba(42,167,167,.4)}
+#k3 .oc-h{background:var(--mid);color:#fff;text-align:center;font:800 13px/1 var(--body);letter-spacing:.04em;padding:14px;background-image:linear-gradient(90deg,rgba(42,167,167,.0),rgba(42,167,167,.35),rgba(42,167,167,0))}
+#k3 .oc-h::before{content:"● ";color:var(--teal)}
+#k3 .oc-b{padding:20px 22px 22px;text-align:center}
+#k3 .mock{height:170px;position:relative;margin-bottom:14px}
+#k3 .mock.big{height:300px}
+#k3 .stack{position:absolute;inset:0}
+#k3 .stack .s1{position:absolute;left:0;top:6px;width:76%;border-radius:10px;border:4px solid var(--mid);box-shadow:0 18px 30px -14px rgba(10,16,32,.6)}
+#k3 .stack .s2{position:absolute;right:-6px;bottom:0;width:62%;filter:drop-shadow(0 16px 20px rgba(10,16,32,.45))}
+#k3 .lap{position:absolute;left:4%;top:0;width:70%;height:76%;background:var(--mid);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background-image:radial-gradient(80% 80% at 100% 0%,rgba(42,167,167,.5),transparent 70%)}
+#k3 .lap b{font:900 italic 17px/1 var(--disp);color:#fff;text-align:center}
+#k3 .lap i{font:800 10px/1 var(--body);color:var(--teal);font-style:normal;margin-top:6px}
+#k3 .base{position:absolute;left:0;top:76%;width:78%;height:7px;background:#CBD5E1;border-radius:0 0 8px 8px}
+#k3 .bk{position:absolute;right:2%;bottom:0;width:36%;height:84%;background:#fff;border-radius:6px;box-shadow:0 12px 24px -8px rgba(10,16,32,.4);display:flex;flex-direction:column;justify-content:space-between;padding:10px;border-left:5px solid var(--teal)}
+#k3 .bk b{font:900 italic 10px/1.05 var(--disp);color:var(--mid)}
+#k3 .bk em{font:800 8px/1 var(--body);color:var(--teal-d);font-style:normal}
+#k3 .ph1{display:none}
+#k3 .oc .price{font:900 italic 30px/1 var(--disp);font-stretch:118%;color:var(--mid);text-transform:uppercase}
+#k3 .oc .price span{background:var(--grad);padding:0 .2em;border-radius:.2em}
+#k3 .oc .once{font-size:13px;color:var(--s5);margin:6px 0 10px}
+#k3 .oc .desc{font-size:14px;line-height:1.5;margin-bottom:10px}
+#k3 .oc .now{font:700 13px/1 var(--body);color:var(--teal-d);margin-bottom:14px}
+#k3 .oc .lead{text-align:left;margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+#k3 .oc .step{font:800 13px/1.3 var(--body);color:var(--mid)}
+#k3 .oc input[type=text],#k3 .oc input[type=email],#k3 .oc input[type=tel]{width:100%;border:1.5px solid var(--s3);border-radius:12px;padding:13px 14px;font:500 15px var(--body);color:var(--mid);background:#fff}
+#k3 .oc input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(42,167,167,.18)}
+#k3 .oc input.bad{border-color:var(--s7);background:#F8FAFC}
+#k3 .oc .ok{display:flex;gap:8px;font-size:11.5px;line-height:1.4;color:var(--s5);align-items:flex-start}
+#k3 .oc .ok input{margin-top:2px;accent-color:var(--teal)}
+#k3 .oc .msg{font:700 13px/1.3 var(--body);color:var(--mid)}
+#k3 .oc .msg:empty{display:none}
+#k3 .oc .btn{width:100%;font-size:18px;padding:18px 16px 14px}
+#k3 .oc .cards{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:14px 0 8px}
+#k3 .oc .cards span{font:800 9px/1 var(--body);letter-spacing:.05em;border:1px solid var(--s3);border-radius:5px;padding:5px 6px;color:var(--s5)}
+#k3 .oc .secure{font-size:12.5px;color:var(--s5)}
+#k3 .g-mini{display:flex;align-items:center;gap:10px;text-align:left;font-size:12px;line-height:1.4;margin-top:14px;padding-top:14px;border-top:1px dashed var(--s3);color:var(--s5)}
+#k3 .sealx{width:64px;height:64px;flex:none;border-radius:50%;background:var(--grad);color:var(--mid);display:grid;place-items:center;text-align:center;font:900 italic 10px/1.05 var(--disp);
+  box-shadow:0 0 0 4px #fff,0 0 0 6px var(--teal);text-transform:uppercase}
 #k3 .sealx img{width:100%;height:100%;object-fit:contain}
+#k3 .g-mini .sealx{width:46px;height:46px;font-size:7.5px;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--teal)}
 
-/* bundle mockup */
-#k3 .mock{position:relative;width:260px;height:150px}
-#k3 .mock .lap{position:absolute;left:30px;top:4px;width:160px;height:100px;background:linear-gradient(135deg,#0A1020,#2AA7A7);border:5px solid #0A1020;border-radius:6px 6px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
-#k3 .mock .lap b{font:900 13px/1.05 var(--head);color:#fff}
-#k3 .mock .lap i{font:normal 700 7px var(--head);letter-spacing:.2em;color:var(--gold);margin-top:5px}
-#k3 .mock .base{position:absolute;left:18px;top:104px;width:184px;height:8px;background:#CBD5E1;border-radius:0 0 8px 8px}
-#k3 .mock .bk{position:absolute;right:26px;top:28px;width:66px;height:94px;background:#fff;border:1px solid var(--line);border-radius:3px;box-shadow:0 8px 16px rgba(10,16,32,.2);padding:7px 6px;display:flex;flex-direction:column;justify-content:space-between}
-#k3 .mock .bk b{font:900 8px/1.1 var(--head);color:var(--navy)}
-#k3 .mock .bk span{display:block;height:4px;background:var(--gold);border-radius:2px;margin-top:4px}
-#k3 .mock .bk em{font:normal 700 6px var(--head);color:var(--muted);letter-spacing:.1em}
-#k3 .mock .ph1{position:absolute;right:0;top:62px;width:30px;height:56px;background:linear-gradient(160deg,#2AA7A7,#2AA7A7);border-radius:6px;border:2px solid #334155}
-#k3 .mock.big{transform:scale(1.6);transform-origin:top center;margin-bottom:90px}
+/* "inside" section */
+#k3 .sys{padding:120px 0 110px}
+#k3 .sys .lto{display:inline-block;font:700 13.5px/1.3 var(--body);color:#D7F2F2;border:1px solid rgba(42,167,167,.4);border-radius:999px;padding:9px 16px;margin-bottom:22px}
+#k3 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:46px 0 60px}
+#k3 .stp{border-radius:22px;padding:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;transition:transform .2s ease,border-color .2s ease}
+#k3 .stp:hover{transform:translateY(-4px);border-color:rgba(42,167,167,.55)}
+#k3 .stp:nth-child(2){background:rgba(42,167,167,.07)}#k3 .stp:nth-child(3){background:rgba(42,167,167,.11)}#k3 .stp:nth-child(4){background:rgba(42,167,167,.15)}
+#k3 .stp:nth-child(5){background:var(--grad);border:0;box-shadow:var(--glow)}
+#k3 .stp .n{font:900 italic 13px/1 var(--disp);color:var(--teal);margin-bottom:8px}
+#k3 .stp h4{font:900 italic 30px/1 var(--disp);font-stretch:120%;text-transform:uppercase;color:#fff;margin-bottom:8px}
+#k3 .stp p{font-size:13.5px;line-height:1.5;color:var(--s4);margin:0 0 14px;flex:1}
+#k3 .stp:nth-child(5) .n,#k3 .stp:nth-child(5) h4{color:var(--mid)}
+#k3 .stp:nth-child(5) p{color:rgba(10,16,32,.8)}
+#k3 .mui{background:#fff;border-radius:14px;padding:10px;font-size:11.5px;line-height:1.3;color:var(--s7);min-height:112px;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
+#k3 .mui .r{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid #EEF2F6}
+#k3 .mui .r:last-child{border:0}
+#k3 .mui .ck{width:15px;height:15px;border-radius:4px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:9px;font-weight:900;flex:none}
+#k3 .mui .bb{background:#EEF2F6;border-radius:10px 10px 10px 3px;padding:5px 8px;margin:3px 0;width:fit-content;max-width:95%}
+#k3 .mui .bb.me{background:var(--teal);color:#fff;border-radius:10px 10px 3px 10px;margin-left:auto}
+#k3 .mui .tg{margin-left:auto;width:26px;height:15px;border-radius:999px;background:var(--teal);position:relative;flex:none}
+#k3 .mui .tg::after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+#k3 .mui .line{font:700 12.5px/1.6 var(--body);color:var(--mid)}
+#k3 .mui .line u{text-decoration:none;border-bottom:2px solid var(--teal);padding:0 14px}
+#k3 .mui .dots{display:flex;gap:5px;margin:8px 0}
+#k3 .mui .dots i{width:24px;height:24px;border-radius:50%;background:var(--mid);color:var(--teal);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900}
+#k3 .mui small{color:var(--s5);font-size:11px}
 
-/* two-column letter */
-#k3 .two{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:stretch;padding-top:56px;padding-bottom:56px}
-#k3 .letter{font-size:16px}
-#k3 .letter h2{font:800 26px/1.25 var(--head);color:var(--ink);margin:6px 0 16px}
-#k3 .letter h3.red{font:800 22px/1.3 var(--head);color:var(--red);text-align:center;margin:36px 0 16px}
-#k3 .letter h3.red u{color:var(--red)}
-#k3 .side{display:flex;flex-direction:column;gap:18px}
-#k3 .stick{position:sticky;top:16px}
+#k3 .inside{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;margin-bottom:56px}
+#k3 .browser{border-radius:18px;overflow:hidden;background:#0E1628;box-shadow:0 40px 100px -30px rgba(42,167,167,.55),0 0 0 1px rgba(42,167,167,.35);transform:perspective(1400px) rotateY(6deg) rotateX(2deg)}
+#k3 .browser .bar3{display:flex;gap:6px;padding:11px 14px;background:#131C31}
+#k3 .browser .bar3 i{width:10px;height:10px;border-radius:50%;background:#334155}
+#k3 .browser .bar3 i:first-child{background:var(--teal)}
+#k3 .browser .scr{aspect-ratio:1367/742}
+#k3 .browser .scr .pbox b{font-size:22px}
+#k3 .curr h3{font:900 italic 26px/1.05 var(--disp);font-stretch:115%;text-transform:uppercase;color:#fff;margin-bottom:14px}
+#k3 .curr .m{border-left:2px solid rgba(42,167,167,.4);padding:2px 0 10px 16px;position:relative}
+#k3 .curr .m::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(42,167,167,.2)}
+#k3 .curr .m b{display:block;font-size:14px;color:#fff}
+#k3 .curr .m span{font-size:13.5px;color:var(--s4)}
+#k3 .curr .tm{display:inline-flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#k3 .curr .tm span{font:700 12.5px/1 var(--body);color:var(--mid);background:var(--grad);padding:8px 11px;border-radius:999px}
 
-/* sidebar "everything included" */
-#k3 .inc-h{background:linear-gradient(90deg,var(--blue-d),var(--blue));color:#fff;font:800 13px/1.3 var(--head);text-transform:uppercase;text-align:center;padding:10px 12px;border-radius:6px 6px 0 0}
-#k3 .inc{border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;padding:16px;display:grid;gap:22px;text-align:center}
-#k3 .inc-item .pimg{width:120px;height:140px;margin:0 auto 10px}
-#k3 .inc-item h4{font:800 14px var(--head);color:var(--ink);margin-bottom:6px}
-#k3 .inc-item p{font-size:12.5px;line-height:1.5;margin-bottom:8px}
-#k3 .chip-row{display:flex;justify-content:space-between;align-items:center;font:800 10px var(--head);color:var(--ink)}
-#k3 .chip-row em{font-style:normal;background:var(--green);color:#0A1020;border-radius:3px;padding:2px 6px}
-#k3 .pbox{width:100%;height:100%;background:linear-gradient(160deg,#0A1020,var(--blue) 55%,var(--mag));border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:10px;box-shadow:0 10px 20px rgba(10,16,32,.25)}
-#k3 .pbox b{font:900 15px/1.1 var(--head);color:#fff} #k3 .pbox i{font:normal 700 8px var(--head);letter-spacing:.18em;color:var(--gold);margin-top:6px}
+/* value stack (pricing-style) */
+#k3 .vs{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:stretch}
+#k3 .vlist{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:10px 26px}
+#k3 .vrow{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px dashed rgba(148,163,184,.25)}
+#k3 .vrow:last-child{border:0}
+#k3 .vrow .pimg{height:52px;border-radius:10px;overflow:hidden;background:var(--mid)}
+#k3 .vrow .ic{height:52px;border-radius:12px;display:grid;place-items:center;background:rgba(42,167,167,.14);color:var(--teal);font:900 italic 20px/1 var(--disp)}
+#k3 .vrow h4{color:#fff;font-size:16px;line-height:1.3}
+#k3 .vrow p{color:var(--s4);font-size:13.5px;margin:2px 0 0;line-height:1.45}
+#k3 .vrow em{font:800 11px/1 var(--body);font-style:normal;color:var(--teal);border:1px solid rgba(42,167,167,.45);border-radius:999px;padding:7px 10px;white-space:nowrap}
+#k3 .pcard{border-radius:24px;padding:30px 28px;background:var(--grad);color:var(--mid);position:relative;overflow:hidden;box-shadow:0 30px 80px -24px rgba(42,167,167,.75);display:flex;flex-direction:column}
+#k3 .pcard::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:30px solid rgba(255,255,255,.14)}
+#k3 .pcard .badge{align-self:flex-start;background:var(--mid);color:#fff;font:800 12px/1 var(--body);border-radius:999px;padding:8px 12px;margin-bottom:18px}
+#k3 .pcard h3{font:900 italic 24px/1.05 var(--disp);font-stretch:115%;text-transform:uppercase;margin-bottom:12px}
+#k3 .pcard p{font-size:15px;color:rgba(10,16,32,.85)}
+#k3 .pcard .amt{font:900 italic 84px/.9 var(--disp);font-stretch:120%;margin:10px 0 4px;letter-spacing:-.03em}
+#k3 .pcard .amt + small{display:block;font:700 14px/1.3 var(--body);margin-bottom:20px}
+#k3 .pcard ul{list-style:none;margin:0 0 22px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;font-weight:600}
+#k3 .pcard li::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--mid);color:var(--teal);font-size:10px;margin-right:8px;font-weight:900}
+#k3 .pcard .btn{margin-top:auto;background:var(--mid);color:#fff;box-shadow:0 14px 30px -10px rgba(10,16,32,.6)}
+#k3 .pcard .btn small{color:var(--s4)}
 
-/* old vs new flow */
-#k3 .flow{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:30px 0}
-#k3 .flow .col{text-align:center}
-#k3 .flow .tag{display:inline-block;font:800 10.5px var(--head);color:#fff;border-radius:999px;padding:4px 12px;letter-spacing:.05em}
-#k3 .flow h4{font:900 20px/1.15 var(--head);margin:8px 0 2px}
-#k3 .flow .s{font:600 11.5px var(--head);color:var(--muted);margin-bottom:16px}
-#k3 .flow .node{position:relative;margin:0 34px 0 34px;border-radius:4px;color:#fff;padding:9px 10px;font:800 12px/1.3 var(--head)}
-#k3 .flow .node small{display:block;font:500 10px/1.3 var(--head);opacity:.85}
-#k3 .flow .node + .node{margin-top:22px}
-#k3 .flow .node + .node::before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:22px;background:currentColor;opacity:.5}
-#k3 .flow .bad .node{background:var(--red)} #k3 .flow .bad .node + .node::before{background:var(--red)}
-#k3 .flow .good .node{background:var(--green)} #k3 .flow .good .node + .node::before{background:var(--green)}
-#k3 .flow .node::after{position:absolute;right:-30px;top:50%;transform:translateY(-50%);font:900 22px var(--head)}
-#k3 .flow .bad .node::after{content:"✕";color:var(--red)}
-#k3 .flow .good .node::after{content:"✓";color:var(--green);border:2px solid var(--green);border-radius:50%;width:24px;height:24px;font-size:14px;display:flex;align-items:center;justify-content:center;right:-34px}
+/* part 2 letter */
+#k3 .start{display:inline-block;background:var(--mid);color:#fff;font:800 12px/1 var(--body);letter-spacing:.06em;padding:9px 14px;border-radius:999px;margin:20px 0 -18px 26px;position:relative;z-index:1}
+#k3 .paper{background:#fff;border:1px solid #E5EAF0;border-radius:26px;padding:44px 40px;box-shadow:0 30px 70px -40px rgba(10,16,32,.35)}
+#k3 .meta{background:var(--off);border-radius:16px;padding:18px 20px;margin-bottom:24px;font-size:16px}
+#k3 .meta p{margin:0 0 6px}
+#k3 .disclaimer{border:1.5px dashed var(--s3);border-radius:16px;padding:18px 20px;font-size:15px;margin:0 0 10px}
+#k3 .disclaimer h5{font-size:15px;color:var(--mid);margin-bottom:6px}
+#k3 .collage{position:relative;height:340px;margin:30px 0 10px}
+#k3 .collage > div{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -20px rgba(10,16,32,.5)}
+#k3 .collage > div.empty{display:none}
+#k3 .collage .badges{position:absolute;right:0;top:30px;display:flex;flex-direction:column;gap:10px;width:52%;box-shadow:none;overflow:visible}
+#k3 .collage .badges span{background:var(--mid);color:#fff;border-radius:14px;padding:13px 16px;font:900 italic 16px/1.1 var(--disp);font-stretch:112%;text-transform:uppercase;box-shadow:0 14px 30px -16px rgba(10,16,32,.7)}
+#k3 .collage .badges span small{display:block;font:600 12.5px/1.3 var(--body);text-transform:none;color:var(--s4);margin-top:3px}
+#k3 .collage .badges span:nth-child(2){margin-left:24px;background:var(--grad);color:var(--mid)}
+#k3 .collage .badges span:nth-child(2) small{color:rgba(10,16,32,.75)}
+#k3 .collage .badges span:nth-child(3){margin-left:8px}
+#k3 .caption{font-size:14px;color:var(--s5);font-style:italic}
+#k3 .qbox{background:var(--mid);color:#fff;border-radius:16px;padding:16px 20px 16px 58px;font:800 17px/1.35 var(--body);margin:16px 0 8px;position:relative}
+#k3 .qbox::before{content:"?";position:absolute;left:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--grad);color:var(--mid);display:grid;place-items:center;font-weight:900}
+#k3 .xlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+#k3 .xlist div{background:var(--off);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4}
+#k3 .xlist div:last-child{grid-column:span 2;background:var(--mid);color:var(--s3);text-align:center}
+#k3 .xlist div:last-child b{color:var(--teal)}
+#k3 .daves{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+#k3 .dave{border-radius:20px;padding:20px;background:var(--off);font-size:15px}
+#k3 .dave:last-child{background:#EAF6F6}
+#k3 .dave .who{font:800 12px/1 var(--body);letter-spacing:.05em;color:var(--teal-d);margin-bottom:8px}
+#k3 .dave h4{font:900 italic 19px/1.1 var(--disp);text-transform:uppercase;color:var(--mid);margin-bottom:8px}
+#k3 .gsteps{counter-reset:g;display:flex;flex-direction:column;gap:10px;margin:16px 0}
+#k3 .gsteps div{counter-increment:g;position:relative;padding:16px 18px 16px 76px;border-radius:18px;background:var(--off);font-size:15.5px;line-height:1.5}
+#k3 .gsteps div::before{content:counter(g);position:absolute;left:16px;top:14px;width:44px;height:44px;border-radius:12px;background:var(--mid);color:var(--teal);display:grid;place-items:center;font:900 italic 22px/1 var(--disp)}
+#k3 .gsteps div:nth-child(5)::before{background:var(--grad);color:var(--mid)}
+#k3 .blist{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+#k3 .blist div{position:relative;padding:12px 14px 12px 46px;border-bottom:1px solid #EEF2F6;font-size:16px;line-height:1.45}
+#k3 .blist div::before{content:"✓";position:absolute;left:10px;top:13px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:var(--mid);display:grid;place-items:center;font-size:12px;font-weight:900}
+#k3 .blist em{display:block;font-size:12.5px;color:var(--s5);font-style:normal;margin-top:2px}
+#k3 .gbox{border-radius:20px;overflow:hidden;border:1.5px solid var(--teal);margin:24px 0}
+#k3 .gbox .gh{background:var(--mid);color:#fff;font:900 italic 17px/1 var(--disp);text-transform:uppercase;padding:14px 20px}
+#k3 .gbox .gb{display:flex;gap:18px;align-items:center;padding:20px;font-size:15px}
+#k3 .card-inline{max-width:420px;margin:24px auto}
+#k3 .sig{font:700 44px/1 var(--script);color:var(--mid);margin:6px 0 2px}
 
-/* quote cards (client results) */
-#k3 .tq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(10,16,32,.06)}
-#k3 .tq .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-#k3 .tq .av{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none}
-#k3 .tq .av .ph{min-height:40px;border-radius:50%;font-size:8px;padding:2px}
-#k3 .tq .nm{font:800 14px var(--head);color:var(--ink)} #k3 .tq .rl{font-size:12px;color:var(--muted)}
-#k3 .tq .bub{background:#F5F5F5;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14.5px;color:var(--ink);line-height:1.5}
-#k3 .tq .st{color:#2AA7A7;letter-spacing:2px;font-size:13px;margin-top:8px}
-#k3 .results{display:grid;gap:16px;margin:16px 0}
-#k3 .disc-small{font-size:12px;color:var(--muted);font-style:italic}
+/* gifts / product cards */
+#k3 .band{padding:100px 0}
+#k3 .band.soft{background:var(--off)}
+#k3 .gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+#k3 .gift{background:#fff;border-radius:24px;padding:14px 14px 20px;border:1px solid #E5EAF0;position:relative;box-shadow:0 20px 50px -34px rgba(10,16,32,.4);transition:transform .2s ease}
+#k3 .gift:hover{transform:translateY(-4px)}
+#k3 .gift .pimg{height:200px;border-radius:16px;overflow:hidden;background:var(--mid);margin-bottom:16px}
+#k3 .gift .rib{position:absolute;left:24px;top:24px;z-index:1;background:var(--grad);color:var(--mid);font:800 11px/1 var(--body);letter-spacing:.05em;padding:7px 10px;border-radius:999px}
+#k3 .gift h4{font:900 italic 19px/1.1 var(--disp);font-stretch:112%;text-transform:uppercase;color:var(--mid);margin:0 6px 6px}
+#k3 .gift p{font-size:14.5px;margin:0 6px 12px;color:var(--s5)}
+#k3 .gift .chip-row{margin:0 6px}
 
-/* dark system section */
-#k3 .sys{background:radial-gradient(900px 420px at 50% 25%,rgba(30,142,142,.30),transparent),linear-gradient(180deg,#0A1020,#07090F);color:#F5F5F5;text-align:center;padding:64px 0}
-#k3 .sys .lto{display:inline-block;background:var(--red);color:#fff;font:700 12px var(--head);padding:5px 14px;border-radius:3px}
-#k3 .sys h2{font:800 40px/1.2 var(--head);color:#fff;max-width:900px;margin:16px auto 12px}
-#k3 .sys h2 u{text-decoration:none;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-#k3 .sys .intro{max-width:780px;margin:0 auto}
-#k3 .callouts{position:relative;max-width:900px;height:360px;margin:30px auto 10px}
-#k3 .callouts .center{position:absolute;left:50%;top:10px;transform:translateX(-50%)}
-#k3 .callouts .c{position:absolute;font:700 20px/1.15 var(--script);color:#fff;width:200px}
-#k3 .callouts .c::after{content:"";position:absolute;top:50%;height:2px;width:60px;background:#fff;opacity:.8}
-#k3 .callouts .l{text-align:right} #k3 .callouts .l::after{right:-70px}
-#k3 .callouts .r{text-align:left} #k3 .callouts .r::after{left:-70px}
-#k3 .gift-h{font:800 26px var(--head);color:#fff;margin:36px 0 22px}
-#k3 .gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:0 auto}
-#k3 .gift{background:#fff;border:0;border-radius:10px;padding:18px;position:relative;text-align:center;color:var(--text);box-shadow:0 14px 30px rgba(10,16,32,.3)}
-#k3 .gift .rib{position:absolute;top:10px;right:10px;background:var(--green);color:#0A1020;font:800 9px var(--head);padding:3px 8px;border-radius:2px}
-#k3 .gift .pimg{width:110px;height:130px;margin:10px auto 14px}
-#k3 .gift h4{font:800 15px var(--head);color:var(--ink);margin-bottom:8px}
-#k3 .gift p{font-size:12.5px;line-height:1.5;margin-bottom:10px}
-#k3 .gift .chip-row{color:var(--ink)}
+/* guarantee */
+#k3 .bigg{max-width:820px;margin:0 auto;text-align:center;border-radius:28px;padding:56px 40px 40px;position:relative;background:var(--mid);color:var(--s3);
+  background-image:radial-gradient(60% 60% at 50% 0%,rgba(42,167,167,.35),transparent 70%)}
+#k3 .bigg .sealx{width:108px;height:108px;font-size:15px;position:absolute;left:50%;top:-54px;transform:translateX(-50%);box-shadow:0 0 0 6px var(--mid),0 0 0 8px var(--teal)}
+#k3 .bigg h3{font:900 italic clamp(24px,3vw,34px)/1.05 var(--disp);font-stretch:115%;text-transform:uppercase;color:#fff;margin:30px 0 14px}
 
-/* letter parts */
-#k3 .meta p{margin-bottom:10px}
-#k3 .start{display:inline-block;background:#0A1020;color:#fff;font:800 11px var(--head);padding:5px 16px;border-radius:2px 2px 0 0;letter-spacing:.06em}
-#k3 .paper{border:1px solid var(--line);border-radius:0 6px 6px 6px;padding:26px 28px;box-shadow:0 10px 30px rgba(10,16,32,.05)}
-#k3 .disclaimer{border:2px solid var(--red);border-radius:6px;padding:16px 18px;margin:18px 0;font-size:14px}
-#k3 .disclaimer h5{font:800 14px var(--head);color:var(--ink);margin-bottom:8px}
-#k3 .disclaimer h5::before{content:"⚠ ";color:var(--red)}
-#k3 .qbox{border:1.5px dashed var(--red);border-radius:4px;padding:9px 14px;font:700 14.5px var(--head);color:var(--ink);margin:14px 0 8px}
-#k3 .qbox::before{content:"?";display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:10px}
-#k3 .xlist{border:1.5px solid var(--red);border-radius:6px;padding:6px 16px;margin:16px 0}
-#k3 .xlist div{padding:9px 0 9px 28px;position:relative;font-size:14.5px;border-bottom:1px dashed #CBD5E1}
-#k3 .xlist div:last-child{border-bottom:0}
-#k3 .xlist div::before{content:"✕";position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font:900 10px/18px var(--head);text-align:center}
-#k3 .xlist b{color:var(--red)}
-#k3 .collage{position:relative;height:330px;margin:20px 0}
-#k3 .collage > div{position:absolute;border:5px solid #fff;box-shadow:0 8px 20px rgba(10,16,32,.18);border-radius:4px;overflow:hidden}
-#k3 .collage .ph,#k3 .collage img{border-radius:0;min-height:0}
-#k3 .caption{text-align:center;font-size:13px;background:var(--hl);display:table;margin:0 auto 10px;padding:2px 8px}
-#k3 .gsteps{position:relative;margin:22px 0;padding-left:0;counter-reset:st}
-#k3 .gsteps div{position:relative;background:#F5F5F5;border:1.5px solid var(--green);border-radius:8px;padding:30px 18px 14px;font-size:14.5px;margin:0 0 30px;counter-increment:st}
-#k3 .gsteps div:last-child{margin-bottom:0}
-#k3 .gsteps div::before{content:"STEP " counter(st);position:absolute;left:16px;top:-11px;background:var(--green);color:#0A1020;font:800 11px var(--head);letter-spacing:.08em;padding:4px 12px;border-radius:999px}
-#k3 .gsteps div + div::after{content:"";position:absolute;left:50%;top:-31px;width:2px;height:30px;background:var(--green)}
-#k3 .gsteps b{color:var(--green-d)}
-#k3 .blist{display:grid;gap:12px;margin:16px 0}
-#k3 .blist div{padding-left:28px;position:relative;font-size:14.5px}
-#k3 .blist div::before{content:"✓";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:3px;background:var(--green);color:#fff;font:900 11px/18px var(--head);text-align:center}
-#k3 .blist em{display:block;color:var(--red);font-size:12px;margin-top:2px}
-#k3 .daves{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
-#k3 .dave{border:1px solid var(--line);border-radius:8px;padding:16px;font-size:14.5px}
-#k3 .dave h4{font:900 17px var(--head);color:var(--ink);margin-bottom:8px}
-#k3 .dave .who{font:800 11px var(--head);letter-spacing:.1em;color:var(--red);text-transform:uppercase}
-#k3 .dave.good .who{color:var(--green)}
-#k3 .gbox{background:var(--hl);border:2px solid #2AA7A7;border-radius:8px;overflow:hidden;margin:24px 0}
-#k3 .gbox .gh{background:var(--red);color:#fff;font:800 18px var(--head);padding:10px 16px}
-#k3 .gbox .gb{padding:18px;display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start}
-#k3 .gbox .sealx{width:120px;height:120px;font-size:13px}
-#k3 .sig{font:700 46px var(--script);color:var(--blue);margin:6px 0 0}
-#k3 .card-inline{max-width:420px;margin:22px auto}
-
-/* sidebar video testimonials */
-#k3 .vt-h{background:#0A1020;color:#fff;font:800 13px var(--head);text-transform:uppercase;text-align:center;padding:9px;border-radius:6px 6px 0 0}
-#k3 .vts{display:grid;gap:12px;padding-top:12px}
-#k3 .vt{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#0A1020,#2AA7A7);box-shadow:0 8px 18px rgba(10,16,32,.2)}
-#k3 .vt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#k3 .vt .pl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font:700 12px/1.3 var(--head);text-align:center;padding:8px}
-#k3 .vt .pl i{width:42px;height:30px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center}
-#k3 .vt .pl i::after{content:"";border-left:11px solid var(--blue);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
-#k3 .vt .nm{position:absolute;left:8px;bottom:8px;background:rgba(10,16,32,.55);color:#fff;font:700 11px var(--head);padding:2px 8px;border-radius:3px}
-
-/* real example breakdown */
-#k3 .ex{display:grid;gap:14px;margin:16px 0 20px}
-#k3 .exb{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:14px 16px;box-shadow:0 6px 16px rgba(10,16,32,.05)}
-#k3 .exb h5{font:800 15px var(--head);color:var(--ink);margin-bottom:4px}
-#k3 .exb p{margin:0;font-size:14.5px}
-#k3 .exb.res{border-left-color:var(--green);background:#F5F5F5}
-#k3 .eyebrow{font:800 11px var(--head);letter-spacing:.1em;color:var(--blue);text-transform:uppercase;margin-bottom:4px}
-
-/* sidebar FAQ */
-#k3 .sfaq-h{background:linear-gradient(90deg,var(--blue-d),var(--blue));color:#fff;font:800 13px var(--head);text-transform:uppercase;text-align:center;padding:9px}
-#k3 .sfaq{display:grid;gap:12px;padding:12px 2px;font-size:12.5px;line-height:1.5}
-#k3 .sfaq b{display:block;color:var(--red);font-size:13px;margin-bottom:3px}
-
-/* full width blocks */
-#k3 .band{padding:64px 0;text-align:center}
-#k3 .band.soft{background:var(--soft)}
-#k3 .band h2{font:800 28px/1.25 var(--head);color:var(--ink);margin-bottom:26px}
-#k3 .gifts.light .gift{border:1px solid var(--line)}
-#k3 .bigg{max-width:720px;margin:0 auto;background:var(--cream);border:2px dashed #2AA7A7;border-radius:10px;padding:34px;text-align:left}
-#k3 .bigg .sealx{width:130px;height:130px;margin:-90px auto 16px;font-size:14px}
-#k3 .bigg h3{font:800 24px var(--head);color:var(--ink);text-align:center;margin-bottom:14px}
-#k3 .faqb{max-width:760px;margin:0 auto;display:grid;gap:10px;text-align:left}
-#k3 .faqb details{background:linear-gradient(90deg,#0A1020,#1E8E8E);border-radius:4px;color:#fff}
-#k3 .faqb summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font:700 14.5px var(--head);position:relative}
+/* FAQ (dark) */
+#k3 .faq{padding:110px 0}
+#k3 .faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
+#k3 .faqb{display:flex;flex-direction:column;gap:10px}
+#k3 .faqb details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;transition:border-color .2s}
+#k3 .faqb details[open]{border-color:rgba(42,167,167,.55);background:rgba(42,167,167,.07)}
+#k3 .faqb summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:700;color:#fff;position:relative;font-size:16px}
 #k3 .faqb summary::-webkit-details-marker{display:none}
-#k3 .faqb summary::after{content:"⌄";position:absolute;right:16px;top:6px;font-size:20px}
-#k3 .faqb details[open] summary::after{content:"⌃";top:12px}
-#k3 .faqb details p{background:#fff;color:var(--text);margin:0;padding:14px;border:1px solid var(--line);border-top:0;font-size:14.5px}
-#k3 .ft{background:#0A1020;color:#2AA7A7;font-size:12px;padding:30px 0 90px}
-#k3 .ft .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:16px}
-#k3 .ft a{color:#CBD5E1}
+#k3 .faqb summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:rgba(42,167,167,.18);color:var(--teal);display:grid;place-items:center;font-size:18px;transition:transform .2s}
+#k3 .faqb details[open] summary::after{transform:translateY(-50%) rotate(45deg);background:var(--grad);color:var(--mid)}
+#k3 .faqb details p{padding:0 20px 18px;margin:0;color:var(--s4);font-size:15.5px}
 
-/* sticky bottom bar */
-#k3 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A1020;box-shadow:0 -6px 20px rgba(10,16,32,.3);transform:translateY(110%);transition:transform .3s}
+/* footer */
+#k3 .ft{background:var(--abyss);color:var(--s5);font-size:13px;padding:56px 0 0;overflow:hidden}
+#k3 .ft .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:18px}
+#k3 .ft a{color:var(--s4);text-decoration:underline;text-underline-offset:2px}
+#k3 .ft a:hover{color:var(--teal)}
+#k3 .ft .word{font:900 italic clamp(38px,8.4vw,124px)/.85 var(--disp);font-stretch:125%;text-transform:uppercase;white-space:nowrap;letter-spacing:-.03em;margin-top:40px;
+  background:linear-gradient(180deg,rgba(42,167,167,.55),rgba(42,167,167,0) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;transform:translateY(12%)}
+
+/* sticky bar */
+#k3 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(7,9,15,.92);backdrop-filter:blur(10px);border-top:1px solid rgba(42,167,167,.35);transform:translateY(110%);transition:transform .3s ease}
 #k3 .bar.on{transform:none}
-#k3 .bar .w{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
-#k3 .bar .mini{width:64px;height:44px;flex:none;background:linear-gradient(160deg,#0A1020,var(--mag));border-radius:4px;color:#fff;font:900 8px/1.1 var(--head);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#k3 .bar .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+#k3 .bar .left{display:flex;align-items:center;gap:14px}
+#k3 .bar .mini{width:54px;height:40px;border-radius:8px;background:var(--grad);color:var(--mid);font:900 italic 7.5px/1.05 var(--disp);display:grid;place-items:center;text-align:center;overflow:hidden}
 #k3 .bar .mini img{width:100%;height:100%;object-fit:contain}
-#k3 .bar .btn{padding:12px 22px;font-size:15px;background:#fff;color:#0A1020;border-color:#fff;box-shadow:none}
-#k3 .bar .pr{background:var(--green)!important}
-#k3 .bar .pr{background:var(--red);color:#fff;border-radius:4px;padding:6px 12px;text-align:center}
-#k3 .bar .pr b{display:block;color:#fff;font:900 17px var(--head)}
-#k3 .bar .pr > span{font-size:11px}
-#k3 .bar .left{display:flex;align-items:center;gap:12px}
+#k3 .bar .btn{padding:13px 22px;font-size:15px;flex-direction:row}
+#k3 .bar .pr{text-align:right;color:var(--s4);font-size:12.5px;line-height:1.3}
+#k3 .bar .pr b{display:block;color:#fff;font:900 italic 18px/1.1 var(--disp);text-transform:uppercase}
 
 /* responsive */
-@media (max-width:1000px){
-  #k3 .hero-grid,#k3 .two{grid-template-columns:1fr}
-  #k3 .side > :not(.stick){display:none}
-  #k3 .stick{position:static;max-width:420px;margin:0 auto;width:100%}
-  #k3 .hero-card{max-width:420px;margin:0 auto;width:100%}
+@media (max-width:1060px){
+  #k3 .hero-grid,#k3 .two,#k3 .inside,#k3 .vs,#k3 .faq-g{grid-template-columns:1fr}
+  #k3 .hero-card{max-width:460px;margin:0 auto;width:100%}
+  #k3 .side{max-width:560px}
+  #k3 .stick{position:static}
+  #k3 .steps{grid-template-columns:repeat(2,1fr)}
+  #k3 .stp:nth-child(5){grid-column:span 2}
+  #k3 .sgrid{grid-template-columns:repeat(2,1fr)}
+  #k3 .st.feat{grid-column:span 2}
+  #k3 .browser{transform:none}
 }
-@media (max-width:720px){
-  #k3 .hero h1{font-size:27px}
-  #k3 .sys h2{font-size:27px} #k3 .letter h2{font-size:22px} #k3 .letter h3.red{font-size:19px}
-  #k3 .w{padding:0 16px}
-  #k3 .paper{padding:18px 16px}
-  #k3 .flow{grid-template-columns:1fr;gap:34px}
-  #k3 .gifts,#k3 .daves{grid-template-columns:1fr}
-  #k3 .callouts{height:auto}
-  #k3 .callouts .center{position:static;transform:none;display:flex;justify-content:center;margin-bottom:10px}
-  #k3 .callouts .c{position:static;display:inline-block;width:auto;margin:4px 8px;font-size:18px}
-  #k3 .callouts .c::after{display:none}
-  #k3 .mock.big{transform:scale(1.15);margin-bottom:30px}
-  #k3 .collage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  #k3 .collage > div{position:static!important;width:auto!important;height:140px!important}
-  #k3 .gbox .gb{grid-template-columns:1fr} #k3 .gbox .sealx{margin:0 auto}
-  #k3 .btn{display:block;width:100%;font-size:16px;padding:15px 12px}
-  #k3 .bar .btn{display:inline-block;width:auto;font-size:13px;padding:11px 12px}
-  #k3 .bar .pr{display:none}
-  #k3 .bar .btn .ar{display:none}
-  #k3 .help,#k3 .hdr .lft{display:none}
-  #k3 .hdr .w{grid-template-columns:1fr;justify-items:center}
-  #k3 .script{font-size:18px}
+@media (max-width:700px){
+  #k3{font-size:16px}
+  #k3 .w{padding:0 18px}
+  #k3 .hdr .lft,#k3 .hdr .help span{display:none}
+  #k3 .hero{padding:40px 0 100px}
+  #k3 .hero .script{font-size:17px}
+  #k3 .ribbons{height:140px;margin:-60px 0 -70px}#k3 .rb.b{top:56px}
+  #k3 .rb span{font-size:19px;gap:30px;padding:0 14px}
+  #k3 .rb{padding:12px 0}
+  #k3 .stats{padding:100px 0 56px}
+  #k3 .st b{font-size:36px}#k3 .st.feat b{font-size:46px}
+  #k3 .flow,#k3 .results,#k3 .daves,#k3 .gifts,#k3 .xlist{grid-template-columns:1fr}
+  #k3 .xlist div:last-child{grid-column:auto}
+  #k3 .ex{grid-template-columns:1fr 1fr}
+  #k3 .steps{grid-template-columns:1fr}
+  #k3 .stp:nth-child(5){grid-column:auto}
+  #k3 .letter{font-size:16.5px}
+  #k3 .paper{padding:28px 20px;border-radius:20px}
+  #k3 .collage{height:auto;display:flex;flex-direction:column;gap:12px}
+  #k3 .collage > div{position:static!important;width:100%!important;height:260px!important}
+  #k3 .collage .badges{height:auto!important}
+  #k3 .collage .badges span:nth-child(n){margin-left:0}
+  #k3 .vrow{grid-template-columns:52px 1fr}
+  #k3 .vrow em{display:none}
+  #k3 .vlist{padding:6px 16px}
+  #k3 .pcard .amt{font-size:68px}
+  #k3 .bar .pr,#k3 .bar .mini{display:none}
+  #k3 .bar .left,#k3 .bar .btn{width:100%}
+  #k3 .bigg{padding:56px 22px 30px}
+  #k3 .btn{font-size:17px;padding:18px 22px 14px}
+  #k3 .sys,#k3 .band,#k3 .faq{padding:80px 0}
 }
+@media (prefers-reduced-motion:reduce){
+  #k3 .rb .tr,#k3 .btn::after{animation:none}
+  #k3 *{transition:none!important}
+}
+
+/* premium card effects: cursor spotlight + gradient edge + reveal */
+#k3 .fx{position:relative;isolation:isolate}
+#k3 .fx::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s ease;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(42,167,167,.16),transparent 60%);}
+#k3 .fx::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s ease;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#3BC4C4,rgba(42,167,167,.25) 45%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#k3 .fx:hover::after,#k3 .fx:hover::before{opacity:1}
+#k3 .tq,#k3 .gift,#k3 .inc-item,#k3 .st,#k3 .exb,#k3 .dave,#k3 .flow .col{transition:transform .25s ease,box-shadow .25s ease}
+#k3 .tq:hover,#k3 .inc-item:hover,#k3 .st:hover,#k3 .exb:hover,#k3 .dave:hover{transform:translateY(-4px);box-shadow:0 26px 50px -26px rgba(10,16,32,.45),0 0 0 1px rgba(42,167,167,.35)}
+#k3 .gift:hover{box-shadow:0 30px 60px -28px rgba(42,167,167,.55),0 0 0 1px rgba(42,167,167,.45)}
+#k3 .gift .pimg img,#k3 .inc-item .pimg img{transition:transform .5s ease}
+#k3 .gift:hover .pimg img{transform:scale(1.05)}
+#k3 .browser{transition:transform .6s ease}
+#k3 .browser:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+#k3 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+#k3 .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#k3 .rv{opacity:1;transform:none}#k3 .fx::before,#k3 .fx::after{display:none}}
 </style>
 
 <div id="k3">
 
 <!-- ===== HEADER ===== -->
-<div class="hdr"><div class="w"><div class="lft">⚡ Instant access · one payment</div><div class="brand"><i>K</i>Find Your Superpower</div><a class="help" data-mail href="#"><b>Need help?</b> Email us</a></div></div>
+<div class="hdr"><div class="w"><div class="lft">Instant access, one payment</div><div class="brand"><i>K</i>Find Your Superpower</div><a class="help" data-mail href="#"><b>Need help?</b> <span>Email us</span></a></div></div>
 
 <!-- ===== HERO ===== -->
-<div class="hero"><div class="w">
-  <span class="pill">If your business lives on Amazon, Walmart or any marketplace, you don’t own it. You rent it.</span>
-  <h1>How the “<em>Find Your Superpower</em>” Method Helps Marketplace Sellers Stop <em>Renting</em> Their Business and Build One No Platform Can Turn Off…</h1>
+<div class="hero dk"><div class="w">
+  <span class="tagline">If your business lives on Amazon, Walmart or any marketplace, you don’t own it. You rent it.</span>
+  <h1>How the “<em class="pill">Find Your Superpower</em>” Method Helps Marketplace Sellers Stop <em class="pill">Renting</em> Their Business and Build One No Platform Can Turn Off…</h1>
   <div class="script">Without buying a single unit of inventory, without listings to protect, and without starting from zero. Just what you already know.</div>
   <p class="sub">Even if you think there’s nothing inside you anyone would pay for, even if you’ve already lost money, and even if you’re still selling today.</p>
   <div class="hero-grid">
     <div>
-      <div class="vsl" id="k3-vsl"><div class="play"><i></i>Watch this short video from Karl first</div></div>
+      <div class="vframe"><div class="vsl" id="k3-vsl"><div class="play"><i></i>Watch this short video from Karl first</div></div></div>
       <div class="whatis">
         <h2>What is <em>Find Your Superpower</em>?</h2>
-        <p>It’s a short masterclass: <b>15 videos, most of them 2–3 minutes</b>, and a <b>printable workbook</b>. In five simple steps — Look, Listen, Pick, Name and Ask — you find the one thing you already know that people will pay for, and turn it into a coaching, consulting or done-for-you business <b>you own</b>.</p>
+        <p>It’s a short masterclass: <b>15 videos, most of them 2–3 minutes</b>, and a <b>printable workbook</b>. In five simple steps (Look, Listen, Pick, Name and Ask) you find the one thing you already know that people will pay for, and turn it into a coaching, consulting or done-for-you business <b>you own</b>.</p>
+        <div class="trust"><span>15 short videos</span><span>Printable workbook</span><span>Done in one afternoon</span><span>Computer or Kajabi app</span></div>
       </div>
     </div>
     <div class="hero-card" data-oc></div>
+  </div>
+</div></div>
+
+<!-- ===== DIAGONAL RIBBONS ===== -->
+<div class="ribbons" aria-hidden="true">
+  <div class="rb b"><div class="tr"><span>Own it</span><span>Don’t rent it</span><span>No inventory</span><span>No listings</span><span>Test it with 5 people</span><span>Own it</span><span>Don’t rent it</span><span>No inventory</span><span>No listings</span><span>Test it with 5 people</span></div></div>
+  <div class="rb a"><div class="tr"><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span><span>Look</span><span>Listen</span><span>Pick</span><span>Name</span><span>Ask</span></div></div>
+</div>
+
+<!-- ===== CREDENTIALS / VALUE BAND ===== -->
+<div class="stats"><div class="w">
+  <div class="stats-h">
+    <div class="h2">27 years of building businesses, <span class="pill">in one afternoon</span></div>
+    <p>Everything inside the masterclass comes from what Karl has built, sold and coached since 1999. You get the short version for <b data-price>$27</b>.</p>
+  </div>
+  <div class="sgrid">
+    <div class="st feat"><b>~$50M</b><span>in career revenue across the businesses Karl built</span></div>
+    <div class="st"><b>6</b><span>businesses built and sold, from training courses to an eight-figure Amazon brand</span></div>
+    <div class="st"><b>1999</b><span>first online business, started at the dining room table while still in uniform</span></div>
+    <div class="st"><b>80K</b><span>member Amazon seller community Karl helped lead</span></div>
+    <div class="st"><b>15 hrs</b><span>a week or less: how Karl runs his business today</span></div>
   </div>
 </div></div>
 
@@ -380,7 +580,7 @@ window.KJ3 = {
 
   <!-- OLD WAY vs NEW WAY FLOW -->
   <div class="flow">
-    <div class="col bad"><span class="tag" style="background:var(--red)">THE OLD WAY</span><h4 style="color:var(--red)">Renting a Platform</h4><div class="s">Buy first and hope it lasts</div>
+    <div class="col bad"><span class="tag">THE OLD WAY</span><h4>Renting a platform</h4><div class="s">Buy first and hope it lasts</div>
       <div class="node">Find a product<small>And hope it sells</small></div>
       <div class="node">Buy inventory first<small>Cash tied up before you sell</small></div>
       <div class="node">Build the listings<small>On land someone else owns</small></div>
@@ -388,7 +588,7 @@ window.KJ3 = {
       <div class="node">One policy change or suspension<small>No one to call</small></div>
       <div class="node">Start over somewhere else<small>Moving to Walmart is still renting</small></div>
     </div>
-    <div class="col good"><span class="tag" style="background:var(--green)">THE NEW WAY</span><h4 style="color:var(--green)">Owning Your Business</h4><div class="s">Build on what you already know</div>
+    <div class="col good"><span class="tag">THE NEW WAY</span><h4>Owning your business</h4><div class="s">Build on what you already know</div>
       <div class="node">Look<small>List your skills, results, gifts and story</small></div>
       <div class="node">Listen<small>3 people tell you what they come to you for</small></div>
       <div class="node">Pick<small>3 filters: people pay, 15 hrs/week, gives you energy</small></div>
@@ -398,39 +598,39 @@ window.KJ3 = {
     </div>
   </div>
 
-  <h2>Here’s What This Means For You &amp; Your Business…</h2>
+  <h2>Here’s what this means for you &amp; your business…</h2>
   <p>Every marketplace business is built on one thing you don’t control: <b>the platform.</b></p>
-  <p>You can do everything right — find the product, buy the inventory, build the listings, work hard — and <b>one email can still end it.</b></p>
-  <p>That’s why I made <b>Find Your Superpower</b>: to help you find the one thing you already know that people will pay for — as coaching, consulting or a done-for-you service — so you can build a business <b>you own</b>.</p>
+  <p>You can do everything right (find the product, buy the inventory, build the listings, work hard) and <b>one email can still end it.</b></p>
+  <p>That’s why I made <b>Find Your Superpower</b>: to help you find the one thing you already know that people will pay for, as coaching, consulting or a done-for-you service, so you can build a business <b>you own</b>.</p>
   <p>No inventory. No listings to protect. <span class="hl">And you test it with 5 real people before you spend a dollar.</span></p>
 
-  <div class="eyebrow">Check out this real client example</div>
-  <h2>How One Post Turned Into Ted’s First Sale</h2>
+  <div class="eyebrow">A real client example</div>
+  <h2>How one post turned into Ted’s first sale</h2>
   <p>This isn’t a hypothetical. Here’s how it looked for one of my coaching clients, in his third week:</p>
   <div class="ex">
-    <div class="exb"><h5>1. The Post</h5><p>Ted put out one social post.</p></div>
-    <div class="exb"><h5>2. The Call</h5><p>That one post turned into a booked call.</p></div>
-    <div class="exb"><h5>3. The Sale</h5><p>The call turned into a sale.</p></div>
-    <div class="exb res"><h5>4. The Result</h5><p>Week 3: reached out to 3 people, 1 conversation, 1 offer, <b>1 sale</b>.</p></div>
+    <div class="exb"><div class="ui" aria-hidden="true"><span class="av"></span><b style="font-size:11px">Ted</b><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:80%"></div><span class="hrt">♥ ✦</span></div><h5>1. The post</h5><p>Ted put out one social post.</p></div>
+    <div class="exb"><div class="ui" aria-hidden="true"><b style="font-size:11px;color:var(--mid)">Call booked</b><div class="cal"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h5>2. The call</h5><p>That one post turned into a booked call.</p></div>
+    <div class="exb"><div class="ui" aria-hidden="true"><div class="rc"><span>Offer</span><span>Sent</span></div><div class="rc"><span>Reply</span><span>Yes</span></div><div class="rc t"><span>Sale</span><span>✓</span></div></div><h5>3. The sale</h5><p>The call turned into a sale.</p></div>
+    <div class="exb res"><div class="ui" aria-hidden="true"><b>Week 3</b><span>1 sale</span></div><h5>4. The result</h5><p>Reached out to 3 people, 1 conversation, 1 offer, <b>1 sale</b>.</p></div>
   </div>
   <p>No inventory. No listings. <span class="hl">One post and one real conversation.</span></p>
 
-  <h2>Here Are A Few Of My Coaching Clients’ Results</h2>
+  <h2>A few of my coaching clients’ results</h2>
   <div class="results">
     <div class="tq" data-tq="ted"></div>
     <div class="tq" data-tq="trevor"></div>
     <div class="tq" data-tq="yolanda"></div>
   </div>
   <p class="disc-small">Results vary and depend on the work you put in. These are individual experiences, not typical results.</p>
-  <div class="btn-wrap"><a class="btn" data-cta href="#">Get instant access for only <span data-price>$27</span> <i class="ar"></i><small>Start finding your one thing today</small></a></div>
+  <div class="btn-wrap"><a class="btn" data-cta href="#">Get instant access for only <span data-price>$27</span><small>Start finding your one thing today</small></a></div>
 </div>
 
 <aside class="side">
-  <div><div class="inc-h">Here’s everything included with your order for just <span data-price>$27</span></div>
+  <div><div class="inc-h">Everything included with your order for just <span data-price>$27</span></div>
     <div class="inc">
-      <div class="inc-item"><div class="pimg" data-pimg="course" data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS"></div><h4>Find Your Superpower Masterclass</h4><p>15 short video lessons (most 2–3 minutes). Watch on your computer or the Kajabi app.</p><div class="chip-row"><span>✔ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
-      <div class="inc-item"><div class="pimg" data-pimg="workbook" data-t="FIND YOUR SUPERPOWER" data-s="WORKBOOK"></div><h4>Find Your Superpower Workbook</h4><p>Printable PDF. One page after each lesson, so you finish with your answer on paper.</p><div class="chip-row"><span>✔ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
-      <div class="inc-item"><div class="pimg" data-pimg="plan" data-t="ONE-LINE OFFER" data-s="+ 5-PERSON TEST"></div><h4>Your One-Line Offer + 5-Person Test Plan</h4><p>Your one thing, who it’s for, how to say it, and a plan to test it with real people.</p><div class="chip-row"><span>✔ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
+      <div class="inc-item"><div class="pimg" data-pimg="course" data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS"></div><h4>Find Your Superpower Masterclass</h4><p>15 short video lessons (most 2–3 minutes). Watch on your computer or the Kajabi app.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
+      <div class="inc-item"><div class="pimg" data-pimg="workbook" data-t="FIND YOUR SUPERPOWER" data-s="WORKBOOK"></div><h4>Find Your Superpower Workbook</h4><p>Printable PDF. One page after each lesson, so you finish with your answer on paper.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
+      <div class="inc-item"><div class="pimg" data-pimg="plan" data-t="ONE-LINE OFFER" data-s="+ 5-PERSON TEST"></div><h4>Your One-Line Offer + 5-Person Test Plan</h4><p>Your one thing, who it’s for, how to say it, and a plan to test it with real people.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
     </div>
   </div>
   <div><div class="vt-h">Hear it from my clients</div><div class="vts" data-vts></div></div>
@@ -439,65 +639,97 @@ window.KJ3 = {
 </aside>
 </div>
 
-<!-- ===== DARK "THE ONLY TRAINING" SECTION ===== -->
-<div class="sys"><div class="w">
-  <span class="lto">Find Your Superpower · 15 short lessons + printable workbook · <span data-price>$27</span></span>
-  <h2>The Only Training <u>You’ll Ever Need</u> To Find The One Thing People Will Pay You For</h2>
-  <p class="intro">I put everything I’ve learned in 25+ years of building online businesses — and from coaching thousands of sellers — into five simple steps you can finish at your own pace.</p>
-  <div class="callouts">
-    <div class="center"><div class="mock big" data-bundle></div></div>
-    <div class="c l" style="left:0;top:20px">Look: your skills, results &amp; story</div>
-    <div class="c l" style="left:0;top:130px">Listen: what people come to you for</div>
-    <div class="c l" style="left:0;top:240px">Pick: one idea through 3 filters</div>
-    <div class="c r" style="right:0;top:20px">Name: who you help, in one line</div>
-    <div class="c r" style="right:0;top:130px">Ask: 5 real conversations</div>
-    <div class="c r" style="right:0;top:240px">Build a business you own</div>
+<!-- ===== DARK "INSIDE THE MASTERCLASS" SECTION ===== -->
+<div class="sys dk"><div class="w">
+  <div class="ctr">
+    <span class="lto">Find Your Superpower: 15 short lessons + printable workbook for <span data-price>$27</span></span>
+    <div class="h2">The only training <span class="pill">you’ll ever need</span> to find the one thing people will pay you for</div>
+    <p class="lead-p">I put everything I’ve learned in 25+ years of building online businesses, and from coaching thousands of sellers, into five simple steps you can finish at your own pace.</p>
   </div>
-  <a class="btn" data-cta href="#">Download now for only <span data-price>$27</span> <i class="ar"></i><small>One payment · instant access</small></a>
-  <div class="gift-h">Everything You’re Getting With Your Order For Only <span data-price>$27</span> Today</div>
-  <div class="gifts">
-    <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="course" data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS"></div><h4>Find Your Superpower Masterclass</h4><p>5 steps, 15 short self-paced video lessons in Kajabi. Most are 2–3 minutes; the longest is about 5.</p><div class="chip-row"><span>✔ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
-    <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="workbook" data-t="FIND YOUR SUPERPOWER" data-s="WORKBOOK"></div><h4>Find Your Superpower Workbook</h4><p>A printable PDF with one page per lesson — your list, your 3 filters, your one line and your test plan.</p><div class="chip-row"><span>✔ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
-    <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="plan" data-t="ONE-LINE OFFER" data-s="+ 5-PERSON TEST"></div><h4>One-Line Offer + 5-Person Test Plan</h4><p>You walk away knowing your one thing, who it’s for, how to say it, and exactly who to talk to first.</p><div class="chip-row"><span>✔ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
+
+  <div class="steps">
+    <div class="stp"><div class="n">Step 1</div><h4>Look</h4><p>A long list of what you bring, on paper, so you can’t talk yourself out of it.</p>
+      <div class="mui" aria-hidden="true"><div class="r"><span class="ck">✓</span>My work</div><div class="r"><span class="ck">✓</span>My results</div><div class="r"><span class="ck">✓</span>My gifts</div><div class="r"><span class="ck">✓</span>My story</div></div></div>
+    <div class="stp"><div class="n">Step 2</div><h4>Listen</h4><p>Three people who know you tell you what they always come to you for.</p>
+      <div class="mui" aria-hidden="true"><div class="bb me">What do you always come to me for?</div><div class="bb">Honestly? You’re the one I call when…</div><small>3 of 3 texts sent</small></div></div>
+    <div class="stp"><div class="n">Step 3</div><h4>Pick</h4><p>One idea through 3 filters, so you stop jumping between ideas.</p>
+      <div class="mui" aria-hidden="true"><div class="r">People already pay<span class="tg"></span></div><div class="r">Fits 15 hrs a week<span class="tg"></span></div><div class="r">Gives me energy<span class="tg"></span></div></div></div>
+    <div class="stp"><div class="n">Step 4</div><h4>Name</h4><p>Who you help and what you help them do, in one line that sounds like you.</p>
+      <div class="mui" aria-hidden="true"><small>My one line</small><div class="line">I help <u></u> <br>get <u></u>.</div><small>Say it out loud one more time.</small></div></div>
+    <div class="stp"><div class="n">Step 5</div><h4>Ask</h4><p>Ask 5 real people about the problem, before you spend a dollar.</p>
+      <div class="mui" aria-hidden="true"><small>Conversations</small><div class="dots"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><small>5 of 5 · you know your next step</small></div></div>
   </div>
-  <div class="btn-wrap"><a class="btn" data-cta href="#">Download now for only <span data-price>$27</span> <i class="ar"></i><small>One payment · instant access</small></a></div>
+
+  <div class="inside">
+    <div class="browser"><div class="bar3"><i></i><i></i><i></i></div><div class="scr" data-pimg="course" data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS"></div></div>
+    <div class="curr">
+      <div class="kicker">Look inside the course</div>
+      <h3>15 short videos, in the order you use them</h3>
+      <!-- Lesson titles 0–10 are from Karl's Kajabi course. Module 5 titles: CONFIRM with Karl. -->
+      <div class="m"><b>Get unstuck</b><span>Start here · Why you’re stuck · It’s already in your hand</span></div>
+      <div class="m"><b>Find it</b><span>Your work · Your gifts and your story · What lights you up · What other people see</span></div>
+      <div class="m"><b>Pick it</b><span>Will anyone pay for it? · Pick one</span></div>
+      <div class="m"><b>Name it</b><span>Who am I to help? · Your one line</span></div>
+      <div class="m"><b>Ask</b><span>Talk to 5 people, and your next step</span></div>
+      <div class="tm"><span>Most videos 2–3 min</span><span>Longest about 5 min</span><span>One workbook page each</span></div>
+    </div>
+  </div>
+
+  <div class="vs">
+    <div class="vlist">
+      <div class="vrow"><div class="pimg" data-pimg="course" data-t="FYS" data-s="VIDEOS"></div><div><h4>Find Your Superpower Masterclass</h4><p>5 steps, 15 short self-paced video lessons in Kajabi. Most are 2–3 minutes; the longest is about 5.</p></div><em>INCLUDED</em></div>
+      <div class="vrow"><div class="pimg" data-pimg="workbook" data-t="FYS" data-s="WORKBOOK"></div><div><h4>Find Your Superpower Workbook</h4><p>A printable PDF with one page per lesson: your list, your 3 filters, your one line and your test plan.</p></div><em>INCLUDED</em></div>
+      <div class="vrow"><div class="ic">1</div><div><h4>Your one-line offer</h4><p>Your one thing, who it’s for, and how to say it, in words that sound like you.</p></div><em>INCLUDED</em></div>
+      <div class="vrow"><div class="ic">5</div><div><h4>The 5-person test plan</h4><p>Exactly who to talk to first, so you know before you spend a dollar.</p></div><em>INCLUDED</em></div>
+      <div class="vrow"><div class="ic">∞</div><div><h4>Go at your own pace</h4><p>Knock it out in one afternoon, or take as long as you want. Computer or Kajabi app.</p></div><em>INCLUDED</em></div>
+    </div>
+    <div class="pcard">
+      <span class="badge">Your price today</span>
+      <h3>Built from 6 businesses and ~$50M in career revenue</h3>
+      <div class="amt" data-price>$27</div>
+      <small>One payment. No monthly fees. Start the minute you join.</small>
+      <ul><li>15 short videos</li><li>Printable workbook</li><li>One-line offer + 5-person test plan</li><li>Instant access</li></ul>
+      <a class="btn" data-cta href="#">Download now for only <span data-price>$27</span><small>One payment · instant access</small></a>
+    </div>
+  </div>
 </div></div>
 
 <!-- ===== PART 2: THE LETTER (TWO COLUMNS) ===== -->
 <div class="w two">
 <div class="letter">
-  <h2 style="text-align:center;font-size:30px">Here’s How I Went From Losing Money On Amazon To Nearly <span style="color:var(--blue)">$50M In Sales</span> — And Then Walked Out For Good</h2>
-  <p style="text-align:center">And why I now help sellers on the way <b>out</b>, not the way in. <span class="u">Read the story below.</span></p>
+  <h2>Here’s how I went from losing money on Amazon to nearly <span class="pill">$50M in sales</span>, and then walked out for good</h2>
+  <p>And why I now help sellers on the way <b>out</b>, not the way in. <span class="u">Read the story below.</span></p>
   <span class="start">START READING HERE</span>
   <div class="paper">
     <div class="meta">
       <p><b>Dear fellow seller,</b></p>
       <p>From: the desk of <b>Karl Jacobi</b></p>
-      <p><b>Re:</b> How to find the one thing you already know that people will pay for <b>(and why moving from Amazon to Walmart is still renting)</b></p>
+      <p style="margin:0"><b>Re:</b> How to find the one thing you already know that people will pay for <b>(and why moving from Amazon to Walmart is still renting)</b></p>
     </div>
-    <p>If you sell on Amazon, Walmart or any marketplace, you know the feeling. One policy change. One suspension. One email — and the business you built is gone overnight.</p>
+    <p>If you sell on Amazon, Walmart or any marketplace, you know the feeling. One policy change. One suspension. One email, and the business you built is gone overnight.</p>
     <p>None of this means you did something wrong. You did what you were told.</p>
     <p>But that road works until the day the owner changes the rules.</p>
 
-    <h3 class="red">So Let Me Show You Another Road</h3>
+    <h3>So let me show you another road</h3>
     <div class="disclaimer"><h5>But first, read this disclaimer:</h5>
       <p>Results vary and depend on the work you put in. The client results on this page are individual experiences, not typical results.</p>
       <p style="margin:0"><b>This isn’t passive income and it isn’t get-rich-quick.</b> It’s simple, but it’s not easy. If you won’t talk to real people, this isn’t for you.</p>
     </div>
 
-    <h3 class="red">And I Did It By Getting Out Of The <u>Renting</u> Game Altogether</h3>
-    <p>I’ve been building online businesses since 1999. I started my first one at my dining room table while I was still in uniform — 8 years in the U.S. Army, from the infantry to crew chief on Black Hawks — and had my first exit in 2008.</p>
+    <h3>And I did it by getting out of the <u>renting</u> game altogether</h3>
+    <p>I’ve been building online businesses since 1999. I started my first one at my dining room table while I was still in uniform (8 years in the U.S. Army, from the infantry to crew chief on Black Hawks) and had my first exit in 2008.</p>
     <p>When I got into Amazon, <b>I lost money and quit.</b> I came back and built it into an eight-figure Amazon brand. Since 1999 I’ve <b>built and sold six businesses</b>, from training courses to that Amazon brand: nearly <b>$50 million in career revenue</b>.</p>
     <p>I’ve coached <b>thousands of sellers</b>, helped lead an <b>80,000-member Amazon seller community</b>, and wrote the Amazon bestseller <i>The Reset Playbook</i>.</p>
 
     <div class="collage">
-      <div style="left:0;top:0;width:44%;height:200px" data-img="karl" data-l="Karl photo"></div>
-      <div style="left:30%;top:120px;width:42%;height:190px" data-img="karl2" data-l="Lifestyle photo (family / Sarasota)"></div>
-      <div style="right:0;top:20px;width:34%;height:230px" data-img="karl3" data-l="Lifestyle photo"></div>
+      <div style="left:0;top:0;width:46%;height:330px" data-img="karl" data-l="Karl photo"></div>
+      <div class="badges"><span>8 years, U.S. Army<small>Infantry to crew chief on Black Hawks</small></span><span>6 businesses sold<small>Nearly $50M in career revenue</small></span><span>The Reset Playbook<small>Amazon bestseller</small></span></div>
+      <div style="left:30%;top:200px;width:30%;height:150px" data-img="karl2" data-l="Lifestyle photo (family / Sarasota)"></div>
+      <div style="right:0;top:220px;width:30%;height:150px" data-img="karl3" data-l="Lifestyle photo"></div>
     </div>
-    <p class="caption">Husband, dad of four, based in Sarasota, FL — and working 15 hours a week or less.</p>
+    <p class="caption">Husband, dad of four, based in Sarasota, FL, and working 15 hours a week or less.</p>
 
-    <h3 class="red">Almost Every Amazon Coach Teaches You To Sell <u>More</u> On Amazon. I Help Sellers On The Way <u>Out</u>.</h3>
+    <h3>Almost every Amazon coach teaches you to sell <u>more</u> on Amazon. I help sellers on the way <u>out</u>.</h3>
     <p>Here’s the hard truth I had to learn myself:</p>
     <div class="qbox">Do you check your seller account every morning?</div>
     <p>Then you already know how it feels to rent.</p>
@@ -506,7 +738,7 @@ window.KJ3 = {
     <div class="qbox">Do people already come to you for help with something?</div>
     <p>Then you may already have the thing people will pay for. <span class="hl">You just haven’t named it yet.</span></p>
 
-    <h3 class="red">I Call It “The Renting Cycle”</h3>
+    <h3>I call it “The Renting Cycle”</h3>
     <div class="xlist">
       <div><b>Step 1</b> – Find a product. Hope it sells.</div>
       <div><b>Step 2</b> – Buy the inventory first.</div>
@@ -517,26 +749,26 @@ window.KJ3 = {
       <div><b>Step 7</b> – Start over.</div>
     </div>
 
-    <h3 class="red">Two Kinds Of Sellers Write To Me</h3>
+    <h3>Two kinds of sellers write to me</h3>
     <div class="daves">
-      <div class="dave"><div class="who">Quitter Dave</div><h4>“I walked away.”</h4><p style="margin:0">He ran out of cash, got tired or lost money. He feels like he failed, and he’s afraid to lose money again. He tells me, “There’s nothing inside me anyone would pay for.” <b>He’s wrong.</b></p></div>
-      <div class="dave"><div class="who">Scaler Dave</div><h4>“I made it work, but I don’t sleep.”</h4><p style="margin:0">Six or seven figures in sales — but he checks his account every morning. One suspension could wipe it out. “It isn’t really my business,” he says. <b>He’s right.</b></p></div>
+      <div class="dave"><div class="who">QUITTER DAVE</div><h4>“I walked away.”</h4><p style="margin:0">He ran out of cash, got tired or lost money. He feels like he failed, and he’s afraid to lose money again. He tells me, “There’s nothing inside me anyone would pay for.” <b>He’s wrong.</b></p></div>
+      <div class="dave"><div class="who">SCALER DAVE</div><h4>“I made it work, but I don’t sleep.”</h4><p style="margin:0">Six or seven figures in sales, but he checks his account every morning. One suspension could wipe it out. “It isn’t really my business,” he says. <b>He’s right.</b></p></div>
     </div>
-    <p>Both are capable people on the wrong road. <b>What you already know is worth paying for</b> — as coaching, consulting or a done-for-you service you own.</p>
+    <p>Both are capable people on the wrong road. <b>What you already know is worth paying for</b>, as coaching, consulting or a done-for-you service you own.</p>
 
-    <h3 class="red">Here’s The Exact <u>5-Step System</u> Revealed In Find Your Superpower</h3>
+    <h3>Here’s the exact <u>5-step system</u> revealed in Find Your Superpower</h3>
     <div class="gsteps">
-      <div><b>Step 1 – Look.</b> You get a long list of what you bring: your work, your results, your gifts and your story. It’s on paper now, so you can’t talk yourself out of it.</div>
-      <div><b>Step 2 – Listen.</b> Three people who know you tell you what they always come to you for. When their answers match your list, that’s your superpower showing up.</div>
-      <div><b>Step 3 – Pick.</b> Your idea makes it through 3 filters: people already pay to fix that problem, it fits in 15 hours a week, and it gives you energy.</div>
-      <div><b>Step 4 – Name.</b> You know who you help and what you help them do. It fits in one line, and it sounds like you.</div>
-      <div><b>Step 5 – Ask.</b> You ask 5 people about the problem you want to fix. Now you can stop guessing, because you’re hearing it in their own words.</div>
+      <div><b>Look.</b> You get a long list of what you bring: your work, your results, your gifts and your story. It’s on paper now, so you can’t talk yourself out of it.</div>
+      <div><b>Listen.</b> Three people who know you tell you what they always come to you for. When their answers match your list, that’s your superpower showing up.</div>
+      <div><b>Pick.</b> Your idea makes it through 3 filters: people already pay to fix that problem, it fits in 15 hours a week, and it gives you energy.</div>
+      <div><b>Name.</b> You know who you help and what you help them do. It fits in one line, and it sounds like you.</div>
+      <div><b>Ask.</b> You ask 5 people about the problem you want to fix. Now you can stop guessing, because you’re hearing it in their own words.</div>
     </div>
     <p class="u">These are the 5 steps to finding your superpower.</p>
 
-    <h3 class="red">Here’s What Else You’ll Find Inside The Masterclass</h3>
+    <h3>Here’s what else you’ll find inside the masterclass</h3>
     <div class="blist">
-      <div>Why being on someone else’s platform is <b>renting, not owning</b> — and why moving to Walmart is still renting<em>Explained inside the masterclass</em></div>
+      <div>Why being on someone else’s platform is <b>renting, not owning</b>, and why moving to Walmart is still renting<em>Explained inside the masterclass</em></div>
       <div>How to make a <b>long list of what you bring</b> so you can’t talk yourself out of it<em>Explained inside the masterclass</em></div>
       <div>The <b>3 people to ask</b> and what to listen for in their answers<em>Explained inside the masterclass</em></div>
       <div>The <b>3 filters</b> to pick an idea that pays, fits in 15 hours a week and gives you energy<em>Explained inside the masterclass</em></div>
@@ -545,10 +777,10 @@ window.KJ3 = {
       <div>A <b>printable workbook page</b> after every lesson, so you finish with your answer on paper<em>Included with your order</em></div>
     </div>
 
-    <h3 class="red">So Why Only <span data-price>$27</span>?</h3>
-    <p>[NEED FROM CLIENT: Karl’s reason for the $27 price, in his own words. Keep it honest — no fake scarcity or “this won’t last long”.]</p>
+    <h3>So why only <span data-price>$27</span>?</h3>
+    <p>[NEED FROM CLIENT: Karl’s reason for the $27 price, in his own words. Keep it honest: no fake scarcity or “this won’t last long”.]</p>
 
-    <div class="gbox"><div class="gh">Karl’s Guarantee</div><div class="gb"><div class="sealx" data-seal>KARL’S<br>GUARANTEE</div><div><p>[NEED FROM CLIENT: exact refund / guarantee terms.]</p><p style="margin:0">Leave this box out if Karl doesn’t offer a guarantee.</p></div></div></div>
+    <div class="gbox"><div class="gh">Karl’s guarantee</div><div class="gb"><div class="sealx" data-seal>KARL’S<br>GUARANTEE</div><div><p>[NEED FROM CLIENT: exact refund / guarantee terms.]</p><p style="margin:0">Leave this box out if Karl doesn’t offer a guarantee.</p></div></div></div>
 
     <p>And since you’ve read this far, I’ll assume you’re ready to start…</p>
     <div class="card-inline" data-oc></div>
@@ -556,7 +788,7 @@ window.KJ3 = {
     <p>I’ll see you inside the masterclass.</p>
     <p>To owning, not renting,</p>
     <div class="sig">Karl Jacobi</div>
-    <p class="disc-small" style="font-style:normal">Founder · Find Your Superpower</p>
+    <p class="disc-small" style="font-style:normal">Founder, Find Your Superpower</p>
     <p><b>P.S.</b> If you skimmed down here: Find Your Superpower is 15 short lessons and a printable workbook that help you find the one thing you already know that people will pay for. It’s <b data-price>$27</b>, one payment.</p>
     <p style="margin:0"><b>P.P.S.</b> The workbook is printable. You’ll finish with your answer on paper, not just ideas in your head.</p>
   </div>
@@ -565,9 +797,9 @@ window.KJ3 = {
 <aside class="side">
   <div class="tq" data-tq="trevor"></div>
   <div class="tq" data-tq="yolanda"></div>
-  <div><div class="sfaq-h">Frequently asked questions</div>
+  <div><div class="sfaq-h">Quick answers</div>
     <div class="sfaq">
-      <div><b>Who is this for?</b>Marketplace sellers — current or former — who want to own, not rent, and build on what they already know.</div>
+      <div><b>Who is this for?</b>Marketplace sellers, current or former, who want to own, not rent, and build on what they already know.</div>
       <div><b>How long does it take?</b>15 short videos, most 2–3 minutes, each with one workbook page. Go at your own pace.</div>
       <div><b>How do I watch it?</b>Instantly after checkout, on your computer or in the Kajabi app.</div>
       <div><b>I lost money on inventory. Why spend more?</b>It’s <span data-price>$27</span>, one payment, and you don’t need inventory.</div>
@@ -579,31 +811,36 @@ window.KJ3 = {
 
 <!-- ===== EVERYTHING YOU'RE GETTING ===== -->
 <div class="band soft"><div class="w">
-  <h2>Everything You’re Getting With Your Order For Only <span data-price>$27</span> Today</h2>
-  <div class="gifts light">
-    <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="course" data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS"></div><h4>Find Your Superpower Masterclass</h4><p>15 short self-paced video lessons. Computer or Kajabi app.</p><div class="chip-row"><span>✔ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
-    <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="workbook" data-t="FIND YOUR SUPERPOWER" data-s="WORKBOOK"></div><h4>Find Your Superpower Workbook</h4><p>Printable PDF — one page after each lesson.</p><div class="chip-row"><span>✔ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
-    <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="plan" data-t="ONE-LINE OFFER" data-s="+ 5-PERSON TEST"></div><h4>One-Line Offer + 5-Person Test Plan</h4><p>Your one thing, who it’s for, and who to talk to first.</p><div class="chip-row"><span>✔ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
+  <div class="ctr"><div class="h2">Everything you’re getting for <span class="pill">only <span data-price>$27</span></span> today</div></div>
+  <div class="gifts">
+    <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="course" data-t="FIND YOUR SUPERPOWER" data-s="MASTERCLASS"></div><h4>Find Your Superpower Masterclass</h4><p>15 short self-paced video lessons. Computer or Kajabi app.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
+    <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="workbook" data-t="FIND YOUR SUPERPOWER" data-s="WORKBOOK"></div><h4>Find Your Superpower Workbook</h4><p>Printable PDF, one page after each lesson.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
+    <div class="gift"><span class="rib">INCLUDED</span><div class="pimg" data-pimg="plan" data-t="ONE-LINE OFFER" data-s="+ 5-PERSON TEST"></div><h4>One-Line Offer + 5-Person Test Plan</h4><p>Your one thing, who it’s for, and who to talk to first.</p><div class="chip-row"><span>✓ INSTANT ACCESS</span><em>INCLUDED</em></div></div>
   </div>
-  <div class="btn-wrap"><a class="btn" data-cta href="#">Download now for only <span data-price>$27</span> <i class="ar"></i><small>One payment · instant access</small></a></div>
+  <div class="btn-wrap"><a class="btn" data-cta href="#">Download now for only <span data-price>$27</span><small>One payment · instant access</small></a></div>
 </div></div>
 
 <!-- ===== GUARANTEE (FULL WIDTH) ===== -->
-<div class="band" style="padding-top:100px"><div class="w">
+<div class="band" style="padding-top:130px"><div class="w">
   <div class="bigg">
     <div class="sealx" data-seal>KARL’S<br>GUARANTEE</div>
-    <h3>Your Purchase Is Backed By Karl’s Guarantee</h3>
+    <h3>Your purchase is backed by Karl’s guarantee</h3>
     <p>[NEED FROM CLIENT: confirm refund / guarantee terms before this goes live.]</p>
-    <p style="margin:0">I know what it’s like to lose money on something that didn’t work. This is <span data-price>$27</span>, one payment, no inventory — and you’ll know your one thing by the end.</p>
+    <p style="margin:0">I know what it’s like to lose money on something that didn’t work. This is <span data-price>$27</span>, one payment, no inventory, and you’ll know your one thing by the end.</p>
   </div>
-  <div class="btn-wrap"><a class="btn" data-cta href="#">Download now for only <span data-price>$27</span> <i class="ar"></i><small>One payment · instant access</small></a></div>
+  <div class="btn-wrap"><a class="btn" data-cta href="#">Download now for only <span data-price>$27</span><small>One payment · instant access</small></a></div>
 </div></div>
 
 <!-- ===== FAQ ===== -->
-<div class="band soft"><div class="w">
-  <h2>Frequently Asked Questions</h2>
+<div class="faq dk"><div class="w faq-g">
+  <div>
+    <div class="kicker">Questions</div>
+    <div class="h2">Frequently asked <span class="pill">questions</span></div>
+    <p class="lead-p">Still deciding? Here’s what people ask before they join. Anything else, <a class="u" data-mail href="#" style="color:#fff">email us</a>.</p>
+    <div class="btn-wrap" style="text-align:left"><a class="btn" data-cta href="#">Get instant access for <span data-price>$27</span><small>One payment · instant access</small></a></div>
+  </div>
   <div class="faqb">
-    <details><summary>Who is this for?</summary><p>Marketplace sellers — on Amazon, Walmart or any platform, current or former — who want to own, not rent, and are ready for simple, not easy. It’s not for you if you want passive income or a get-rich-quick plan.</p></details>
+    <details open><summary>Who is this for?</summary><p>Marketplace sellers (on Amazon, Walmart or any platform, current or former) who want to own, not rent, and are ready for simple, not easy. It’s not for you if you want passive income or a get-rich-quick plan.</p></details>
     <details><summary>I already lost money on inventory. Why would I spend more?</summary><p>This costs $27, one payment, and you don’t need inventory. The whole idea is building on what you already know, not on stock you have to buy first.</p></details>
     <details><summary>I don’t think I have anything anyone would pay for.</summary><p>That’s the most common thing I hear. The masterclass walks you through looking at the skills, story and experience you already have, and picking one thing. Then you test it with real people.</p></details>
     <details><summary>I have too many ideas. Will this help me pick?</summary><p>Yes. Step 3 is literally “Pick”. You leave with one thing, who it’s for, and how to say it in one line.</p></details>
@@ -615,7 +852,6 @@ window.KJ3 = {
     <details><summary>How do I access everything after the purchase?</summary><p>Instantly after checkout, on your computer or in the Kajabi app.</p></details>
     <details><summary>Is there a guarantee?</summary><p>[NEED FROM CLIENT: guarantee terms, or remove this question.]</p></details>
   </div>
-  <div class="btn-wrap"><a class="btn" data-cta href="#">Download now for only <span data-price>$27</span> <i class="ar"></i><small>One payment · instant access</small></a></div>
 </div></div>
 
 <!-- ===== FOOTER ===== -->
@@ -623,32 +859,33 @@ window.KJ3 = {
   <div class="row"><div><b style="color:#fff">KARL JACOBI</b><br>© 2026 Karl Jacobi. All rights reserved.<br><a href="#" data-link="PRIVACY_URL">Privacy Policy</a> | <a href="#" data-link="TERMS_URL">Terms of Service</a> | <a href="#" data-link="DISCLAIMER_URL">Earnings Disclaimer</a> | <a href="#" data-link="CONTACT_URL">Contact</a></div>
   <div style="max-width:520px">This site is not part of the Facebook website or Facebook Inc. Additionally, this site is not endorsed by Facebook in any way. Amazon, Walmart and other marketplace names are used for description only; this site is not affiliated with or endorsed by them.</div></div>
   <p style="margin:0">Results vary and depend on the work you put in. Client results shown are individual experiences, not typical results. Nothing on this page is a promise or guarantee of earnings.</p>
+  <div class="word" aria-hidden="true">Superpower</div>
 </div></div>
 
 <!-- ===== STICKY BOTTOM BAR ===== -->
 <div class="bar" id="k3-bar"><div class="w">
-  <div class="left"><div class="mini" data-mini>FIND YOUR<br>SUPERPOWER</div><a class="btn" data-cta href="#">Download the masterclass now <i class="ar"></i></a></div>
-  <div class="pr"><b>Only <span data-price>$27</span> Today</b><span>One payment. Instant access.</span></div>
+  <div class="left"><div class="mini" data-mini>FIND YOUR<br>SUPERPOWER</div><a class="btn" data-cta href="#">Get the masterclass now</a></div>
+  <div class="pr"><b>Only <span data-price>$27</span> today</b><span>One payment. Instant access.</span></div>
 </div></div>
 
 <!-- ===== ORDER CARD TEMPLATE (edit once – copied into every order-card spot) ===== -->
 <template id="k3-oc">
-  <div class="oc"><div class="oc-h">Now available for instant access</div><div class="oc-b">
+  <div class="oc"><div class="oc-h">NOW AVAILABLE FOR INSTANT ACCESS</div><div class="oc-b">
     <div class="mock" data-bundle></div>
-    <div class="price">ONLY <span data-price>$27</span> TODAY</div>
+    <div class="price">Only <span data-price>$27</span> today</div>
     <div class="once">One payment · no monthly fees</div>
     <div class="desc">Get Find Your Superpower: 15 short lessons + the printable workbook. Watch on your computer or the Kajabi app.</div>
-    <div class="now">✔ Now available for instant access</div>
+    <div class="now">✓ Start the minute you join</div>
     <div class="lead" data-lead><div class="step">Step 1: Where should we send your access?</div>
-      <input type="text" data-fn placeholder="Your first name..." autocomplete="given-name">
-      <input type="email" data-em placeholder="Your best email address..." autocomplete="email">
-      <input type="tel" data-ph placeholder="Mobile number (optional)..." autocomplete="tel">
+      <input type="text" data-fn placeholder="Your first name..." autocomplete="given-name" aria-label="First name">
+      <input type="email" data-em placeholder="Your best email address..." autocomplete="email" aria-label="Email">
+      <input type="tel" data-ph placeholder="Mobile number (optional)..." autocomplete="tel" aria-label="Mobile number">
       <label class="ok"><input type="checkbox" data-ok> <span>Yes, text me (SMS or WhatsApp) my access details and call reminders from Karl Jacobi. Optional. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
       <div class="msg" data-msg></div></div>
-    <a class="btn" data-cta data-go href="#"><span data-gol>Get instant access</span> <i class="ar"></i><small>Find your one thing today</small></a>
+    <a class="btn" data-cta data-go href="#"><span data-gol>Get instant access</span><small>Find your one thing today</small></a>
     <div class="cards"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>DISCOVER</span><span>PAYPAL</span></div>
     <div class="secure">🔒 Secure checkout</div>
-    <div class="g-mini"><div class="sealx" data-seal>GUAR-<br>ANTEE</div><div>Karl’s guarantee — [NEED FROM CLIENT: terms]</div></div>
+    <div class="g-mini"><div class="sealx" data-seal>GUAR-<br>ANTEE</div><div>Karl’s guarantee: [NEED FROM CLIENT: terms]</div></div>
   </div></div>
 </template>
 
@@ -659,24 +896,24 @@ window.KJ3 = {
   var S=window.KJ3||{},I=S.IMAGES||{},R=document.getElementById('k3');if(!R)return;
   if(I.logo)R.querySelectorAll('.hdr .brand').forEach(function(b){b.innerHTML='<img src="'+String(I.logo).replace(/"/g,'&quot;')+'" alt="Karl Jacobi" style="height:26px;width:auto">';});
   var TQ={ /* testimonials – edit text here */
-    ted:{n:"Ted Harton",r:"Coaching client · weekly check-in",q:"Week 3 for me. I got a sale, it came from a social media post, then booked a call."},
-    trevor:{n:"Trevor",r:"Coaching client · Wins & Receipts post",q:"I just signed my existing client to an AI visibility program for his law business. It was a nice startup fee and his retainer went up 200%."},
-    yolanda:{n:"Yolanda",r:"Coaching client · text to Karl",q:"Long story short, I landed my first client! $1,000 a month for my post divorce coaching. All I can say is wow, and thank you!!"},
+    ted:{w:"First sale in week 3",n:"Ted Harton",r:"Coaching client · weekly check-in",q:"Week 3 for me. I got a sale, it came from a social media post, then booked a call."},
+    trevor:{w:"$6,500 up front + a $1,000/mo retainer",n:"Trevor",r:"Coaching client · Wins & Receipts post",q:"I just signed my existing client to an AI visibility program for his law business. It was a nice startup fee and his retainer went up 200%."},
+    yolanda:{w:"First client at $1,000 a month",n:"Yolanda",r:"Coaching client · text to Karl",q:"Long story short, I landed my first client! $1,000 a month for my post divorce coaching. All I can say is wow, and thank you!!"},
     ben:{n:"Ben Newman",r:"2x Wall Street Journal bestselling author · USA Today Top 5 Mindset & Performance Coach",q:"Get ready to be challenged and empowered to attack the next level of your success."}
   };
   function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
   function pic(k,l){return I[k]?'<img class="im" src="'+e(I[k])+'" alt="'+e(l)+'">':'<div class="ph">'+e(l)+'</div>';}
-  function bundle(){return I.bundle?'<img src="'+e(I.bundle)+'" alt="Find Your Superpower" style="width:100%;height:100%;object-fit:contain">':
+  function bundle(){if(!I.bundle&&I.course&&I.workbook)return '<div class="stack"><img class="s1" src="'+e(I.course)+'" alt="Course"><img class="s2" src="'+e(I.workbook)+'" alt="Workbook"></div>';return I.bundle?'<img src="'+e(I.bundle)+'" alt="Find Your Superpower" style="width:100%;height:100%;object-fit:contain">':
     '<div class="lap"><b>FIND YOUR<br>SUPERPOWER</b><i>MASTERCLASS</i></div><div class="base"></div><div class="bk"><div><b>FIND YOUR SUPERPOWER</b><span></span></div><em>WORKBOOK</em></div><div class="ph1"></div>';}
   var VT=S.VIDEO_TESTIMONIALS||[];
   R.querySelectorAll('[data-vts]').forEach(function(box){box.innerHTML=VT.map(function(v){return '<div class="vt">'+(v.embed?'<iframe src="'+e(v.embed)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>':'<div class="pl"><i></i>Video testimonial – '+e(v.name)+'<br>[NEED FROM CLIENT]</div><span class="nm">'+e(v.name)+'</span>')+'</div>';}).join('');});
   var tpl=document.getElementById('k3-oc');
   R.querySelectorAll('[data-oc]').forEach(function(el){el.appendChild(tpl.content.cloneNode(true));});
   R.querySelectorAll('[data-bundle]').forEach(function(el){el.innerHTML=bundle();});
-  R.querySelectorAll('[data-pimg]').forEach(function(el){var k=el.getAttribute('data-pimg');el.innerHTML=I[k]?'<img src="'+e(I[k])+'" alt="" style="width:100%;height:100%;object-fit:contain">':'<div class="pbox"><b>'+e(el.getAttribute('data-t'))+'</b><i>'+e(el.getAttribute('data-s'))+'</i></div>';});
-  R.querySelectorAll('[data-img]').forEach(function(el){el.innerHTML=pic(el.getAttribute('data-img'),el.getAttribute('data-l')||'');});
+  R.querySelectorAll('[data-pimg]').forEach(function(el){var k=el.getAttribute('data-pimg');el.innerHTML=I[k]?'<img src="'+e(I[k])+'" alt="" style="width:100%;height:100%;object-fit:contain">':'<div class="pbox"><b>'+e(el.getAttribute('data-t'))+'</b><i>'+e(el.getAttribute('data-s'))+'</i>'+(k==='plan'&&el.offsetHeight>120?'<div class="pl1">I help <u></u> get <u></u>.</div><div class="pd"><s></s><s></s><s></s><s></s><s></s></div>':'')+'</div>';});
+  R.querySelectorAll('[data-img]').forEach(function(el){var k=el.getAttribute('data-img');el.innerHTML=pic(k,el.getAttribute('data-l')||'');if(!I[k]&&el.parentNode.classList.contains('collage'))el.classList.add('empty');});
   R.querySelectorAll('[data-tq]').forEach(function(el){var k=el.getAttribute('data-tq'),d=TQ[k];if(!d)return;
-    el.innerHTML='<div class="top"><div class="av">'+pic(k,'Photo')+'</div><div><div class="nm">'+e(d.n)+'</div><div class="rl">'+e(d.r)+'</div></div></div><div class="bub">“'+e(d.q)+'”</div><div class="st">★★★★★</div>';});
+    el.innerHTML='<div class="stars">★★★★★</div>'+(d.w?'<div class="win">'+e(d.w)+'</div>':'')+'<div class="top"><div class="av">'+pic(k,'Photo')+'</div><div><div class="nm">'+e(d.n)+'</div><div class="rl">'+e(d.r)+'</div></div></div><div class="bub">“'+e(d.q)+'”</div>';});
   if(I.seal)R.querySelectorAll('[data-seal]').forEach(function(el){el.style.background='none';el.style.boxShadow='none';el.innerHTML='<img src="'+e(I.seal)+'" alt="Guarantee">';});
   if(I.bundle)R.querySelectorAll('[data-mini]').forEach(function(el){el.innerHTML='<img src="'+e(I.bundle)+'" alt="">';});
   if(S.VIDEO_EMBED_URL){var vu=String(S.VIDEO_EMBED_URL);document.getElementById('k3-vsl').innerHTML=/\.(mp4|webm|mov)(\?|#|$)/i.test(vu)?
@@ -708,6 +945,13 @@ window.KJ3 = {
       setTimeout(next,2500);
     });
   });
+  /* premium effects: cursor spotlight on cards + reveal on scroll */
+  var FX='.tq,.gift,.inc-item,.st,.exb,.stp,.vlist,.dave,.flow .col,.whatis,.oc,.faqb details';
+  R.querySelectorAll(FX).forEach(function(c){c.classList.add('fx');c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px');});});
+  if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    R.querySelectorAll('.stats .st,.steps .stp,.inside,.vs > *,.gifts .gift,.results .tq,.ex .exb,.bigg').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=((i%5)*70)+'ms';io.observe(el);});
+  }
   var bar=document.getElementById('k3-bar'),first=R.querySelector('.hero-card .btn');
   function sc(){bar.classList.toggle('on',first.getBoundingClientRect().bottom<0);}
   window.addEventListener('scroll',sc,{passive:true});sc();
