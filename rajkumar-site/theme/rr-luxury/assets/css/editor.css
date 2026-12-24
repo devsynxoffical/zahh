@@ -1,0 +1,7 @@
+/* Block editor: show content in the same type as the live site. */
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 400; src: url(../fonts/montserrat-latin-400-normal.woff2) format("woff2"); }
+body { font-family: "Montserrat", Arial, sans-serif; font-size: 17px; line-height: 1.75; color: #26303B; }
+h1, h2, h3, h4 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; color: #0B1B2E; line-height: 1.12; }
+a { color: #0B1B2E; text-decoration-color: #C5A467; }
+blockquote { border-left: 2px solid #C5A467; padding-left: 24px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; font-style: italic; }
