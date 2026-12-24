@@ -51,7 +51,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 // Preload the two fonts used above the fold.
 add_action( 'wp_head', function () {
-	foreach ( array( 'cormorant-garamond-latin-500-normal.woff2', 'montserrat-latin-500-normal.woff2' ) as $font ) {
+	foreach ( array( 'noto-serif-display-latin-400-normal.woff2', 'manrope-latin-400-normal.woff2' ) as $font ) {
 		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}
 	if ( is_front_page() ) {
