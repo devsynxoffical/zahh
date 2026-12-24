@@ -1,2 +1,3 @@
 .wp/
 *.log
+.wp-preview-*.png
