@@ -1,0 +1,46 @@
+#,priority,source,destination,anchor,reason
+1,P1,https://buyingasst.com/,https://buyingasst.com/best-carry-on-weekender-bags/,carry-on weekender bags that fit the overhead bin,Money page at depth 2; the homepage is the only indexed page
+2,P1,https://buyingasst.com/,https://buyingasst.com/best-underseat-luggage-with-wheels/,underseat luggage with wheels,"Money page at depth 2, 9 total inlinks"
+3,P1,https://buyingasst.com/,https://buyingasst.com/best-travel-totes-with-trolley-sleeve/,travel totes with a trolley sleeve,Money page at depth 2
+4,P1,https://buyingasst.com/,https://buyingasst.com/best-work-bags-under-200/,work bags under $200,"Money page at depth 2, price intent"
+5,P1,https://buyingasst.com/,https://buyingasst.com/best-overnight-bags-for-women/,overnight bags for 1 to 2 nights,"Today only a rotating ""latest"" card links it, which disappears as new posts go up; a fixed link keeps it (9,900/mo ""overnight bag"" verified)"
+6,P1,https://buyingasst.com/,https://buyingasst.com/best-gym-bags-for-women/,gym bags with a shoe compartment,"Same: only a rotating card today (22,200/mo ""gym bag women"" verified)"
+7,P1,https://buyingasst.com/,https://buyingasst.com/personal-item-size-by-airline/,personal item size by airline,"Body link to the flights hub (22,200/mo ""personal item size""); currently only in the nav"
+8,P1,https://buyingasst.com/,https://buyingasst.com/frontier-personal-item-size/,Frontier personal item size,"Highest-volume airline topic (49,500/mo verified); not linked from the homepage body"
+9,P1,https://buyingasst.com/pack-personal-item-5-days/,https://buyingasst.com/best-underseat-luggage-with-wheels/,wheeled underseat bags,Packing guide to a buried money page; readers who want wheels for 5 days
+10,P1,https://buyingasst.com/16-inch-laptop-tote/,https://buyingasst.com/best-work-bags-under-200/,work bags under $200 with a laptop pocket,Sizing guide (12 links) to a buried money page; price-sensitive next step
+11,P1,https://buyingasst.com/laptop-tote-vs-backpack-for-work/,https://buyingasst.com/best-travel-totes-with-trolley-sleeve/,totes with a trolley sleeve for work trips,Readers deciding on a work bag who also fly
+12,P1,https://buyingasst.com/best-overnight-bags-for-women/,https://buyingasst.com/best/weekender-bags-with-shoe-compartment/,weekenders with a shoe compartment,Readers who need shoe space; link missing today
+13,P1,https://buyingasst.com/best-carry-on-weekender-bags/,https://buyingasst.com/best-overnight-bags-for-women/,smaller overnight bags,Readers with 1 to 2 night trips; link missing today
+14,P1,https://buyingasst.com/reviews/calpak-luka-duffel-review/,https://buyingasst.com/best-gym-bags-for-women/,gym bags for women,The Luka is also used as a gym bag; review has 17 impressions
+15,P1,https://buyingasst.com/carry-on-size-by-airline/,https://buyingasst.com/best-underseat-luggage-with-wheels/,wheeled bags that fit under the seat,Sitewide hub to a buried money page
+16,P1,https://buyingasst.com/personal-item-size-by-airline/,https://buyingasst.com/best-underseat-luggage-with-wheels/,underseat bags with wheels,Same; hub to money page
+17,P1,https://buyingasst.com/frontier-personal-item-size/,https://buyingasst.com/best-underseat-luggage-with-wheels/,small wheeled bags for Frontier's 14 x 18 x 8 limit,High-volume airline page to a money page; the strict limit is the reason to buy
+18,P1,https://buyingasst.com/spirit-personal-item-size/,https://buyingasst.com/best-underseat-luggage-with-wheels/,wheeled underseat bags that fit Spirit,"Same reasoning (14,800/mo verified)"
+19,P1,https://buyingasst.com/17-inch-laptop-tote/,https://buyingasst.com/best-work-bags-under-200/,work bags under $200,Guide to a buried money page; link missing today
+20,P1,https://buyingasst.com/personal-item-bag-vs-backpack/,https://buyingasst.com/beis-travel-backpack/,Béis Travel Backpack as a personal item,"Brand page (2,400/mo verified) that answers the guide's question"
+21,P2,https://buyingasst.com/best/nylon-laptop-totes/,https://buyingasst.com/17-inch-laptop-tote/,totes that fit a 17 inch laptop,Weakest guide (4 links); size question from the same readers
+22,P2,https://buyingasst.com/16-inch-laptop-tote/,https://buyingasst.com/beis-commuter-tote/,Béis Commuter Tote laptop fit,"Brand page with 6 links (1,900/mo verified); related size question"
+23,P2,https://buyingasst.com/best/best-work-totes-for-women/,https://buyingasst.com/laptop-tote-vs-backpack-for-work/,tote or backpack for work,Decision guide with 5 links; readers deciding on format
+24,P2,https://buyingasst.com/best/work-backpacks-for-women/,https://buyingasst.com/laptop-tote-vs-backpack-for-work/,laptop tote vs backpack,Same decision from the backpack side
+25,P2,https://buyingasst.com/personal-item-bag-vs-backpack/,https://buyingasst.com/monos-metro-backpack/,Monos Metro Backpack,"Brand page with 6 links (1,600/mo verified); a backpack that doubles as a personal item"
+26,P2,https://buyingasst.com/best/nylon-weekender-bags-for-women/,https://buyingasst.com/duffle-vs-weekender-bag/,the difference between a duffle and a weekender,Guide with 4 links; a real question readers have
+27,P2,https://buyingasst.com/best-carry-on-weekender-bags/,https://buyingasst.com/duffle-vs-weekender-bag/,duffle vs weekender,Same
+28,P2,https://buyingasst.com/best/personal-item-bags-with-trolley-sleeve/,https://buyingasst.com/personal-item-bag-vs-backpack/,personal item bag or backpack,Guide with 5 links; readers choosing a format
+29,P2,https://buyingasst.com/best/personal-item-bags-with-trolley-sleeve/,https://buyingasst.com/pack-personal-item-5-days/,how to pack a personal item for 5 days,Guide with 6 links; the next step after buying
+30,P2,https://buyingasst.com/underseat-bag-dimensions/,https://buyingasst.com/away-everywhere-bag/,Away Everywhere Bag dimensions,"Brand page with 7 links (2,900/mo verified); a worked example of underseat sizing"
+31,P2,https://buyingasst.com/best/nylon-laptop-totes/,https://buyingasst.com/reviews/cuyana-system-tote-review/,Cuyana System Tote review,"Review last crawled Dec 14 (4,400/mo verified); a leather alternative for the same reader"
+32,P2,https://buyingasst.com/best/nylon-weekender-bags-for-women/,https://buyingasst.com/mz-wallace-metro-tote/,MZ Wallace Metro Tote,The Large Metro Travel Tote is a pick; brand page has 7 links
+33,P2,https://buyingasst.com/best-overnight-bags-for-women/,https://buyingasst.com/beis-mini-weekender/,Béis Mini Weekender,"Smaller bag for short trips (4,400/mo verified); brand page"
+34,P2,https://buyingasst.com/best-carry-on-weekender-bags/,https://buyingasst.com/beis-weekender/,Béis Weekender carry-on fit,"Brand page with 8 links (4,400/mo verified)"
+35,P2,https://buyingasst.com/how-to-measure-carry-on-bag/,https://buyingasst.com/best/personal-item-bags-with-trolley-sleeve/,personal item bags that fit the sizer,"Measuring guide to the strongest hub, varied anchor"
+36,P2,https://buyingasst.com/how-to-measure-carry-on-bag/,https://buyingasst.com/underseat-bag-dimensions/,underseat bag dimensions,Guide with 7 links; related size question
+37,P2,https://buyingasst.com/3-day-trip-packing-list/,https://buyingasst.com/best-overnight-bags-for-women/,overnight bags,Packing guide to a money page; link missing today
+38,P2,https://buyingasst.com/3-day-trip-packing-list/,https://buyingasst.com/best/nylon-weekender-bags-for-women/,nylon weekender bags,Packing guide to the top money page
+39,P2,https://buyingasst.com/16-inch-laptop-tote/,https://buyingasst.com/17-inch-laptop-tote/,17 inch laptop totes,Sibling size guide with 4 links
+40,P2,https://buyingasst.com/nylon-vs-leather-tote/,https://buyingasst.com/best/work-backpacks-for-women/,work backpacks in nylon or leather,Material guide to a money page; link missing today
+41,P3,https://buyingasst.com/reviews/dagne-dover-dakota-backpack-review/,https://buyingasst.com/best/best-work-totes-for-women/,work totes instead of a backpack,Readers of a backpack review who prefer a tote; link missing today
+42,P3,https://buyingasst.com/beis-mini-weekender/,https://buyingasst.com/beis-travel-backpack/,Béis Travel Backpack,Brand siblings; supports a future Béis hub
+43,P3,https://buyingasst.com/beis-weekender/,https://buyingasst.com/beis-commuter-tote/,Béis Commuter Tote,Brand siblings
+44,P3,https://buyingasst.com/beis-commuter-tote/,https://buyingasst.com/beis-weekender/,Béis Weekender,Brand siblings (reverse link)
+45,P3,https://buyingasst.com/all-guides/,https://buyingasst.com/sitemap/,full list of every page,The HTML sitemap has 0 contextual links; one link is enough
