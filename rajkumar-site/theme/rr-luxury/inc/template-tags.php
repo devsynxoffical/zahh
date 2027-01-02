@@ -85,38 +85,104 @@ function rr_breadcrumbs(): string {
 }
 
 /**
- * Page hero: title, kicker and subtitle from the page, image from its featured image.
+ * Ambient background video in up to 4K. main.js picks one source to fit the screen and connection:
+ * AV1 4K where supported, H.264 4K on other large/high-density screens, 1080p or 720p elsewhere.
+ * Files live in assets/video as {name}-2160-av1.mp4, {name}-2160.mp4, {name}-1080.mp4, {name}-720.mp4
+ * and {name}-poster.jpg. Videos are muted, silent and decorative, so they are hidden from screen readers.
+ */
+function rr_video( string $name, string $class = '', bool $eager = false ): string {
+	$base = get_theme_file_uri( 'assets/video/' . $name );
+	if ( ! file_exists( get_theme_file_path( 'assets/video/' . $name . '-1080.mp4' ) ) ) {
+		return '';
+	}
+	return sprintf(
+		'<video class="rr-video %1$s" data-rr-video data-av1="%2$s-2160-av1.mp4" data-uhd="%2$s-2160.mp4" data-hd="%2$s-1080.mp4" data-sd="%2$s-720.mp4"%3$s poster="%2$s-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>',
+		esc_attr( $class ),
+		esc_url( $base ),
+		$eager ? ' data-eager' : ''
+	);
+}
+
+/**
+ * Which ambient video suits a page, from the section of the site it belongs to.
+ */
+function rr_page_video( int $id ): string {
+	$slugs = array_map( function ( $p ) {
+		return get_post_field( 'post_name', $p );
+	}, array_merge( array( $id ), get_post_ancestors( $id ) ) );
+	$map = array(
+		'golf-course-communities'             => 'golf-bay',
+		'waterfront-luxury-homes'             => 'coast-south-beach',
+		'luxury-residential'                  => 'coast-south-beach',
+		'commercial-real-estate'              => 'city-night',
+		'medical-healthcare-real-estate'      => 'city-night',
+		'religious-institutional-real-estate' => 'city-night',
+		'business-sales-acquisitions'         => 'city-night',
+		'markets'                             => 'hero-miami-sunset',
+		'relocation-international'            => 'coast-south-beach',
+		'sell'                                => 'hero-miami-sunset',
+	);
+	foreach ( $slugs as $s ) {
+		if ( isset( $map[ $s ] ) ) {
+			return $map[ $s ];
+		}
+	}
+	return '';
+}
+
+/**
+ * Page hero: mono meta row, large serif title, lead; then a full-bleed image or 4K video that
+ * opens up as the visitor scrolls. Title, kicker and subtitle come from the page.
  */
 function rr_page_hero( array $args = array() ) {
 	$id       = get_queried_object_id();
 	$kicker   = $args['kicker'] ?? get_post_meta( $id, 'rr_kicker', true );
 	$subtitle = $args['subtitle'] ?? ( get_post_meta( $id, 'rr_subtitle', true ) ?: get_post_field( 'post_excerpt', $id ) );
-	$image    = has_post_thumbnail( $id );
 	$cta      = $args['cta'] ?? true;
+	$video    = $args['video'] ?? rr_page_video( (int) $id );
+	$image    = has_post_thumbnail( $id );
+	$b        = rr_theme_business();
 	?>
-	<header class="rr-page-hero<?php echo $image ? ' rr-page-hero--image' : ''; ?>">
-		<?php
-		if ( $image ) {
-			echo get_the_post_thumbnail( $id, 'rr-hero', array( 'class' => 'rr-page-hero__img', 'loading' => 'eager', 'fetchpriority' => 'high', 'alt' => '' ) );
-		}
-		?>
+	<header class="rr-page-hero">
 		<div class="rr-container rr-page-hero__inner">
-			<?php echo rr_breadcrumbs(); // phpcs:ignore ?>
-			<?php if ( $kicker ) : ?>
-				<p class="rr-kicker"><?php echo esc_html( $kicker ); ?></p>
-			<?php endif; ?>
-			<h1 class="rr-page-hero__title"><?php echo esc_html( get_the_title( $id ) ); ?></h1>
-			<?php if ( $subtitle ) : ?>
-				<p class="rr-page-hero__lead"><?php echo esc_html( $subtitle ); ?></p>
-			<?php endif; ?>
-			<?php if ( $cta ) : ?>
-				<div class="rr-page-hero__actions">
-					<a class="rr-btn rr-btn--gold" href="#contact"><?php echo esc_html( rr_cta_label( $id ) ); ?></a>
-					<?php $b = rr_theme_business(); ?>
-					<a class="rr-btn rr-btn--ghost" href="<?php echo esc_attr( rr_tel( $b['phone'] ) ); ?>"><?php echo rr_icon( 'phone' ); // phpcs:ignore ?> <?php echo esc_html( $b['phone'] ); ?></a>
+			<div class="rr-meta-row">
+				<?php echo rr_breadcrumbs(); // phpcs:ignore ?>
+				<span class="rr-meta-row__right">South Florida <span aria-hidden="true">·</span> 26.1224° N</span>
+			</div>
+			<div class="rr-page-hero__grid">
+				<div>
+					<?php if ( $kicker ) : ?>
+						<p class="rr-kicker"><?php echo esc_html( $kicker ); ?></p>
+					<?php endif; ?>
+					<h1 class="rr-page-hero__title" data-split><?php echo esc_html( get_the_title( $id ) ); ?></h1>
 				</div>
-			<?php endif; ?>
+				<div class="rr-page-hero__side">
+					<?php if ( $subtitle ) : ?>
+						<p class="rr-page-hero__lead" data-fade><?php echo esc_html( $subtitle ); ?></p>
+					<?php endif; ?>
+					<?php if ( $cta ) : ?>
+						<div class="rr-page-hero__actions" data-fade>
+							<a class="rr-btn rr-btn--dark" href="#contact"><?php echo esc_html( rr_cta_label( $id ) ); ?> <?php echo rr_icon( 'arrow' ); // phpcs:ignore ?></a>
+							<a class="rr-textlink" href="<?php echo esc_attr( rr_tel( $b['phone'] ) ); ?>"><?php echo esc_html( $b['phone'] ); ?></a>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
 		</div>
+		<?php if ( $image || $video ) : ?>
+			<div class="rr-page-hero__media" data-clip>
+				<div class="rr-page-hero__frame" data-parallax>
+					<?php
+					if ( $image ) {
+						echo get_the_post_thumbnail( $id, 'rr-hero', array( 'class' => 'rr-page-hero__img', 'loading' => 'eager', 'fetchpriority' => 'high', 'alt' => '' ) );
+					}
+					if ( $video ) {
+						echo rr_video( $video, 'rr-page-hero__video', true ); // phpcs:ignore
+					}
+					?>
+				</div>
+			</div>
+		<?php endif; ?>
 	</header>
 	<?php
 }
@@ -181,7 +247,7 @@ function rr_contact_section( string $type = '', string $heading = '' ) {
 		<div class="rr-container rr-contact__grid">
 			<div class="rr-contact__intro">
 				<p class="rr-kicker">Private &amp; confidential</p>
-				<h2 class="rr-h2"><?php echo esc_html( $heading ? $heading : $c[0] ); ?></h2>
+				<h2 class="rr-h2" data-split><?php echo esc_html( $heading ? $heading : $c[0] ); ?></h2>
 				<p class="rr-contact__lead"><?php echo esc_html( $c[1] ); ?></p>
 				<div class="rr-contact__agent">
 					<?php echo rr_img( 'rajkumar-headshot-gold.jpg', $b['name'], array( 'class' => 'rr-contact__photo', 'width' => 96, 'height' => 96 ) ); // phpcs:ignore ?>
@@ -211,11 +277,11 @@ function rr_faq_section( int $id ) {
 	if ( ! $faq ) {
 		return;
 	}
-	echo '<section class="rr-faq"><div class="rr-container rr-container--narrow"><p class="rr-kicker">Questions &amp; answers</p><h2 class="rr-h2">Frequently Asked Questions</h2>';
+	echo '<section class="rr-faq"><div class="rr-container rr-faq__grid"><div class="rr-faq__head"><p class="rr-kicker">Questions &amp; answers</p><h2 class="rr-h2" data-split>Frequently asked questions</h2></div><div class="rr-faq__list">';
 	foreach ( $faq as $item ) {
 		echo '<details class="rr-faq__item"><summary>' . esc_html( $item['q'] ) . '</summary><p>' . esc_html( $item['a'] ) . '</p></details>';
 	}
-	echo '</div></section>';
+	echo '</div></div></section>';
 }
 
 /**
@@ -235,7 +301,7 @@ function rr_related_pages( int $id, int $limit = 6 ) {
 	if ( ! $pages ) {
 		return;
 	}
-	echo '<section class="rr-related"><div class="rr-container"><p class="rr-kicker">Continue exploring</p><h2 class="rr-h2">' . esc_html( get_the_title( $parent ) ) . '</h2><ul class="rr-related__list">';
+	echo '<section class="rr-related"><div class="rr-container"><p class="rr-kicker">Continue exploring</p><h2 class="rr-h2" data-split>' . esc_html( get_the_title( $parent ) ) . '</h2><ul class="rr-related__list">';
 	foreach ( $pages as $p ) {
 		echo '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . rr_icon( 'arrow' ) . '</a></li>'; // phpcs:ignore
 	}

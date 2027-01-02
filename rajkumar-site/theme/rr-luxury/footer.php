@@ -12,9 +12,17 @@ $social = array(
 ?>
 </main>
 <footer class="rr-footer">
+	<div class="rr-container rr-footer__cta">
+		<p class="rr-kicker">Private &amp; confidential</p>
+		<p class="rr-footer__big" data-split>Let’s talk about what<br>you have built.</p>
+		<p class="rr-footer__cta-links">
+			<a class="rr-btn rr-btn--light" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Private consultation <?php echo rr_icon( 'arrow' ); // phpcs:ignore ?></a>
+			<a class="rr-textlink rr-textlink--light" href="<?php echo esc_attr( rr_tel( $b['phone'] ) ); ?>"><?php echo esc_html( $b['phone'] ); ?></a>
+		</p>
+	</div>
 	<div class="rr-container rr-footer__top">
 		<div class="rr-footer__brand">
-			<?php echo rr_img( 'rr-shield-logo.jpg', $b['name'] . ' — ' . $b['brand'], array( 'class' => 'rr-footer__shield', 'width' => 132, 'height' => 132 ) ); // phpcs:ignore ?>
+			<?php echo rr_img( 'rr-shield-logo.jpg', $b['name'] . ' — ' . $b['brand'], array( 'class' => 'rr-footer__shield', 'width' => 96, 'height' => 96 ) ); // phpcs:ignore ?>
 			<p class="rr-footer__name"><?php echo esc_html( $b['name'] ); ?></p>
 			<p class="rr-footer__title"><?php echo esc_html( $b['title'] ); ?></p>
 			<p class="rr-footer__promise">Sell your luxury property or business with confidence.</p>
@@ -59,6 +67,7 @@ $social = array(
 			<?php endif; ?>
 		</div>
 	</div>
+	<p class="rr-footer__word" aria-hidden="true">Ramkerath</p>
 	<div class="rr-footer__legal">
 		<div class="rr-container rr-footer__legal-inner">
 			<div class="rr-footer__broker">
@@ -79,7 +88,7 @@ $social = array(
 	</div>
 </footer>
 <div class="rr-mobile-bar">
-	<a href="<?php echo esc_attr( rr_tel( $b['phone'] ) ); ?>"><?php echo rr_icon( 'phone' ); // phpcs:ignore ?> Call</a>
+	<a href="<?php echo esc_attr( rr_tel( $b['phone'] ) ); ?>">Call</a>
 	<a href="<?php echo esc_url( home_url( '/home-valuation/' ) ); ?>" class="rr-mobile-bar__primary">Home Valuation</a>
 </div>
 <?php wp_footer(); ?>

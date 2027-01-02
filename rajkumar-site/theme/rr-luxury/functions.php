@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'RR_THEME_VERSION', '1.0.0' );
+define( 'RR_THEME_VERSION', '2.0.0' );
 
 require_once get_theme_file_path( 'inc/template-tags.php' );
 require_once get_theme_file_path( 'inc/menus.php' );
@@ -32,32 +32,40 @@ add_action( 'after_setup_theme', function () {
 	// Brand palette in the block editor, so editors can only pick on-brand colours.
 	add_theme_support( 'editor-color-palette', array(
 		array( 'name' => 'Navy', 'slug' => 'navy', 'color' => '#0B1B2E' ),
-		array( 'name' => 'Black', 'slug' => 'ink', 'color' => '#0A0C10' ),
-		array( 'name' => 'Champagne gold', 'slug' => 'gold', 'color' => '#C5A467' ),
-		array( 'name' => 'Ivory', 'slug' => 'ivory', 'color' => '#F7F4EE' ),
+		array( 'name' => 'Ink', 'slug' => 'ink', 'color' => '#0E0E0C' ),
+		array( 'name' => 'Champagne gold', 'slug' => 'gold', 'color' => '#B8955A' ),
+		array( 'name' => 'Bone', 'slug' => 'ivory', 'color' => '#ECE7DE' ),
 		array( 'name' => 'White', 'slug' => 'white', 'color' => '#FFFFFF' ),
 	) );
 	add_theme_support( 'disable-custom-colors' );
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'rr-main', get_theme_file_uri( 'assets/css/main.css' ), array(), RR_THEME_VERSION );
-	wp_enqueue_script( 'rr-main', get_theme_file_uri( 'assets/js/main.js' ), array(), RR_THEME_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$v = RR_THEME_VERSION;
+	wp_enqueue_style( 'rr-main', get_theme_file_uri( 'assets/css/main.css' ), array(), $v );
+
+	// Motion: GSAP + ScrollTrigger + SplitText (GSAP standard no-charge licence) and Lenis smooth scroll (MIT).
+	$js = array( 'in_footer' => true, 'strategy' => 'defer' );
+	wp_enqueue_script( 'rr-gsap', get_theme_file_uri( 'assets/js/vendor/gsap.min.js' ), array(), '3.15.1', $js );
+	wp_enqueue_script( 'rr-scrolltrigger', get_theme_file_uri( 'assets/js/vendor/ScrollTrigger.min.js' ), array( 'rr-gsap' ), '3.15.1', $js );
+	wp_enqueue_script( 'rr-splittext', get_theme_file_uri( 'assets/js/vendor/SplitText.min.js' ), array( 'rr-gsap' ), '3.15.1', $js );
+	wp_enqueue_script( 'rr-lenis', get_theme_file_uri( 'assets/js/vendor/lenis.min.js' ), array(), '1.3', $js );
+	wp_enqueue_script( 'rr-main', get_theme_file_uri( 'assets/js/main.js' ), array( 'rr-gsap', 'rr-scrolltrigger', 'rr-splittext', 'rr-lenis' ), $v, $js );
 
 	// Front-end only needs core block styles; drop the rest for speed.
 	wp_dequeue_style( 'classic-theme-styles' );
 	wp_dequeue_style( 'global-styles' );
 } );
 
-// Preload the two fonts used above the fold.
+// Preload the fonts used above the fold, and the hero poster on the homepage.
 add_action( 'wp_head', function () {
-	foreach ( array( 'noto-serif-display-latin-400-normal.woff2', 'manrope-latin-400-normal.woff2' ) as $font ) {
+	foreach ( array( 'instrument-serif-latin-400-normal.woff2', 'inter-tight-latin-400-normal.woff2', 'geist-mono-latin-400-normal.woff2' ) as $font ) {
 		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}
 	if ( is_front_page() ) {
-		echo '<link rel="preload" as="image" href="' . esc_url( get_theme_file_uri( 'assets/img/waterfront-balcony-intracoastal.jpg' ) ) . '" fetchpriority="high">' . "\n";
+		echo '<link rel="preload" as="image" href="' . esc_url( get_theme_file_uri( 'assets/video/hero-miami-sunset-poster.jpg' ) ) . '" fetchpriority="high">' . "\n";
 	}
-	echo '<meta name="theme-color" content="#0B1B2E">' . "\n";
+	echo '<meta name="theme-color" content="#0E0E0C">' . "\n";
 }, 1 );
 
 // Remove emoji scripts and other head clutter.

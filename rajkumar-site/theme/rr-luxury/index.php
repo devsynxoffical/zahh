@@ -6,8 +6,9 @@ get_header();
 ?>
 <header class="rr-page-hero">
 	<div class="rr-container rr-page-hero__inner">
+		<div class="rr-meta-row"><span>Insights</span><span class="rr-meta-row__right">South Florida &middot; 26.1224&deg; N</span></div>
 		<p class="rr-kicker">Market intelligence</p>
-		<h1 class="rr-page-hero__title"><?php echo is_home() ? esc_html( get_the_title( (int) get_option( 'page_for_posts' ) ) ?: 'Insights' ) : wp_kses_post( get_the_archive_title() ); ?></h1>
+		<h1 class="rr-page-hero__title" data-split><?php echo is_home() ? esc_html( get_the_title( (int) get_option( 'page_for_posts' ) ) ?: 'Insights' ) : wp_kses_post( get_the_archive_title() ); ?></h1>
 	</div>
 </header>
 <section class="rr-full">
