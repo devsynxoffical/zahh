@@ -15,6 +15,7 @@ function rr_default_menu(): array {
 			array( 'Seller Services', '/sell/' ),
 		) ),
 		array( 'Residential', '/luxury-residential/', array(
+			array( 'Residential Services', '/residential-real-estate-services/' ),
 			array( 'South Florida Luxury Homes', '/luxury-residential/' ),
 			array( 'Waterfront Luxury Homes', '/luxury-residential/waterfront-luxury-homes/' ),
 			array( 'Golf Course Communities', '/luxury-residential/golf-course-communities/' ),
@@ -23,6 +24,7 @@ function rr_default_menu(): array {
 		) ),
 		array( 'Commercial', '/commercial-real-estate/', array(
 			array( 'Commercial Real Estate', '/commercial-real-estate/' ),
+			array( 'Owner Representation', '/commercial-real-estate/owner-representation/' ),
 			array( 'Medical & Healthcare', '/medical-healthcare-real-estate/' ),
 			array( 'Religious & Institutional', '/religious-institutional-real-estate/' ),
 			array( 'Investment Calculators', '/financial-calculators/' ),
@@ -33,9 +35,12 @@ function rr_default_menu(): array {
 			array( 'Miami-Dade County', '/markets/miami-dade-county/' ),
 			array( 'Palm Beach County', '/markets/palm-beach-county/' ),
 			array( 'St. Lucie County', '/markets/st-lucie-county/' ),
+			array( 'Monroe County', '/markets/monroe-county/' ),
 		) ),
 		array( 'About', '/about/', array(
 			array( 'About Rajkumar', '/about/' ),
+			array( '20+ Years of Experience', '/about/experience-market-knowledge/' ),
+			array( 'Luxury Listing Specialist', '/about/luxury-listing-specialist/' ),
 			array( 'Why Work With Rajkumar', '/about/why-work-with-rajkumar/' ),
 			array( 'Agent Referral Partners', '/agent-referrals/' ),
 		) ),

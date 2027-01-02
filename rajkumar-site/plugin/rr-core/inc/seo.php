@@ -12,7 +12,7 @@ function rr_seo_plugin_active(): bool {
 function rr_meta_description(): string {
 	if ( is_front_page() ) {
 		$b = rr_business();
-		return $b['name'] . ', ' . $b['title'] . '. Sell your luxury home, commercial property or business with confidence in Broward, Miami-Dade, Palm Beach and St. Lucie counties.';
+		return $b['name'] . ', ' . $b['title'] . '. Sell your luxury home, commercial property or business with confidence in Broward, Miami-Dade, Palm Beach, St. Lucie and Monroe counties.';
 	}
 	if ( is_singular() ) {
 		$post = get_queried_object();

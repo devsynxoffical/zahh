@@ -39,7 +39,7 @@ $arrow = rr_icon( 'arrow' );
 			<span>Luxury residential<br>&amp; commercial</span>
 			<span>25.7617° N<br>80.1918° W</span>
 			<span class="rr-hero__meta-links"><a href="<?php echo $url( '/search-properties/' ); ?>">Search properties</a> <a href="<?php echo $url( '/contact/' ); ?>">Private consultation</a></span>
-			<span class="rr-hero__scroll">Scroll<br>20+ years · 4 counties</span>
+			<span class="rr-hero__scroll">Scroll<br>20+ years · 5 counties</span>
 		</div>
 		<p class="rr-hero__word" aria-hidden="true" data-hero-word>Ramkerath</p>
 	</div>
@@ -85,7 +85,7 @@ $arrow = rr_icon( 'arrow' );
 				<p>Owners benefit from one advisor who understands both how buyers live and how investors underwrite.</p>
 				<ul class="rr-figures">
 					<li><span class="rr-figures__n" data-count="20">20</span><sup>+</sup><span class="rr-figures__l">Years in South Florida real estate</span></li>
-					<li><span class="rr-figures__n" data-count="4">4</span><span class="rr-figures__l">Counties served, Miami-Dade to St. Lucie</span></li>
+					<li><span class="rr-figures__n" data-count="5">5</span><span class="rr-figures__l">Counties served, the Keys to St. Lucie</span></li>
 					<li><span class="rr-figures__n" data-count="2">2</span><span class="rr-figures__l">Divisions: residential &amp; commercial</span></li>
 					<li><span class="rr-figures__n" data-count="1">1</span><span class="rr-figures__l">Advisor, first conversation to closing</span></li>
 				</ul>
@@ -175,8 +175,8 @@ $arrow = rr_icon( 'arrow' );
 		<div class="rr-meta-row rr-meta-row--light"><span>05 / 07 · Markets</span><span>Local knowledge</span></div>
 		<div class="rr-markets__grid">
 			<div class="rr-markets__text">
-				<h2 class="rr-display" data-split>Four counties. <em>Every one</em> its own market.</h2>
-				<p>From the Intracoastal estates of Fort Lauderdale and the private enclaves of Miami-Dade to Palm Beach County’s golf communities and the growing Treasure Coast, every market has its own buyers, pricing and pace.</p>
+				<h2 class="rr-display" data-split>Five counties. <em>Every one</em> its own market.</h2>
+				<p>From the Intracoastal estates of Fort Lauderdale and the private enclaves of Miami-Dade to Palm Beach County’s golf communities and the growing Treasure Coast and the Florida Keys, every market has its own buyers, pricing and pace.</p>
 				<a class="rr-btn rr-btn--light" href="<?php echo $url( '/markets/' ); ?>">Explore all markets <?php echo $arrow; // phpcs:ignore ?></a>
 			</div>
 			<ul class="rr-markets__list">
@@ -184,6 +184,7 @@ $arrow = rr_icon( 'arrow' );
 				<li><a href="<?php echo $url( '/markets/miami-dade-county/' ); ?>"><span class="rr-markets__n">02</span><span class="rr-markets__name">Miami-Dade</span><small>Coral Gables · Aventura · Bal Harbour · Pinecrest</small></a></li>
 				<li><a href="<?php echo $url( '/markets/palm-beach-county/' ); ?>"><span class="rr-markets__n">03</span><span class="rr-markets__name">Palm Beach</span><small>Boca Raton · Delray Beach · Jupiter · Palm Beach</small></a></li>
 				<li><a href="<?php echo $url( '/markets/st-lucie-county/' ); ?>"><span class="rr-markets__n">04</span><span class="rr-markets__name">St. Lucie</span><small>Port St. Lucie · Tradition · Hutchinson Island</small></a></li>
+				<li><a href="<?php echo $url( '/markets/monroe-county/' ); ?>"><span class="rr-markets__n">05</span><span class="rr-markets__name">Monroe</span><small>Key Largo · Islamorada · Marathon · Key West</small></a></li>
 			</ul>
 		</div>
 	</div>

@@ -47,6 +47,7 @@ $social = array(
 					<li><a href="<?php echo esc_url( home_url( '/markets/miami-dade-county/' ) ); ?>">Miami-Dade County</a></li>
 					<li><a href="<?php echo esc_url( home_url( '/markets/palm-beach-county/' ) ); ?>">Palm Beach County</a></li>
 					<li><a href="<?php echo esc_url( home_url( '/markets/st-lucie-county/' ) ); ?>">St. Lucie County</a></li>
+					<li><a href="<?php echo esc_url( home_url( '/markets/monroe-county/' ) ); ?>">Monroe County</a></li>
 				</ul>
 			<?php endif; ?>
 		</div>
