@@ -28,7 +28,7 @@ while ( have_posts() ) :
 				<h1 class="rr-page-hero__title"><?php the_title(); ?></h1>
 				<p class="rr-page-hero__lead"><?php echo esc_html( $subtitle ); ?></p>
 				<ul class="rr-checklist rr-checklist--light">
-					<li>Prepared personally — not an automated estimate</li>
+					<li>Prepared personally, not an automated estimate</li>
 					<li>Private, confidential and without obligation</li>
 					<li>Delivered with a clear pricing and marketing strategy</li>
 				</ul>

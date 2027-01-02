@@ -46,12 +46,12 @@ function rr_calc_definitions(): array {
 			'fields' => array(
 				'price'      => array( 'Expected sale price ($)', 2000000 ),
 				'mortgage'   => array( 'Mortgage payoff ($)', 600000 ),
-				'commission' => array( 'Brokerage compensation (%) — negotiable', '' ),
+				'commission' => array( 'Brokerage compensation (%), negotiable', '' ),
 				'closing'    => array( 'Other closing costs (% of price)', 1 ),
 				'county'     => array( 'County', 'select', array(
 					'0.70'  => 'Broward, Palm Beach, St. Lucie & other Florida counties',
-					'0.60'  => 'Miami-Dade — single-family residence',
-					'1.05'  => 'Miami-Dade — condominium or other property',
+					'0.60'  => 'Miami-Dade: single-family residence',
+					'1.05'  => 'Miami-Dade: condominium or other property',
 				) ),
 			),
 		),

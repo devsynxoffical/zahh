@@ -236,7 +236,7 @@ function rr_contact_section( string $type = '', string $heading = '' ) {
 	$copy = array(
 		'home'         => array( 'Know what your home is worth in today’s market.', 'A private, no-obligation valuation prepared personally by Rajkumar, based on recent sales, current competition and your property’s unique features.' ),
 		'commercial'   => array( 'Understand the value of your commercial property.', 'Confidential guidance for owners of office, retail, industrial, multifamily, medical, religious and institutional property.' ),
-		'business'     => array( 'Considering selling your business?', 'Discreet, confidential guidance on value, timing and the right buyers — with or without the real estate.' ),
+		'business'     => array( 'Considering selling your business?', 'Discreet, confidential guidance on value, timing and the right buyers, with or without the real estate.' ),
 		'consultation' => array( 'Let’s talk about your real estate goals.', 'Book a private consultation by phone, video or in person.' ),
 		'buyer'        => array( 'Find the right South Florida property.', 'Tell me what you are looking for and receive matching homes, estates and investment opportunities.' ),
 		'referral'     => array( 'Refer your client with confidence.', 'Your clients receive personal, professional representation and you receive prompt updates throughout the transaction.' ),

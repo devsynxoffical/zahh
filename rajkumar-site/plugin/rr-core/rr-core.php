@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: RR Core — Rajkumar Ramkerath, P.A.
+ * Plugin Name: RR Core: Rajkumar Ramkerath, P.A.
  * Description: Site functionality kept separate from the theme so it survives a redesign: seller and valuation lead forms, Follow Up Boss CRM delivery, four financial calculators, appointment booking, IDX embed, testimonials, structured data and SEO basics.
  * Version: 1.0.0
  * Requires at least: 6.4
  * Requires PHP: 8.0
  * Author: Zingo Assist for Rajkumar Ramkerath, P.A.
- * License: Proprietary — owned by Rajkumar Ramkerath, P.A.
+ * License: Proprietary, owned by Rajkumar Ramkerath, P.A.
  * Text Domain: rr-core
  */
 

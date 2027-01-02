@@ -17,7 +17,7 @@ $b = rr_theme_business();
 
 <header class="rr-header" data-rr-header>
 	<div class="rr-header__bar">
-		<a class="rr-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $b['name'] ); ?> — home">
+		<a class="rr-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $b['name'] ); ?>, home">
 			<img class="rr-logo__mark" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/rr-monogram.svg' ) ); ?>" alt="" width="30" height="34">
 			<span class="rr-logo__text">
 				<span class="rr-logo__name">Rajkumar Ramkerath, P.A.</span>
@@ -25,8 +25,8 @@ $b = rr_theme_business();
 			</span>
 		</a>
 		<p class="rr-header__meta" aria-hidden="true">
-			<span>Fort Lauderdale — Miami — Palm Beach</span>
-			<span>Florida <span data-rr-clock>—</span></span>
+			<span>Fort Lauderdale · Miami · Palm Beach</span>
+			<span>Florida <span data-rr-clock></span></span>
 		</p>
 		<nav class="rr-header__quick" aria-label="Quick links">
 			<a href="<?php echo esc_url( home_url( '/sell/' ) ); ?>">Sell</a>

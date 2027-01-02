@@ -267,7 +267,7 @@ function rr_handle_lead() {
 	$lead_id = wp_insert_post( array(
 		'post_type'   => 'rr_lead',
 		'post_status' => 'private',
-		'post_title'  => sprintf( '%s — %s %s', $label, $data['first_name'], $data['last_name'] ),
+		'post_title'  => sprintf( '%s: %s %s', $label, $data['first_name'], $data['last_name'] ),
 	) );
 	if ( $lead_id && ! is_wp_error( $lead_id ) ) {
 		foreach ( $data as $k => $v ) {
@@ -304,7 +304,7 @@ function rr_email_lead( string $type, string $label, array $data, string $page )
 	}
 	$lines[] = '';
 	$lines[] = 'Submitted from: ' . $page;
-	wp_mail( $to, '[Website Lead] ' . $label . ' — ' . $data['first_name'] . ' ' . $data['last_name'], implode( "\n", $lines ), array( 'Reply-To: ' . $data['email'] ) );
+	wp_mail( $to, '[Website Lead] ' . $label . ': ' . $data['first_name'] . ' ' . $data['last_name'], implode( "\n", $lines ), array( 'Reply-To: ' . $data['email'] ) );
 }
 
 /**
@@ -328,7 +328,7 @@ function rr_send_to_fub( string $type, array $data, string $page ): string {
 		'system'      => rr_opt( 'fub_system', 'RajkumarRamkerathPA.com' ),
 		'type'        => $def['fub_type'],
 		'message'     => $data['message'],
-		'description' => $def['title'] . ( $details ? ' — ' . implode( '; ', $details ) : '' ),
+		'description' => $def['title'] . ( $details ? ': ' . implode( '; ', $details ) : '' ),
 		'pageUrl'     => $page,
 		'person'      => array(
 			'firstName' => $data['first_name'],

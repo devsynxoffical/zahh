@@ -12,7 +12,7 @@ function rr_seo_plugin_active(): bool {
 function rr_meta_description(): string {
 	if ( is_front_page() ) {
 		$b = rr_business();
-		return $b['name'] . ' — ' . $b['title'] . '. Sell your luxury home, commercial property or business with confidence in Broward, Miami-Dade, Palm Beach and St. Lucie counties.';
+		return $b['name'] . ', ' . $b['title'] . '. Sell your luxury home, commercial property or business with confidence in Broward, Miami-Dade, Palm Beach and St. Lucie counties.';
 	}
 	if ( is_singular() ) {
 		$post = get_queried_object();
@@ -79,7 +79,7 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
 add_filter( 'wp_sitemaps_taxonomies', '__return_empty_array' );
 
 /**
- * /llms.txt — a plain-text summary of who the site is for and its key pages,
+ * /llms.txt, a plain-text summary of who the site is for and its key pages,
  * read by AI assistants (ChatGPT, Gemini, Copilot, Perplexity) when they cite sources.
  */
 add_action( 'parse_request', function ( $wp ) {

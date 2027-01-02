@@ -1,4 +1,4 @@
-/* RR Luxury 2.0 — motion and behaviour.
+/* RR Luxury 2.0: motion and behaviour.
  * Lenis smooth scrolling + GSAP ScrollTrigger/SplitText. Everything degrades to a fully visible,
  * static page when JavaScript is off or the visitor prefers reduced motion.
  */

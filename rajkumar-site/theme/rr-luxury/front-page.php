@@ -49,11 +49,11 @@ $arrow = rr_icon( 'arrow' );
 	<div class="rr-container">
 		<div class="rr-meta-row"><span>01 / 07 · Statement</span><span>Broward · Miami-Dade · Palm Beach · St. Lucie</span></div>
 		<p class="rr-statement__text" data-words>
-			Selling a significant property is <span class="rr-pill-img"><?php echo rr_img( 'waterfront-balcony-intracoastal.jpg', '' ); // phpcs:ignore ?></span> rarely just a transaction. It is a financial decision, <span class="rr-pill-img"><?php echo rr_img( 'mediterranean-estate-street.jpg', '' ); // phpcs:ignore ?></span> a family decision — sometimes a business <span class="rr-pill-img"><?php echo rr_img( 'commercial-office-interior.jpg', '' ); // phpcs:ignore ?></span> succession decision.
+			Selling a significant property is <span class="rr-pill-img"><?php echo rr_img( 'waterfront-balcony-intracoastal.jpg', '' ); // phpcs:ignore ?></span> rarely just a transaction. It is a financial decision, <span class="rr-pill-img"><?php echo rr_img( 'mediterranean-estate-street.jpg', '' ); // phpcs:ignore ?></span> a family decision, sometimes a business <span class="rr-pill-img"><?php echo rr_img( 'commercial-office-interior.jpg', '' ); // phpcs:ignore ?></span> succession decision.
 		</p>
 		<div class="rr-statement__foot">
 			<p class="rr-mono">Residential · Commercial<br>One advisor</p>
-			<p>For more than twenty years, Rajkumar Ramkerath has guided South Florida owners through exactly these moments with discretion, preparation and a clear strategy — from waterfront estates to medical buildings and operating businesses.</p>
+			<p>For more than twenty years, Rajkumar Ramkerath has guided South Florida owners through exactly these moments with discretion, preparation and a clear strategy, from waterfront estates to medical buildings and operating businesses.</p>
 		</div>
 	</div>
 </section>
@@ -81,7 +81,7 @@ $arrow = rr_icon( 'arrow' );
 				<div data-parallax><?php echo rr_img( 'rajkumar-standing-gold.jpg', $b['name'] . ', South Florida luxury real estate advisor', array( 'sizes' => '(max-width: 900px) 90vw, 34vw' ) ); // phpcs:ignore ?></div>
 			</figure>
 			<div class="rr-advisor__text">
-				<p>His practice spans two worlds most agents keep separate: luxury residential property — waterfront estates, golf and gated communities, penthouses — and commercial real estate, including medical facilities, religious and institutional properties, investment property and the sale of operating businesses.</p>
+				<p>His practice spans two worlds most agents keep separate: luxury residential property (waterfront estates, golf and gated communities, penthouses) and commercial real estate, including medical facilities, religious and institutional properties, investment property and the sale of operating businesses.</p>
 				<p>Owners benefit from one advisor who understands both how buyers live and how investors underwrite.</p>
 				<ul class="rr-figures">
 					<li><span class="rr-figures__n" data-count="20">20</span><sup>+</sup><span class="rr-figures__l">Years in South Florida real estate</span></li>
@@ -103,7 +103,7 @@ $arrow = rr_icon( 'arrow' );
 		<div class="rr-meta-row"><span>03 / 07 · Valuation</span><span>Private · No obligation</span></div>
 		<div class="rr-vals__head">
 			<h2 class="rr-display" data-split>What is it <em>worth</em> today?</h2>
-			<p>A private valuation prepared personally — never an automated estimate. Recent sales, current competition and the features that set your property apart.</p>
+			<p>A private valuation prepared personally, never an automated estimate. Recent sales, current competition and the features that set your property apart.</p>
 		</div>
 		<ol class="rr-vals__list" data-rr-hoverlist>
 			<?php
@@ -160,7 +160,7 @@ $arrow = rr_icon( 'arrow' );
 						}
 						?>
 					</span>
-					<span class="rr-panel__meta"><span><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?> — <?php echo esc_html( $p[2] ); ?></span><span><?php echo $arrow; // phpcs:ignore ?></span></span>
+					<span class="rr-panel__meta"><span><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?> / <?php echo esc_html( $p[2] ); ?></span><span><?php echo $arrow; // phpcs:ignore ?></span></span>
 					<span class="rr-panel__title"><?php echo esc_html( $p[3] ); ?></span>
 					<span class="rr-panel__text"><?php echo esc_html( $p[4] ); ?></span>
 				</a>
@@ -176,7 +176,7 @@ $arrow = rr_icon( 'arrow' );
 		<div class="rr-markets__grid">
 			<div class="rr-markets__text">
 				<h2 class="rr-display" data-split>Four counties. <em>Every one</em> its own market.</h2>
-				<p>From the Intracoastal estates of Fort Lauderdale and the private enclaves of Miami-Dade to Palm Beach County’s golf communities and the growing Treasure Coast — every market has its own buyers, pricing and pace.</p>
+				<p>From the Intracoastal estates of Fort Lauderdale and the private enclaves of Miami-Dade to Palm Beach County’s golf communities and the growing Treasure Coast, every market has its own buyers, pricing and pace.</p>
 				<a class="rr-btn rr-btn--light" href="<?php echo $url( '/markets/' ); ?>">Explore all markets <?php echo $arrow; // phpcs:ignore ?></a>
 			</div>
 			<ul class="rr-markets__list">
@@ -198,7 +198,7 @@ $arrow = rr_icon( 'arrow' );
 				<a class="rr-textlink" href="<?php echo $url( '/sell/' ); ?>">Seller services</a>
 			</div>
 			<ol class="rr-process__steps">
-				<li data-fade><span class="rr-process__num">01</span><div><h3>Private consultation</h3><p>Your goals, timing and priorities — and what a sale means for your family or business.</p></div></li>
+				<li data-fade><span class="rr-process__num">01</span><div><h3>Private consultation</h3><p>Your goals, timing and priorities, and what a sale means for your family or business.</p></div></li>
 				<li data-fade><span class="rr-process__num">02</span><div><h3>Valuation &amp; pricing strategy</h3><p>Recent comparable sales, active competition and buyer demand turned into a defensible price.</p></div></li>
 				<li data-fade><span class="rr-process__num">03</span><div><h3>Preparation &amp; premium marketing</h3><p>Presentation, professional media and targeted exposure to qualified local, national and international buyers.</p></div></li>
 				<li data-fade><span class="rr-process__num">04</span><div><h3>Negotiation &amp; closing</h3><p>Offers weighed on price and terms, inspections and appraisal managed, and a smooth path to closing.</p></div></li>
@@ -232,7 +232,7 @@ if ( $testimonials ) :
 		<div class="rr-band__grid">
 			<a class="rr-band__item" href="<?php echo $url( '/search-properties/' ); ?>" data-fade>
 				<span class="rr-band__title">Buyers &amp; investors</span>
-				<span class="rr-band__text">Luxury homes, second homes and income property — including opportunities not yet widely advertised.</span>
+				<span class="rr-band__text">Luxury homes, second homes and income property, including opportunities not yet widely advertised.</span>
 				<span class="rr-band__go">Search properties <?php echo $arrow; // phpcs:ignore ?></span>
 			</a>
 			<a class="rr-band__item" href="<?php echo $url( '/relocation-international/' ); ?>" data-fade>

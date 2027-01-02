@@ -3,8 +3,8 @@
 	'use strict';
 
 	var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-	var pct = function (n) { return (isFinite(n) ? n.toFixed(2) : '—') + '%'; };
-	var money = function (n) { return isFinite(n) ? usd.format(n) : '—'; };
+	var pct = function (n) { return (isFinite(n) ? n.toFixed(2) : 'n/a') + '%'; };
+	var money = function (n) { return isFinite(n) ? usd.format(n) : 'n/a'; };
 
 	// Monthly payment for a fully amortizing loan.
 	function payment(principal, annualRate, years) {
@@ -73,7 +73,7 @@
 				['Annual debt service', money(debt)],
 				['Annual cash flow', money(flow)],
 				['Cash-on-cash return', pct(cash > 0 ? flow / cash * 100 : NaN), true],
-				['Debt service coverage (DSCR)', debt > 0 ? (noi / debt).toFixed(2) + '×' : '—']
+				['Debt service coverage (DSCR)', debt > 0 ? (noi / debt).toFixed(2) + '×' : 'n/a']
 			];
 		}
 	};

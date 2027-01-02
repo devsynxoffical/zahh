@@ -20,8 +20,8 @@ add_action( 'after_setup_theme', function () {
 
 	register_nav_menus( array(
 		'primary' => 'Main navigation',
-		'footer'  => 'Footer — quick links',
-		'markets' => 'Footer — markets',
+		'footer'  => 'Footer: quick links',
+		'markets' => 'Footer: markets',
 	) );
 
 	add_image_size( 'rr-hero', 2400, 1350, true );
@@ -59,7 +59,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 // Preload the fonts used above the fold, and the hero poster on the homepage.
 add_action( 'wp_head', function () {
-	foreach ( array( 'instrument-serif-latin-400-normal.woff2', 'inter-tight-latin-400-normal.woff2', 'geist-mono-latin-400-normal.woff2' ) as $font ) {
+	foreach ( array( 'instrument-serif-latin-400-normal.woff2', 'poppins-latin-400-normal.woff2', 'poppins-latin-500-normal.woff2' ) as $font ) {
 		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}
 	if ( is_front_page() ) {

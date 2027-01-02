@@ -22,7 +22,7 @@ $social = array(
 	</div>
 	<div class="rr-container rr-footer__top">
 		<div class="rr-footer__brand">
-			<?php echo rr_img( 'rr-shield-logo.jpg', $b['name'] . ' — ' . $b['brand'], array( 'class' => 'rr-footer__shield', 'width' => 96, 'height' => 96 ) ); // phpcs:ignore ?>
+			<?php echo rr_img( 'rr-shield-logo.jpg', $b['name'] . ', ' . $b['brand'], array( 'class' => 'rr-footer__shield', 'width' => 96, 'height' => 96 ) ); // phpcs:ignore ?>
 			<p class="rr-footer__name"><?php echo esc_html( $b['name'] ); ?></p>
 			<p class="rr-footer__title"><?php echo esc_html( $b['title'] ); ?></p>
 			<p class="rr-footer__promise">Sell your luxury property or business with confidence.</p>
