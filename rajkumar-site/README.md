@@ -14,7 +14,7 @@ Built for WordPress on Rocket.net. The client owns the theme, plugin, content an
 
 ## Design, motion and video
 
-- **Type:** Instrument Serif (headlines) and Poppins (text, buttons and labels), both Google Fonts. Self-hosted, SIL Open Font License; licences in `assets/fonts/`.
+- **Type:** Poppins (Google Fonts) for headlines, text, buttons and labels. Self-hosted, SIL Open Font License; licences in `assets/fonts/`.
 - **Motion:** GSAP + ScrollTrigger + SplitText and Lenis smooth scrolling (`assets/js/vendor/`). Headlines rise line by line, images open with a clip reveal and drift slightly (parallax). On the homepage, "FLORIDA" is a window onto video that grows to fill the screen, and the specialties scroll sideways. Visitors who turn on "reduce motion", or have JavaScript off, get a complete static page.
 - **Video (`assets/video/`):** four true 3840×2160 clips (Pexels licence: free for commercial use, no attribution required). Each comes as AV1 4K, H.264 4K, 1080p, 720p and a poster image. The script picks one per visitor: AV1 4K on large or retina screens whose browser supports it, H.264 4K otherwise, then 1080p or 720p on small screens or data-saver connections. Videos load only when near the screen and pause when out of view. To swap a clip, keep the file names `{name}-2160-av1.mp4`, `{name}-2160.mp4`, `{name}-1080.mp4`, `{name}-720.mp4` and `{name}-poster.jpg`. `rr_page_video()` in `inc/template-tags.php` chooses each section's clip. When the client's own drone or property footage is ready, encode it the same way and replace the stock clips.
 

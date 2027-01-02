@@ -1,7 +1,6 @@
 /* Block editor: show content in the same type as the live site. */
-@font-face { font-family: "Instrument Serif"; font-weight: 400; src: url(../fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Poppins"; font-weight: 400; src: url(../fonts/poppins-latin-400-normal.woff2) format("woff2"); }
 body { font-family: "Poppins", Arial, sans-serif; font-size: 17px; line-height: 1.75; color: #1E1D1A; }
-h1, h2, h3, h4 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: #0E0E0C; line-height: 1.12; }
+h1, h2, h3, h4 { font-family: "Poppins", Arial, sans-serif; font-weight: 400; color: #0E0E0C; line-height: 1.12; }
 a { color: #0E0E0C; text-decoration-color: #B8955A; }
-blockquote { border-left: 2px solid #B8955A; padding-left: 24px; font-family: "Instrument Serif", Georgia, serif; font-size: 24px; font-style: italic; }
+blockquote { border-left: 2px solid #B8955A; padding-left: 24px; font-family: "Poppins", Arial, sans-serif; font-size: 24px; font-style: italic; }
